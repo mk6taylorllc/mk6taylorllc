@@ -27,6 +27,22 @@
   </head>
   <body class="bg-[#0A0A0B] text-white antialiased selection:bg-[#0070F3]/30 selection:text-white">
     <div id="root"></div>
+    <!-- Hidden static form for Netlify Forms build-time detection -->
+    <form name="remote-tuneup" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="remote-tuneup" />
+      <input name="bot-field" />
+      <input name="bookingId" />
+      <input name="clientName" />
+      <input name="clientEmail" />
+      <input name="clientPhone" />
+      <input name="remoteTool" />
+      <input name="remoteAddressId" />
+      <input name="dateLabel" />
+      <input name="timeSlot" />
+      <input name="machineName" />
+      <input name="hardwareSummary" />
+      <textarea name="notes"></textarea>
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

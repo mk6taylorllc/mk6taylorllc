@@ -152,13 +152,16 @@ export interface RemoteBooking {
   id: string;
   clientName: string;
   clientEmail: string;
+  clientPhone?: string;
   remoteTool: 'AnyDesk' | 'RustDesk';
   remoteAddressId: string;
   dateLabel: string;
   timeSlot: string;
   attachReport: boolean;
   machineName: string;
+  hardwareSummary?: string;
   notes: string;
   bookedAt: string;
   priceUsd: number;
+  submittedViaNetlify?: boolean;
 }
