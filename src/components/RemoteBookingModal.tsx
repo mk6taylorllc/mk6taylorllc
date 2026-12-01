@@ -15,6 +15,7 @@ import { downloadTextFile } from '../utils/scriptGenerators';
 const MK6TAYLOR_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png`;
 const TAYLOR_SMS_NUMBER = '+14352770987';
 const TAYLOR_PHONE_DISPLAY = '(435) 277-0987';
+const DISCORD_INVITE_URL = 'https://discord.gg/CbrUuvEuey';
 
 interface RemoteBookingModalProps {
   open: boolean;
@@ -82,6 +83,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientPhone, setClientPhone] = useState('');
+  const [clientDiscord, setClientDiscord] = useState('');
   const [remoteTool, setRemoteTool] = useState<'AnyDesk' | 'RustDesk'>('AnyDesk');
   const [remoteAddressId, setRemoteAddressId] = useState('');
   const [selectedDateId, setSelectedDateId] = useState(dateOptions[0].id);
@@ -132,6 +134,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
     const lines = [
       `Hi Taylor, I just requested a $79 Live Remote Tune-Up (${b.id}).`,
       `Name: ${b.clientName}`,
+      b.clientDiscord ? `Discord: ${b.clientDiscord}` : '',
       `Requested Slot: ${b.dateLabel} at ${b.timeSlot}`,
       `Tool: ${b.remoteTool}${b.remoteAddressId !== 'Will share at session start' ? ` (${b.remoteAddressId})` : ''}`,
       b.hardwareSummary && b.attachReport ? `Specs: ${b.hardwareSummary}` : '',
@@ -148,11 +151,13 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
     const bookingId = `MK6T-REM-${Math.floor(100000 + Math.random() * 900000)}`;
     const hardwareSummary = buildHardwareSummary();
     const trimmedPhone = clientPhone.trim();
+    const trimmedDiscord = clientDiscord.trim();
     const trimmedAddr = remoteAddressId.trim() || 'Will share at session start';
 
     const formattedMessage = [
       `=== $79 LIVE REMOTE TUNE-UP REQUEST (${bookingId}) ===`,
       `Requested Slot: ${selectedDate.label} at ${timeSlot}`,
+      trimmedDiscord ? `Discord Username: ${trimmedDiscord}` : '',
       `Remote Tool: ${remoteTool} (${trimmedAddr})`,
       `Target PC: ${rig ? rig.specs.machineName : 'No PC Health scan uploaded'}`,
       rig && attachReport ? `Hardware Summary: ${hardwareSummary}` : '',
@@ -192,6 +197,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
       clientName: clientName.trim(),
       clientEmail: clientEmail.trim(),
       clientPhone: trimmedPhone || undefined,
+      clientDiscord: trimmedDiscord || undefined,
       remoteTool,
       remoteAddressId: trimmedAddr,
       dateLabel: selectedDate.label,
@@ -336,11 +342,19 @@ END:VCALENDAR`;
               </button>
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
-                  href={buildSmsHref(confirmed)}
+                  href={DISCORD_INVITE_URL}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Text Taylor {TAYLOR_PHONE_DISPLAY}</span>
+                  <span>Join Mk6Taylor Discord</span>
+                </a>
+                <a
+                  href={buildSmsHref(confirmed)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap"
+                >
+                  <span>Text {TAYLOR_PHONE_DISPLAY}</span>
                 </a>
                 <button
                   type="button"
@@ -384,8 +398,8 @@ END:VCALENDAR`;
               </div>
             </div>
 
-            {/* Client Info */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {/* Client Info (2x2 Grid with Phone & Discord) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-zinc-300">
                   Your Name
@@ -414,7 +428,7 @@ END:VCALENDAR`;
               </div>
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-zinc-300">
-                  Phone (Text Preferred)
+                  Phone (Optional · Text Preferred)
                 </label>
                 <input
                   type="tel"
@@ -422,6 +436,18 @@ END:VCALENDAR`;
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="(435) 555-0199"
                   className="w-full px-3 py-2 text-sm bg-[#0A0A0B] border border-[#27272A] rounded-md text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-zinc-300">
+                  Discord Username (Optional · Best for Live BIOS Voice)
+                </label>
+                <input
+                  type="text"
+                  value={clientDiscord}
+                  onChange={(e) => setClientDiscord(e.target.value)}
+                  placeholder="e.g. username"
+                  className="w-full px-3 py-2 text-sm font-mono bg-[#0A0A0B] border border-[#27272A] rounded-md text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                 />
               </div>
             </div>
@@ -554,12 +580,21 @@ END:VCALENDAR`;
                   <span>Flat $79 · Taylor confirms slot by text/email</span>
                 </div>
                 <p className="text-[11px] text-zinc-500 pl-5">
-                  Or text directly:{' '}
+                  Text{' '}
                   <a
                     href={`sms:${TAYLOR_SMS_NUMBER}`}
                     className="text-[#2E90FF] hover:underline font-medium"
                   >
                     {TAYLOR_PHONE_DISPLAY}
+                  </a>{' '}
+                  or join{' '}
+                  <a
+                    href={DISCORD_INVITE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#2E90FF] hover:underline font-medium"
+                  >
+                    Mk6Taylor Discord
                   </a>
                 </p>
               </div>

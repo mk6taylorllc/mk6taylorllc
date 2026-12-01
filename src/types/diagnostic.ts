@@ -153,6 +153,7 @@ export interface RemoteBooking {
   clientName: string;
   clientEmail: string;
   clientPhone?: string;
+  clientDiscord?: string;
   remoteTool: 'AnyDesk' | 'RustDesk';
   remoteAddressId: string;
   dateLabel: string;

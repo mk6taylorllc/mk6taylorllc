@@ -132,15 +132,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <p className="text-xs font-medium text-emerald-400">
             Free Open Utility · No Paywalls
           </p>
-          <a
-            href="https://mk6taylor.xyz/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
-          >
-            <span>Custom PC Builds &amp; IT — mk6taylor.xyz</span>
-            <ExternalLink className="w-3 h-3 shrink-0 text-zinc-400" />
-          </a>
+          <div className="flex flex-col gap-1.5">
+            <a
+              href="https://mk6taylor.xyz/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
+            >
+              <span>Custom PC Builds &amp; IT — mk6taylor.xyz</span>
+              <ExternalLink className="w-3 h-3 shrink-0 text-zinc-400" />
+            </a>
+            <a
+              href="https://discord.gg/CbrUuvEuey"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-[#2E90FF] hover:text-[#60A5FA] transition-colors"
+            >
+              <span>Join Mk6Taylor Discord Support</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+          </div>
         </div>
 
         <div className="pt-4 border-t border-[#27272A] space-y-3">
