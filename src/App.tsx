@@ -4,8 +4,8 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Menu, Play, Video } from 'lucide-react';
-import { GAMING_PROFILES, PRESET_RIGS } from './data/presets';
+import { Menu, Trash2, Video } from 'lucide-react';
+import { GAMING_PROFILES } from './data/presets';
 import {
   AppliedTuneUpState,
   DiagnosticRig,
@@ -27,6 +27,7 @@ import { DriversView } from './components/DriversView';
 import { TuneUpProfilesView } from './components/TuneUpProfilesView';
 import { HealthReportView } from './components/HealthReportView';
 import { RemoteBookingModal } from './components/RemoteBookingModal';
+import { ScanRequiredEmptyState } from './components/ScanRequiredEmptyState';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   debloater: 'Win11 Debloater',
@@ -48,8 +49,9 @@ const SCAN_STAGES = [
 ];
 
 export default function App() {
-  const [rigs, setRigs] = useState<DiagnosticRig[]>(PRESET_RIGS);
-  const [activeRigId, setActiveRigId] = useState<string>(PRESET_RIGS[0].id);
+  // Start completely blank — no pre-loaded sample rig until the user uploads/pastes their own JSON scan
+  const [rigs, setRigs] = useState<DiagnosticRig[]>([]);
+  const [activeRigId, setActiveRigId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<NavSection>('debloater');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -67,23 +69,10 @@ export default function App() {
   // Per-rig tune-up & selection state
   const [appliedByRig, setAppliedByRig] = useState<Record<string, AppliedTuneUpState | null>>({});
   const [selectedProfileId, setSelectedProfileId] = useState<GamingProfileId>('competitive');
-  const [selectedStartupsByRig, setSelectedStartupsByRig] = useState<Record<string, string[]>>(() => {
-    const initial: Record<string, string[]> = {};
-    PRESET_RIGS.forEach((r) => {
-      initial[r.id] = r.startupEntries.filter((s) => s.recommendedDisable).map((s) => s.id);
-    });
-    return initial;
-  });
+  const [selectedStartupsByRig, setSelectedStartupsByRig] = useState<Record<string, string[]>>({});
+  const [selectedRamByRig, setSelectedRamByRig] = useState<Record<string, string[]>>({});
 
-  const [selectedRamByRig, setSelectedRamByRig] = useState<Record<string, string[]>>(() => {
-    const initial: Record<string, string[]> = {};
-    PRESET_RIGS.forEach((r) => {
-      initial[r.id] = r.ramHogs.filter((h) => h.canAutoTrim).map((h) => h.id);
-    });
-    return initial;
-  });
-
-  // Live Scan & Preview Progress States
+  // Scan refresh & preview progress states
   const [isScanning, setIsScanning] = useState(false);
   const [scanProgress, setScanProgress] = useState(0);
   const [scanStageLabel, setScanStageLabel] = useState(SCAN_STAGES[0]);
@@ -105,16 +94,19 @@ export default function App() {
   }, [notice]);
 
   const activeRig = useMemo(
-    () => rigs.find((r) => r.id === activeRigId) ?? rigs[0],
+    () => (activeRigId ? rigs.find((r) => r.id === activeRigId) ?? null : null),
     [rigs, activeRigId]
   );
 
-  const activeApplied = appliedByRig[activeRig.id] ?? null;
-  const activeSelectedStartups = selectedStartupsByRig[activeRig.id] ?? [];
-  const activeSelectedRam = selectedRamByRig[activeRig.id] ?? [];
+  const activeApplied = activeRig ? appliedByRig[activeRig.id] ?? null : null;
+  const activeSelectedStartups = activeRig ? selectedStartupsByRig[activeRig.id] ?? [] : [];
+  const activeSelectedRam = activeRig ? selectedRamByRig[activeRig.id] ?? [] : [];
 
-  // Sidebar issue counts
+  // Sidebar issue counts (zero until a real JSON scan is uploaded)
   const issueCounts = useMemo(() => {
+    if (!activeRig) {
+      return { thermals: 0, bios: 0, startup: 0, drivers: 0 };
+    }
     const thermals = activeRig.thermals.filter((t) => t.status !== 'optimal').length;
     const bios = activeRig.biosChecks.filter(
       (b) => b.status !== 'optimal' && !(activeApplied?.fixedBiosCheckIds.includes(b.id))
@@ -128,7 +120,7 @@ export default function App() {
   }, [activeRig, activeApplied]);
 
   const handleRunScan = () => {
-    if (isScanning) return;
+    if (isScanning || !activeRig) return;
     setActiveSection('overview');
     setIsScanning(true);
     setScanProgress(8);
@@ -149,7 +141,7 @@ export default function App() {
         );
         setTimeout(() => {
           setIsScanning(false);
-          showNotice(`Diagnostic scan refreshed for ${activeRig.specs.machineName}.`);
+          showNotice(`Diagnostic analysis refreshed for ${activeRig.specs.machineName}.`);
         }, 250);
       }
     }, 340);
@@ -162,14 +154,16 @@ export default function App() {
       'text/plain;charset=utf-8'
     );
     showNotice(
-      'Downloaded Mk6Taylor-Scan.ps1. Run it on Windows, then click Upload Scan (.json) or press Ctrl+V in Health Report.'
+      'Downloaded Mk6Taylor-Scan.ps1. Run it on Windows, then upload mk6taylor-scan.json or press Ctrl+V.'
     );
   };
 
   const handleImportRig = (newRig: DiagnosticRig) => {
     setRigs((prev) => [newRig, ...prev]);
     setActiveRigId(newRig.id);
-    setActiveSection('overview');
+    if (activeSection === 'debloater') {
+      setActiveSection('overview');
+    }
     setSelectedStartupsByRig((prev) => ({
       ...prev,
       [newRig.id]: newRig.startupEntries.filter((s) => s.recommendedDisable).map((s) => s.id),
@@ -178,7 +172,15 @@ export default function App() {
       ...prev,
       [newRig.id]: newRig.ramHogs.filter((h) => h.canAutoTrim).map((h) => h.id),
     }));
-    showNotice(`Imported live Windows diagnostic scan for ${newRig.specs.machineName}.`);
+    showNotice(`Loaded Windows diagnostic scan for ${newRig.specs.machineName}.`);
+  };
+
+  const handleClearScan = () => {
+    if (!activeRig) return;
+    const remaining = rigs.filter((r) => r.id !== activeRig.id);
+    setRigs(remaining);
+    setActiveRigId(remaining[0]?.id ?? null);
+    showNotice(`Cleared scan for ${activeRig.specs.machineName}.`);
   };
 
   const handleConfirmBooking = (newBooking: RemoteBooking) => {
@@ -194,6 +196,7 @@ export default function App() {
   };
 
   const handleToggleStartup = (id: string) => {
+    if (!activeRig) return;
     setSelectedStartupsByRig((prev) => {
       const current = prev[activeRig.id] ?? [];
       const updated = current.includes(id)
@@ -204,6 +207,7 @@ export default function App() {
   };
 
   const handleToggleRam = (id: string) => {
+    if (!activeRig) return;
     setSelectedRamByRig((prev) => {
       const current = prev[activeRig.id] ?? [];
       const updated = current.includes(id)
@@ -214,6 +218,7 @@ export default function App() {
   };
 
   const handleApplySelectedCleanup = () => {
+    if (!activeRig) return;
     const existing = appliedByRig[activeRig.id];
     const nextState: AppliedTuneUpState = {
       appliedAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
@@ -235,6 +240,7 @@ export default function App() {
   };
 
   const handleApplyAutoFixBios = (checkId: string) => {
+    if (!activeRig) return;
     const existing = appliedByRig[activeRig.id];
     const nextState: AppliedTuneUpState = {
       appliedAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
@@ -250,7 +256,7 @@ export default function App() {
   };
 
   const handleRunAutomatedTuneUp = () => {
-    if (isApplying) return;
+    if (isApplying || !activeRig) return;
 
     const profile =
       GAMING_PROFILES.find((p) => p.id === selectedProfileId) ?? GAMING_PROFILES[0];
@@ -303,6 +309,7 @@ export default function App() {
   };
 
   const handleRevertTuneUp = () => {
+    if (!activeRig) return;
     setAppliedByRig((prev) => ({ ...prev, [activeRig.id]: null }));
     showNotice(`Reset preview state for ${activeRig.specs.machineName}.`);
   };
@@ -341,7 +348,7 @@ export default function App() {
               </span>
             </div>
 
-            {activeSection !== 'debloater' && (
+            {activeSection !== 'debloater' && activeRig && (
               <>
                 <span className="hidden md:inline text-slate-700" aria-hidden="true">
                   |
@@ -349,7 +356,7 @@ export default function App() {
                 <select
                   value={activeRig.id}
                   onChange={(e) => setActiveRigId(e.target.value)}
-                  aria-label="Select scanned Windows machine"
+                  aria-label="Select uploaded Windows scan"
                   className="max-w-[220px] sm:max-w-[270px] truncate px-2.5 py-1.5 text-xs font-mono bg-[#121721] border border-[#1F2937] rounded-md text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   {rigs.map((r) => (
@@ -363,15 +370,14 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            {activeSection !== 'debloater' && (
+            {activeSection !== 'debloater' && activeRig && (
               <button
                 type="button"
-                onClick={handleRunScan}
-                disabled={isScanning}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium text-slate-200 bg-[#151C28] hover:bg-[#1D2638] border border-[#253147] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+                onClick={handleClearScan}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-slate-300 bg-[#151C28] hover:bg-[#1D2638] border border-[#253147] transition-colors whitespace-nowrap shrink-0"
               >
-                <Play className="w-3.5 h-3.5 text-blue-400" />
-                <span className="hidden sm:inline">{isScanning ? 'Scanning...' : 'Run Scan'}</span>
+                <Trash2 className="w-3.5 h-3.5 text-slate-400" />
+                <span className="hidden sm:inline">Clear Scan</span>
               </button>
             )}
 
@@ -402,87 +408,96 @@ export default function App() {
 
         {/* Active Viewport Content */}
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8">
-          {activeSection === 'debloater' && (
+          {activeSection === 'debloater' ? (
             <DebloaterView
               onOpenRemoteBooking={() => setRemoteModalOpen(true)}
               onJumpToScanner={() => setActiveSection('overview')}
               onNotify={showNotice}
             />
-          )}
-
-          {activeSection === 'overview' && (
-            <OverviewView
-              rig={activeRig}
-              applied={activeApplied}
-              isScanning={isScanning}
-              scanProgress={scanProgress}
-              scanStageLabel={scanStageLabel}
-              onRunScan={handleRunScan}
-              onNavigate={setActiveSection}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+          ) : !activeRig ? (
+            <ScanRequiredEmptyState
+              section={activeSection}
               onDownloadScanner={handleDownloadScanner}
               onImportRig={handleImportRig}
+              onJumpToDebloater={() => setActiveSection('debloater')}
             />
-          )}
+          ) : (
+            <>
+              {activeSection === 'overview' && (
+                <OverviewView
+                  rig={activeRig}
+                  applied={activeApplied}
+                  isScanning={isScanning}
+                  scanProgress={scanProgress}
+                  scanStageLabel={scanStageLabel}
+                  onRunScan={handleRunScan}
+                  onNavigate={setActiveSection}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                  onDownloadScanner={handleDownloadScanner}
+                  onImportRig={handleImportRig}
+                />
+              )}
 
-          {activeSection === 'thermals' && (
-            <ThermalsView
-              rig={activeRig}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
-            />
-          )}
+              {activeSection === 'thermals' && (
+                <ThermalsView
+                  rig={activeRig}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                />
+              )}
 
-          {activeSection === 'bios' && (
-            <BiosGamingView
-              rig={activeRig}
-              applied={activeApplied}
-              onApplyAutoFixBios={handleApplyAutoFixBios}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
-            />
-          )}
+              {activeSection === 'bios' && (
+                <BiosGamingView
+                  rig={activeRig}
+                  applied={activeApplied}
+                  onApplyAutoFixBios={handleApplyAutoFixBios}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                />
+              )}
 
-          {activeSection === 'startup' && (
-            <StartupRamView
-              rig={activeRig}
-              applied={activeApplied}
-              selectedStartupIds={activeSelectedStartups}
-              selectedRamIds={activeSelectedRam}
-              onToggleStartupSelection={handleToggleStartup}
-              onToggleRamSelection={handleToggleRam}
-              onApplySelectedCleanup={handleApplySelectedCleanup}
-            />
-          )}
+              {activeSection === 'startup' && (
+                <StartupRamView
+                  rig={activeRig}
+                  applied={activeApplied}
+                  selectedStartupIds={activeSelectedStartups}
+                  selectedRamIds={activeSelectedRam}
+                  onToggleStartupSelection={handleToggleStartup}
+                  onToggleRamSelection={handleToggleRam}
+                  onApplySelectedCleanup={handleApplySelectedCleanup}
+                />
+              )}
 
-          {activeSection === 'drivers' && (
-            <DriversView
-              rig={activeRig}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
-            />
-          )}
+              {activeSection === 'drivers' && (
+                <DriversView
+                  rig={activeRig}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                />
+              )}
 
-          {activeSection === 'profiles' && (
-            <TuneUpProfilesView
-              rig={activeRig}
-              applied={activeApplied}
-              selectedProfileId={selectedProfileId}
-              selectedStartupIds={activeSelectedStartups}
-              selectedRamIds={activeSelectedRam}
-              isApplying={isApplying}
-              applyStepIndex={applyStepIndex}
-              onSelectProfile={setSelectedProfileId}
-              onRunAutomatedTuneUp={handleRunAutomatedTuneUp}
-              onRevertTuneUp={handleRevertTuneUp}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
-            />
-          )}
+              {activeSection === 'profiles' && (
+                <TuneUpProfilesView
+                  rig={activeRig}
+                  applied={activeApplied}
+                  selectedProfileId={selectedProfileId}
+                  selectedStartupIds={activeSelectedStartups}
+                  selectedRamIds={activeSelectedRam}
+                  isApplying={isApplying}
+                  applyStepIndex={applyStepIndex}
+                  onSelectProfile={setSelectedProfileId}
+                  onRunAutomatedTuneUp={handleRunAutomatedTuneUp}
+                  onRevertTuneUp={handleRevertTuneUp}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                />
+              )}
 
-          {activeSection === 'report' && (
-            <HealthReportView
-              rig={activeRig}
-              applied={activeApplied}
-              onImportRig={handleImportRig}
-              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
-            />
+              {activeSection === 'report' && (
+                <HealthReportView
+                  rig={activeRig}
+                  applied={activeApplied}
+                  onImportRig={handleImportRig}
+                  onOpenRemoteBooking={() => setRemoteModalOpen(true)}
+                />
+              )}
+            </>
           )}
         </main>
 

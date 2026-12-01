@@ -25,7 +25,7 @@ import {
 } from '../utils/debloatGenerator';
 import { downloadTextFile } from '../utils/scriptGenerators';
 
-const MK6TAYLOR_LOGO = './assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png';
+const MK6TAYLOR_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png`;
 
 interface DebloaterViewProps {
   onOpenRemoteBooking: () => void;
@@ -84,7 +84,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
 
   const handleDownloadWpfGui = async () => {
     try {
-      const res = await fetch('./win.ps1');
+      const res = await fetch(`${import.meta.env.BASE_URL}win.ps1`);
       if (!res.ok) throw new Error('Could not load GUI script');
       const text = await res.text();
       downloadTextFile('Mk6Taylor-GUI.ps1', text, 'text/plain;charset=utf-8');
@@ -96,7 +96,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
 
   const handleDownloadReadme = async () => {
     try {
-      const res = await fetch('./GITHUB_README.md');
+      const res = await fetch(`${import.meta.env.BASE_URL}GITHUB_README.md`);
       if (!res.ok) throw new Error('Could not load README');
       const text = await res.text();
       downloadTextFile('README.md', text, 'text/markdown;charset=utf-8');

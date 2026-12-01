@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: process.env.NETLIFY ? '/debloat/' : './',
     plugins: [
       react(),
       tailwindcss(),

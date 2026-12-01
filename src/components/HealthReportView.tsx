@@ -237,7 +237,7 @@ export const HealthReportView: React.FC<HealthReportViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#1F2937] pb-5">
           <div className="flex items-center gap-4">
             <img
-              src="./assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png`}
               alt="Mk6Taylor LLC logo"
               referrerPolicy="no-referrer"
               className="w-14 h-14 rounded-md bg-[#1A1F26] border border-[#263248] object-contain p-1 shrink-0"

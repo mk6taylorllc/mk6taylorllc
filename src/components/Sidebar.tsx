@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { NavSection } from '../types/diagnostic';
 
-const MK6TAYLOR_LOGO = './assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png';
+const MK6TAYLOR_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png`;
 
 interface SidebarProps {
   activeSection: NavSection;

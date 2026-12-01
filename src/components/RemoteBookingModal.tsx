@@ -3,11 +3,11 @@ import { Calendar, CheckCircle2, Download, ShieldCheck, Video, X } from 'lucide-
 import { DiagnosticRig, RemoteBooking } from '../types/diagnostic';
 import { downloadTextFile } from '../utils/scriptGenerators';
 
-const MK6TAYLOR_LOGO = './assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png';
+const MK6TAYLOR_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png`;
 
 interface RemoteBookingModalProps {
   open: boolean;
-  rig: DiagnosticRig;
+  rig: DiagnosticRig | null;
   existingBooking: RemoteBooking | null;
   onClose: () => void;
   onConfirmBooking: (booking: RemoteBooking) => void;
@@ -59,8 +59,8 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
       remoteAddressId: remoteAddressId.trim() || 'Will share at session start',
       dateLabel,
       timeSlot,
-      attachReport,
-      machineName: rig.specs.machineName,
+      attachReport: rig ? attachReport : false,
+      machineName: rig ? rig.specs.machineName : 'Windows Gaming PC (No Scan Uploaded)',
       notes: notes.trim(),
       bookedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
       priceUsd: sessionPrice,
@@ -335,18 +335,20 @@ END:VCALENDAR`;
 
             {/* Report Attachment & Notes */}
             <div className="space-y-3">
-              <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={attachReport}
-                  onChange={(e) => setAttachReport(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500"
-                />
-                <span>
-                  Attach current diagnostic Health Report for{' '}
-                  <span className="font-mono text-slate-100">{rig.specs.machineName}</span>
-                </span>
-              </label>
+              {rig && (
+                <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={attachReport}
+                    onChange={(e) => setAttachReport(e.target.checked)}
+                    className="w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500"
+                  />
+                  <span>
+                    Attach current diagnostic Health Report for{' '}
+                    <span className="font-mono text-slate-100">{rig.specs.machineName}</span>
+                  </span>
+                </label>
+              )}
 
               <textarea
                 rows={2}
