@@ -389,6 +389,7 @@ $WingetApps = @(
     [PSCustomObject]@{ Id = "CrystalDewWorld.CrystalDiskInfo"; Category = "Bench & Thermals"; Label = "CrystalDiskInfo (NVMe/SSD SMART Health)"; Presets = @("bench") }
 
     [PSCustomObject]@{ Id = "OBSProject.OBSStudio"; Category = "Streaming & Creator"; Label = "OBS Studio (NVENC/AV1 Streaming & Recording)"; Presets = @("creator") }
+    [PSCustomObject]@{ Id = "MeldStudio.MeldStudio"; Category = "Streaming & Creator"; Label = "Meld Studio (Dual-Stream & Vertical Broadcasting)"; Presets = @("creator") }
     [PSCustomObject]@{ Id = "VideoLAN.VLC"; Category = "Streaming & Creator"; Label = "VLC Media Player"; Presets = @("gaming","creator") }
     [PSCustomObject]@{ Id = "ShareX.ShareX"; Category = "Streaming & Creator"; Label = "ShareX (Fast Screenshots & Clips)"; Presets = @("creator") }
     [PSCustomObject]@{ Id = "Audacity.Audacity"; Category = "Streaming & Creator"; Label = "Audacity (Audio Editor)"; Presets = @("creator") }

@@ -138,6 +138,15 @@ export const WINGET_APPS: WingetAppItem[] = [
     presets: ['creator'],
   },
   {
+    id: 'meldstudio',
+    wingetId: 'MeldStudio.MeldStudio',
+    name: 'Meld Studio',
+    publisher: 'Meld Studio',
+    category: 'creator',
+    description: 'Modern dual-stream & horizontal/vertical creator broadcasting studio.',
+    presets: ['creator'],
+  },
+  {
     id: 'vlc',
     wingetId: 'VideoLAN.VLC',
     name: 'VLC Media Player',
