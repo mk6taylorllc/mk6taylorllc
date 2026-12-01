@@ -193,7 +193,21 @@ export default function App() {
       // ignore storage errors
     }
     showNotice(
-      `Live Remote Tune-Up booked (${newBooking.id}) for ${newBooking.dateLabel} at ${newBooking.timeSlot}.`
+      `Remote OS/Software Cleanup requested (${newBooking.id}) for ${newBooking.dateLabel} at ${newBooking.timeSlot}.`
+    );
+  };
+
+  const handleCancelBooking = (canceled: RemoteBooking, notifiedViaNetlify: boolean) => {
+    setBooking(null);
+    try {
+      localStorage.removeItem('mk6t_remote_booking');
+    } catch {
+      // ignore storage errors
+    }
+    showNotice(
+      notifiedViaNetlify
+        ? `Canceled appointment ${canceled.id} and notified Taylor.`
+        : `Cleared appointment ${canceled.id} from this browser. Text (435) 277-0987 if you already confirmed.`
     );
   };
 
@@ -554,6 +568,7 @@ export default function App() {
         existingBooking={booking}
         onClose={() => setRemoteModalOpen(false)}
         onConfirmBooking={handleConfirmBooking}
+        onCancelBooking={handleCancelBooking}
       />
     </div>
   );

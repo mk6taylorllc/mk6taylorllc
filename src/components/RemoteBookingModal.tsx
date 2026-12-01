@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Calendar,
   CheckCircle2,
   Clock,
@@ -8,6 +9,7 @@ import {
   ShieldCheck,
   Video,
   X,
+  XCircle,
 } from 'lucide-react';
 import { DiagnosticRig, RemoteBooking } from '../types/diagnostic';
 import { downloadTextFile } from '../utils/scriptGenerators';
@@ -23,6 +25,7 @@ interface RemoteBookingModalProps {
   existingBooking: RemoteBooking | null;
   onClose: () => void;
   onConfirmBooking: (booking: RemoteBooking) => void;
+  onCancelBooking: (booking: RemoteBooking, notifiedViaNetlify: boolean) => void;
 }
 
 interface BookableDateOption {
@@ -77,6 +80,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
   existingBooking,
   onClose,
   onConfirmBooking,
+  onCancelBooking,
 }) => {
   const dateOptions = useMemo(() => buildUpcomingDates(6), []);
 
@@ -94,6 +98,14 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState<RemoteBooking | null>(existingBooking);
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+  const [cancelReason, setCancelReason] = useState('');
+  const [isCanceling, setIsCanceling] = useState(false);
+  const [canceledReceipt, setCanceledReceipt] = useState<{
+    booking: RemoteBooking;
+    notifiedViaNetlify: boolean;
+    reason: string;
+  } | null>(null);
 
   if (!open) return null;
 
@@ -141,6 +153,88 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
       b.notes ? `Notes: ${b.notes}` : '',
     ].filter(Boolean);
     return `sms:${TAYLOR_SMS_NUMBER}?&body=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const buildCancelSmsHref = (b: RemoteBooking, reason: string): string => {
+    const lines = [
+      `Hi Taylor, I need to cancel my remote appointment (${b.id}) originally requested for ${b.dateLabel} at ${b.timeSlot}.`,
+      `Name: ${b.clientName}`,
+      reason.trim() ? `Reason: ${reason.trim()}` : '',
+    ].filter(Boolean);
+    return `sms:${TAYLOR_SMS_NUMBER}?&body=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const handleCloseModal = () => {
+    setShowCancelConfirm(false);
+    setCancelReason('');
+    setCanceledReceipt(null);
+    onClose();
+  };
+
+  const handleEditRequest = (b: RemoteBooking) => {
+    setClientName(b.clientName);
+    setClientEmail(b.clientEmail);
+    setClientPhone(b.clientPhone ?? '');
+    setClientDiscord(b.clientDiscord ?? '');
+    setRemoteTool(b.remoteTool);
+    setRemoteAddressId(
+      b.remoteAddressId === 'Will share at session start' ? '' : b.remoteAddressId
+    );
+    setNotes(b.notes ?? '');
+    setShowCancelConfirm(false);
+    setConfirmed(null);
+  };
+
+  const handleConfirmCancel = async () => {
+    if (!confirmed || isCanceling) return;
+    setIsCanceling(true);
+    const target = confirmed;
+    const trimmedReason = cancelReason.trim();
+
+    const cancelMessage = [
+      `=== APPOINTMENT CANCELLATION NOTICE (${target.id}) ===`,
+      `Original Slot: ${target.dateLabel} at ${target.timeSlot}`,
+      target.clientDiscord ? `Discord Username: ${target.clientDiscord}` : '',
+      `Remote Tool: ${target.remoteTool} (${target.remoteAddressId})`,
+      `Target PC: ${target.machineName}`,
+      trimmedReason ? `Reason: ${trimmedReason}` : 'Reason: Client canceled via web app',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    let notifiedViaNetlify = false;
+    try {
+      const isMainDomain = window.location.hostname.toLowerCase().includes('mk6taylor.xyz');
+      const postTarget = isMainDomain ? '/' : '/forms.html';
+
+      const response = await fetch(postTarget, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeFormData({
+          'form-name': 'pc-leads',
+          'bot-field': '',
+          name: target.clientName,
+          email: target.clientEmail,
+          phone: target.clientPhone || 'Not provided',
+          intent: 'CANCELLED - Remote OS/Software Cleanup ($85)',
+          message: cancelMessage,
+        }),
+      });
+      notifiedViaNetlify = response.ok;
+    } catch {
+      notifiedViaNetlify = false;
+    }
+
+    setIsCanceling(false);
+    setShowCancelConfirm(false);
+    setCancelReason('');
+    setConfirmed(null);
+    setCanceledReceipt({
+      booking: target,
+      notifiedViaNetlify,
+      reason: trimmedReason,
+    });
+    onCancelBooking(target, notifiedViaNetlify);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -259,7 +353,7 @@ END:VCALENDAR`;
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleCloseModal}
             aria-label="Close booking modal"
             className="p-2 text-zinc-400 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
           >
@@ -267,7 +361,65 @@ END:VCALENDAR`;
           </button>
         </div>
 
-        {confirmed ? (
+        {canceledReceipt ? (
+          <div className="p-6 space-y-6">
+            <div className="flex items-start gap-3.5 pb-5 border-b border-[#27272A]">
+              <XCircle className="w-6 h-6 text-rose-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="text-xs font-mono text-rose-400">
+                  Canceled · {canceledReceipt.booking.id}
+                </p>
+                <h3 className="text-lg font-semibold text-white">
+                  {canceledReceipt.notifiedViaNetlify
+                    ? 'Appointment Canceled & Taylor Notified'
+                    : 'Appointment Cleared Locally'}
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  {canceledReceipt.notifiedViaNetlify ? (
+                    <>
+                      Your request for{' '}
+                      <strong className="text-zinc-200">
+                        {canceledReceipt.booking.dateLabel} · {canceledReceipt.booking.timeSlot}
+                      </strong>{' '}
+                      has been canceled and a cancellation notice was emailed to Mk6Taylor LLC. No payment is ever collected upfront.
+                    </>
+                  ) : (
+                    <>
+                      Your saved slot was cleared from this browser. Tap{' '}
+                      <strong className="text-zinc-200">Text Taylor</strong> below so he knows your{' '}
+                      {canceledReceipt.booking.dateLabel} slot is open again.
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setCanceledReceipt(null)}
+                className="text-xs font-medium text-[#2E90FF] hover:text-white transition-colors"
+              >
+                Book a Different Time
+              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={buildCancelSmsHref(canceledReceipt.booking, canceledReceipt.reason)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap"
+                >
+                  <span>Text {TAYLOR_PHONE_DISPLAY}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCloseModal}
+                  className="px-4 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : confirmed ? (
           <div className="p-6 space-y-6">
             <div className="flex items-start gap-3.5 pb-5 border-b border-[#27272A]">
               <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
@@ -332,14 +484,69 @@ END:VCALENDAR`;
               </ul>
             </div>
 
+            {showCancelConfirm && (
+              <div className="bg-[#191114] border border-rose-500/40 rounded-md p-4 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-white">
+                      Cancel your {confirmed.dateLabel} ({confirmed.timeSlot}) appointment?
+                    </p>
+                    <p className="text-[11px] text-zinc-400">
+                      This notifies Taylor automatically so your slot opens back up and clears the saved booking from this browser.
+                    </p>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  value={cancelReason}
+                  onChange={(e) => setCancelReason(e.target.value)}
+                  placeholder="Optional reason (e.g., Need to reschedule, resolved issue)..."
+                  className="w-full px-3 py-1.5 text-xs bg-[#0A0A0B] border border-[#27272A] rounded-md text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                />
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    disabled={isCanceling}
+                    onClick={() => {
+                      setShowCancelConfirm(false);
+                      setCancelReason('');
+                    }}
+                    className="px-3 py-1.5 rounded-md text-xs font-medium text-zinc-300 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors"
+                  >
+                    Keep Appointment
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isCanceling}
+                    onClick={handleConfirmCancel}
+                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 disabled:opacity-60 transition-colors"
+                  >
+                    {isCanceling ? 'Canceling...' : 'Yes, Cancel Appointment'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setConfirmed(null)}
-                className="text-xs text-zinc-400 hover:text-white transition-colors"
-              >
-                Edit Request Details
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => handleEditRequest(confirmed)}
+                  className="text-xs text-zinc-400 hover:text-white transition-colors"
+                >
+                  Edit Request Details
+                </button>
+                {!showCancelConfirm && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCancelConfirm(true)}
+                    className="text-xs text-rose-400 hover:text-rose-300 transition-colors"
+                  >
+                    Cancel Appointment
+                  </button>
+                )}
+              </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={DISCORD_INVITE_URL}
@@ -366,7 +573,7 @@ END:VCALENDAR`;
                 </button>
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleCloseModal}
                   className="px-4 py-2 rounded-md text-xs font-medium text-zinc-300 bg-[#0E0E11] hover:bg-[#1A1A20] border border-[#27272A] transition-colors"
                 >
                   Done
