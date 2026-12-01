@@ -150,26 +150,36 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
     const trimmedPhone = clientPhone.trim();
     const trimmedAddr = remoteAddressId.trim() || 'Will share at session start';
 
+    const formattedMessage = [
+      `=== $79 LIVE REMOTE TUNE-UP REQUEST (${bookingId}) ===`,
+      `Requested Slot: ${selectedDate.label} at ${timeSlot}`,
+      `Remote Tool: ${remoteTool} (${trimmedAddr})`,
+      `Target PC: ${rig ? rig.specs.machineName : 'No PC Health scan uploaded'}`,
+      rig && attachReport ? `Hardware Summary: ${hardwareSummary}` : '',
+      notes.trim() ? `Client Notes: ${notes.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
     let submittedViaNetlify = false;
     try {
-      const postTarget = window.location.pathname || '/';
+      // On mk6taylor.xyz, POST directly to "/" so the main site's native pc-leads
+      // Netlify Form handles it directly (Netlify 200 proxies do not run Site B form handlers).
+      // On mk6taylordebloat.netlify.app, POST directly to static /forms.html.
+      const isMainDomain = window.location.hostname.toLowerCase().includes('mk6taylor.xyz');
+      const postTarget = isMainDomain ? '/' : '/forms.html';
+
       const response = await fetch(postTarget, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodeFormData({
-          'form-name': 'remote-tuneup',
+          'form-name': 'pc-leads',
           'bot-field': '',
-          bookingId,
-          clientName: clientName.trim(),
-          clientEmail: clientEmail.trim(),
-          clientPhone: trimmedPhone || 'Not provided',
-          remoteTool,
-          remoteAddressId: trimmedAddr,
-          dateLabel: selectedDate.label,
-          timeSlot,
-          machineName: rig ? rig.specs.machineName : 'Windows PC (No Scan Uploaded)',
-          hardwareSummary,
-          notes: notes.trim() || 'None',
+          name: clientName.trim(),
+          email: clientEmail.trim(),
+          phone: trimmedPhone || 'Not provided',
+          intent: 'Live Remote Tune-Up ($79)',
+          message: formattedMessage,
         }),
       });
       submittedViaNetlify = response.ok;
@@ -260,10 +270,22 @@ END:VCALENDAR`;
                   Request ID {confirmed.id}
                 </p>
                 <h3 className="text-lg font-semibold text-white">
-                  Tune-Up Request Sent to Taylor
+                  {confirmed.submittedViaNetlify
+                    ? 'Tune-Up Request Sent to Taylor'
+                    : 'Request Ready — Tap Text Taylor Below to Send'}
                 </h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  Taylor reviews requests after 5:00 PM MT and will confirm your exact slot by text or email ({confirmed.clientEmail}). Want a faster reply? Tap <strong className="text-zinc-200">Text Taylor Now</strong> below.
+                  {confirmed.submittedViaNetlify ? (
+                    <>
+                      Your request was delivered to Mk6Taylor LLC. Taylor reviews requests after 5:00 PM MT and will confirm your slot by text or email ({confirmed.clientEmail}). Want a faster reply? Tap{' '}
+                      <strong className="text-zinc-200">Text Taylor</strong> below.
+                    </>
+                  ) : (
+                    <>
+                      Could not confirm automatic email delivery from this environment—tap{' '}
+                      <strong className="text-zinc-200">Text Taylor {TAYLOR_PHONE_DISPLAY}</strong> below to send your pre-filled slot and specs directly.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
