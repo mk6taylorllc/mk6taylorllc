@@ -396,9 +396,9 @@ $WingetApps = @(
     [PSCustomObject]@{ Id = "HandBrake.HandBrake"; Category = "Streaming & Creator"; Label = "HandBrake (Video Transcoder)"; Presets = @() }
 
     [PSCustomObject]@{ Id = "7zip.7zip"; Category = "Browsers & Utilities"; Label = "7-Zip (Fast Archive Extractor)"; Presets = @("gaming","creator","bench") }
-    [PSCustomObject]@{ Id = "Brave.Brave"; Category = "Browsers & Utilities"; Label = "Brave Browser (Built-In Adblock)"; Presets = @("gaming") }
+    [PSCustomObject]@{ Id = "Google.Chrome"; Category = "Browsers & Utilities"; Label = "Google Chrome"; Presets = @("gaming") }
     [PSCustomObject]@{ Id = "Mozilla.Firefox"; Category = "Browsers & Utilities"; Label = "Mozilla Firefox"; Presets = @() }
-    [PSCustomObject]@{ Id = "Google.Chrome"; Category = "Browsers & Utilities"; Label = "Google Chrome"; Presets = @() }
+    [PSCustomObject]@{ Id = "Brave.Brave"; Category = "Browsers & Utilities"; Label = "Brave Browser (Built-In Adblock)"; Presets = @() }
     [PSCustomObject]@{ Id = "Notepad++.Notepad++"; Category = "Browsers & Utilities"; Label = "Notepad++"; Presets = @("bench") }
     [PSCustomObject]@{ Id = "Microsoft.PowerToys"; Category = "Browsers & Utilities"; Label = "Microsoft PowerToys (FancyZones)"; Presets = @("creator") }
 
