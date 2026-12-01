@@ -1,0 +1,24 @@
+backend:
+  name: git-gateway
+  branch: main          # change if your branch has another name
+media_folder: "images"
+public_folder: "/images"
+collections:
+  - name: "gallery"
+    label: "Gallery Projects"
+    files:
+      - name: "projects"
+        label: "All Projects"
+        file: "projects.json"
+        fields:
+          - label: "Projects (newest first)"
+            name: "projects"
+            widget: "list"
+            summary: "Log #{{fields.log}}: {{fields.title}}"
+            fields:
+              - { label: "Log number", name: "log", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "text", widget: "text" }
+              - { label: "Main photo", name: "main", widget: "image" }
+              - { label: "Photo description (for Google / accessibility)", name: "alt", widget: "string" }
+              - { label: "Detail photos", name: "details", widget: "list", field: { label: "Photo", name: "photo", widget: "image" } }

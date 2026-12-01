@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mk6Taylor LLC Creator Guides: Pro stream settings, OBS audio chains, and PC optimization checklists.">
+    <title>Creator Knowledge Base | Mk6Taylor LLC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* GUIDES SPECIFIC STYLING */
+        .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 25px; margin-top: 40px; }
+        
+        .filter-tray { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
+        .filter-pill { 
+            background: var(--bg-slate); border: 1px solid var(--border); color: var(--text-mid); 
+            padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 0.75rem; 
+            font-weight: 700; text-transform: uppercase; transition: 0.3s;
+        }
+        .filter-pill.active { background: var(--electric-blue); color: #000; border-color: var(--electric-blue); }
+
+        .guide-card { 
+            background: #161a22; border: 1px solid #262c3a; padding: 30px; 
+            border-radius: 8px; display: flex; flex-direction: column; transition: 0.3s; 
+        }
+        .guide-card:hover { border-color: rgba(0, 216, 255, 0.4); }
+
+        .badge-cyan { 
+            font-size: 10px; font-weight: 900; background: rgba(0, 216, 255, 0.1); 
+            color: var(--electric-blue); border: 1px solid rgba(0, 216, 255, 0.3); 
+            padding: 4px 10px; border-radius: 2px; text-transform: uppercase;
+        }
+
+        .tldr-box { 
+            background: #0f1115; border: 1px solid #262c3a; padding: 20px; 
+            border-radius: 6px; margin: 20px 0; position: relative; 
+        }
+        .copy-btn { 
+            position: absolute; top: 15px; right: 15px; background: #1e2430; 
+            color: #fff; border: none; padding: 5px 12px; font-size: 10px; 
+            font-weight: 800; cursor: pointer; border-radius: 4px; 
+        }
+        .copy-btn:hover { background: var(--electric-blue); color: #000; }
+
+        .tldr-list { list-style: none; margin-top: 15px; }
+        .tldr-item { border-bottom: 1px solid #1e2430; padding: 8px 0; }
+        .tldr-label { display: block; font-size: 11px; color: #666; font-weight: 700; text-transform: uppercase; }
+        .tldr-value { font-family: monospace; font-size: 13px; color: #fff; }
+
+        .why-list { list-style: disc; padding-left: 20px; color: var(--text-mid); font-size: 13px; margin-top: 15px; }
+        .why-list li { margin-bottom: 8px; }
+
+        .banner-cta { 
+            margin-top: 60px; background: linear-gradient(90deg, #161a22, #1a2230); 
+            border: 1px solid rgba(0, 216, 255, 0.3); padding: 40px; border-radius: 8px; 
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        @media (max-width: 768px) { .guides-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="bg-deep">
+
+    <nav id="navbar" class="scrolled">
+        <div class="container">
+            <a href="index.html" class="logo">MK6TAYLOR <span class="accent-text">LLC</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="advisor.html">Advisor</a></li>
+                <li><a href="guides.html" style="color: var(--electric-blue)">Guides</a></li>
+                <li><a href="index.html#contact" class="nav-cta">Consultation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section container">
+        <header style="border-bottom: 1px solid #262c3a; padding-bottom: 40px; margin-bottom: 40px;">
+            <p style="color: var(--electric-blue); font-weight: 900; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;">Knowledge Base // Operational Intelligence</p>
+            <h1 style="font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin: 15px 0;">CREATOR & <span class="blue-text">PC TUNE-UP GUIDES</span></h1>
+            <p style="max-width: 700px; color: var(--text-mid);">No filler. Copy the exact bitrates, audio chains, and BIOS checks used on the Mk6Taylor studio bench.</p>
+            
+            <div class="filter-tray">
+                <button class="filter-pill active" onclick="filterGuides('All', this)">All Intel</button>
+                <button class="filter-pill" onclick="filterGuides('Streaming', this)">Streaming</button>
+                <button class="filter-pill" onclick="filterGuides('Recording & Export', this)">Recording</button>
+                <button class="filter-pill" onclick="filterGuides('Audio', this)">Audio</button>
+                <button class="filter-pill" onclick="filterGuides('PC Optimization', this)">PC Health</button>
+            </div>
+        </header>
+
+        <div class="guides-grid" id="guides-container">
+            <!-- JavaScript will inject guides here -->
+        </div>
+
+        <div class="banner-cta">
+            <div>
+                <h3 style="margin-bottom: 10px;">Need a professional to dial it in?</h3>
+                <p style="color: #666; font-size: 14px;">We offer 1-on-1 remote optimization sessions to maximize your frames and stream quality.</p>
+            </div>
+            <a href="index.html#contact" class="btn btn-primary" style="width: auto;">Book Remote Session</a>
+        </div>
+    </section>
+
+    <script>
+        const GUIDES = [
+            {
+                id: 'dual-stream-obs',
+                category: 'Streaming',
+                badge: 'OBS & MELD STUDIO',
+                title: 'Dual-Streaming Twitch + YouTube Without Frame Drops',
+                summary: 'Run 1440p60 horizontal streams alongside a 9:16 vertical feed on a single GPU without choking your upload speed.',
+                tldr: [
+                    { l: 'Twitch (1080p60)', v: '6,000 – 8,000 kbps CBR | H.264' },
+                    { l: 'YouTube (1440p60)', v: '12,000 – 16,000 kbps CBR | AV1/HEVC' },
+                    { l: 'Vertical (9:16)', v: '1080x1920 | Reuse Main Encoder' }
+                ],
+                why: ['AV1 cuts required bitrate in half', 'Reusing encoder avoids GPU lag', '2s Keyframe prevents buffering'],
+                cta: 'Check your hardware'
+            },
+            {
+                id: 'gaming-recording-export',
+                category: 'Recording & Export',
+                badge: '1440P60 & 4K60',
+                title: 'Best Recording Bitrates (No Foliage Blur)',
+                summary: 'Stop YouTube compression from turning games like Tarkov into a pixelated mess.',
+                tldr: [
+                    { l: 'OBS Recording', v: 'CQP Level 16 – 19' },
+                    { l: 'Format', v: 'Hybrid MP4 or MKV | 48 kHz' },
+                    { l: 'Export (1440p)', v: '30 Mbps | HEVC or AV1' }
+                ],
+                why: ['CQP saves space in menus', '1440p forces YouTube VP9 codec', 'Hybrid MP4 prevents crash corruption'],
+                cta: 'Test your rig'
+            },
+            {
+                id: 'clean-mic-chain',
+                category: 'Audio',
+                badge: 'XLR & USB AUDIO',
+                title: 'Clean Broadcast Mic Chain in OBS',
+                summary: 'Eliminate keyboard clatter and fan hum while keeping audio tracks separate for editing.',
+                tldr: [
+                    { l: 'Filter Order', v: '1. Suppress > 2. EQ > 3. Comp > 4. Limit' },
+                    { l: 'Compressor', v: 'Ratio 3.5:1 | Threshold -18 dB' },
+                    { l: 'Limiter', v: 'Ceiling at -3.0 dB' }
+                ],
+                why: ['Noise suppression first keeps compression clean', 'Limiter prevents jump-scare clipping', 'Track separation allows clean Shorts editing'],
+                cta: 'Book Audio Setup'
+            },
+            {
+                id: 'zero-stutter-checklist',
+                category: 'PC Optimization',
+                badge: 'FPS & STABILITY',
+                title: 'Pre-Stream PC Health Checklist',
+                summary: 'The exact baseline checks run on every Mk6Taylor LLC rig before it leaves the bench.',
+                tldr: [
+                    { l: 'BIOS', v: 'Enable XMP/EXPO + Resizable BAR' },
+                    { l: 'Windows', v: 'Game Mode: ON | Game Bar: OFF' },
+                    { l: 'Thermals', v: 'GPU < 75°C | CPU < 80°C under load' }
+                ],
+                why: ['XMP/EXPO recovers 15% CPU performance', 'Re-BAR allows GPU to access full VRAM', 'RAM hygiene smooths out 1% lows'],
+                cta: 'Book a Tune-Up'
+            }
+        ];
+
+        function renderGuides(filter = 'All') {
+            const container = document.getElementById('guides-container');
+            container.innerHTML = '';
+            
+            const filtered = filter === 'All' ? GUIDES : GUIDES.filter(g => g.category === filter);
+            
+            filtered.forEach(g => {
+                const card = document.createElement('article');
+                card.className = 'guide-card';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <span class="badge-cyan">${g.badge}</span>
+                        <span style="font-size:11px; color:#444;">3 MIN READ</span>
+                    </div>
+                    <h2 style="margin-bottom:10px;">${g.title}</h2>
+                    <p style="font-size:14px; color:#888; line-height:1.5;">${g.summary}</p>
+                    
+                    <div class="tldr-box">
+                        <span class="tldr-label" style="color:var(--electric-blue)">TL;DR Setup</span>
+                        <button class="copy-btn" onclick="copySettings('${g.id}')">COPY SETTINGS</button>
+                        <ul class="tldr-list">
+                            ${g.tldr.map(t => `
+                                <li class="tldr-item">
+                                    <span class="tldr-label">${t.l}</span>
+                                    <span class="tldr-value">${t.v}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <h4 style="font-size:11px; color:#555; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;">Why it works</h4>
+                    <ul class="why-list">${g.why.map(w => `<li>${w}</li>`).join('')}</ul>
+
+                    <div style="margin-top:auto; padding-top:20px;">
+                        <a href="${g.cta.includes('rig') ? 'advisor.html' : 'index.html#contact'}" class="btn-text" style="font-size:12px;">${g.cta} →</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterGuides(cat, btn) {
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGuides(cat);
+        }
+
+        function copySettings(id) {
+            const guide = GUIDES.find(g => g.id === id);
+            const text = `=== ${guide.title} ===\n` + guide.tldr.map(t => `• ${t.l}: ${t.v}`).join('\n') + `\nSource: https://mk6taylor.xyz`;
+            navigator.clipboard.writeText(text);
+            const btn = event.target;
+            const original = btn.innerText;
+            btn.innerText = "COPIED!";
+            setTimeout(() => btn.innerText = original, 2000);
+        }
+
+        window.onload = () => renderGuides();
+    </script>
+</body>
+</html>

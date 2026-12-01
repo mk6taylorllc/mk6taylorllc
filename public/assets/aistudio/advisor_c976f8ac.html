@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rig Advisor | Mk6Taylor LLC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .advisor-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .advisor-main { display: grid; grid-template-columns: 1fr 420px; gap: 30px; align-items: start; }
+        .step-module { background: #111115; border: 1px solid #262c3a; padding: 30px; border-radius: 8px; margin-bottom: 20px; position: relative; overflow: hidden; }
+        
+        .step-header { display: flex; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #1a1a20; padding-bottom: 12px; }
+        .step-num { background: var(--electric-blue); color: #000; font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 2px; margin-right: 12px; display: inline-block; line-height: 1.2; }
+        .tech-label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: white; letter-spacing: 2px; }
+
+        .search-wrapper { margin-bottom: 15px; }
+        .tech-search { width: 100%; background: #0a0a0b; border: 1px solid #262c3a; padding: 15px; color: white; border-radius: 4px; outline: none; font-family: inherit; font-size: 0.9rem; }
+        .tech-search:focus { border-color: var(--electric-blue); }
+
+        .hardware-tray { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-height: 180px; overflow-y: auto; padding-right: 5px; }
+        .hw-pill { background: #1a1a20; border: 1px solid #262c3a; color: #71717a; padding: 8px 14px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border-radius: 4px; transition: 0.2s; text-transform: uppercase; }
+        .hw-pill:hover { border-color: #fff; color: white; }
+        .hw-pill.selected { background: var(--electric-blue); color: white; border-color: var(--electric-blue); box-shadow: 0 0 15px rgba(0, 216, 255, 0.2); }
+
+        .verdict-box { background: #161a22; border: 1px solid var(--electric-blue); padding: 40px; border-radius: 8px; position: sticky; top: 100px; }
+        .fps-hero { font-size: 5.5rem; font-weight: 900; color: white; letter-spacing: -5px; line-height: 1; margin: 10px 0; }
+        
+        .obs-settings { background: #0a0a0b; border: 1px solid #262c3a; padding: 20px; border-radius: 4px; margin-top: 30px; }
+        .obs-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; border-bottom: 1px solid #161a22; padding-bottom: 8px; }
+        .obs-row span:first-child { color: #555; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; }
+        .obs-row span:last-child { color: white; font-weight: 700; }
+
+        .upgrade-path-card { margin-top: 20px; padding: 20px; background: linear-gradient(145deg, #1a1a20, #0a0a0b); border: 1px solid #262c3a; border-radius: 4px; }
+        .upgrade-path-card h4 { font-size: 0.7rem; color: var(--electric-blue); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; border-bottom: 1px solid #1a1a20; padding-bottom: 5px;}
+        .upgrade-item { font-size: 0.85rem; color: white; font-weight: 700; display: block; margin-bottom: 2px;}
+        .upgrade-tier { font-size: 0.65rem; color: #555; margin-bottom: 12px; display: block; text-transform: uppercase; font-weight: 800; }
+
+        .critical-warning { background: rgba(255, 77, 77, 0.1); border: 1px solid #ff4d4d; color: #ff4d4d; padding: 15px; border-radius: 4px; margin-top: 20px; font-size: 0.8rem; }
+        .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .toggle-btn { background: #1a1a20; border: 1px solid #262c3a; color: #555; padding: 8px 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+        .toggle-btn.active { border-color: var(--electric-blue); color: var(--electric-blue); }
+
+        @media (max-width: 1000px) { .advisor-main { grid-template-columns: 1fr; } .verdict-box { position: static; } }
+    </style>
+</head>
+<body class="bg-deep">
+
+    <nav id="navbar" class="scrolled">
+        <div class="container">
+            <a href="index.html" class="logo">MK6TAYLOR <span class="accent-text">LLC</span></a>
+            <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="advisor.html">Advisor</a></li>
+    <li><a href="guides.html">Guides</a></li> <!-- Add this line -->
+    <li><a href="index.html#contact" class="nav-cta">Consultation</a></li>
+</ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="advisor-container">
+            <div class="advisor-main">
+                
+                <div class="steps-column">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 40px;">Hardware Telemetry</h2>
+
+                    <!-- STEP 01 -->
+                    <div class="step-module">
+                        <div class="step-header"><span class="step-num">01</span><span class="tech-label">Core Hardware</span></div>
+                        <div class="search-wrapper">
+                            <input type="text" class="tech-search" id="gpu-search" placeholder="Search GPUs (5080, 4070, 7900)..." oninput="filter('gpu')">
+                            <div class="hardware-tray" id="gpu-tray"></div>
+                        </div>
+                        <div class="search-wrapper">
+                            <input type="text" class="tech-search" id="cpu-search" placeholder="Search CPUs (Ultra 7, 9800X3D, 14700K)..." oninput="filter('cpu')">
+                            <div class="hardware-tray" id="cpu-tray"></div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 02 -->
+                    <div class="step-module">
+                        <div class="step-header"><span class="step-num">02</span><span class="tech-label">Campaign Parameters</span></div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <label class="tech-label" style="font-size:0.6rem; color:#555; margin-bottom:8px;">Load Profile</label>
+                                <select id="game-val" class="tech-search" onchange="run()">
+                                    <option value="1.0">Standard (Fortnite / Rivals)</option>
+                                    <option value="0.75" selected>Heavy Optimization (Tarkov / DayZ)</option>
+                                    <option value="0.65">Unoptimized (GTA VI / Cyberpunk)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="tech-label" style="font-size:0.6rem; color:#555; margin-bottom:8px;">Resolution</label>
+                                <select id="res-val" class="tech-search" onchange="run()">
+                                    <option value="1.0">1080p Native</option>
+                                    <option value="0.72" selected>1440p Quad-HD</option>
+                                    <option value="0.48">4K Ultra-HD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 03 -->
+<div class="step-module">
+    <div class="step-header">
+        <span class="step-num">03</span>
+        <span class="tech-label">Network Bandwidth</span>
+    </div>
+    
+    <div class="input-unit-wrapper">
+        <!-- The arrows will now be invisible -->
+        <input type="number" id="net-val" value="20" class="tech-search" oninput="run()">
+        <span class="unit-label">Mbps Upload</span>
+    </div>
+
+    <div style="display:flex; gap:15px; margin-top:15px;">
+        <a href="https://www.speedtest.net" target="_blank" style="color:var(--electric-blue); font-size:0.65rem; font-weight:800; text-decoration:none; letter-spacing:1px;">[ VERIFY VIA SPEEDTEST.NET ]</a>
+    </div>
+</div>
+
+                    <!-- STEP 04 -->
+                    <div class="step-module">
+                        <div class="step-header"><span class="step-num">04</span><span class="tech-label">Production Load</span></div>
+                        <div class="toggle-group">
+                            <button id="toggle-multi" class="toggle-btn" onclick="toggleOption('multi')">+ MULTI-STREAMING</button>
+                            <button id="toggle-rec" class="toggle-btn" onclick="toggleOption('rec')">+ LOCAL RECORDING</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verdict-column">
+                    <div class="verdict-box">
+                        <div class="fps-hero" id="fps-out">--</div>
+                        <p id="grade-out" style="font-weight: 800; color: white; text-transform: uppercase;">ANALYZING...</p>
+
+                        <div class="obs-settings">
+                            <span class="tech-label" style="font-size:0.6rem; color:var(--electric-blue); margin-bottom:10px;">Master Stream Config</span>
+                            <div class="obs-row"><span>Encoder</span><span id="enc-out">--</span></div>
+                            <div class="obs-row"><span>Bitrate</span><span id="bit-out">--</span></div>
+                            <div class="obs-row"><span>Target</span><span>1080P60 STABLE</span></div>
+                        </div>
+
+                        <!-- STRATEGIC UPGRADE CARD -->
+                        <div id="upgrade-path-area"></div>
+
+                        <div id="warn-out"></div>
+                        <a href="index.html#contact" class="btn btn-primary" style="margin-top: 30px; width: 100%; text-align: center; display: block; border:none;">Request Professional Build Quote</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const gpus = [
+            { name: "RTX 5090", pwr: 10, enc: "AV1 / NVENC" }, { name: "RTX 5080", pwr: 9.6, enc: "AV1 / NVENC" },
+            { name: "RX 9070 XT", pwr: 9.4, enc: "AV1 / AMF" }, { name: "RTX 5070", pwr: 8.5, enc: "AV1 / NVENC" },
+            { name: "RTX 4070 Super", pwr: 8.2, enc: "AV1 / NVENC" }, { name: "RX 7800 XT", pwr: 7.8, enc: "AV1 / AMF" },
+            { name: "RTX 3080", pwr: 7.5, enc: "NVENC" }, { name: "RTX 4060 Ti", pwr: 6.2, enc: "AV1 / NVENC" },
+            { name: "RTX 3060 12GB", pwr: 4.8, enc: "NVENC" }, { name: "RTX 3050", pwr: 3.5, enc: "NVENC" }
+        ];
+
+        const cpus = [
+            { name: "Ryzen 7 9800X3D", pwr: 10 }, { name: "Core Ultra 9 285K", pwr: 10 },
+            { name: "Ryzen 7 7800X3D", pwr: 9.8 }, { name: "Core Ultra 7 265K", pwr: 9.2 },
+            { name: "Core i7-14700K", pwr: 9.4 }, { name: "Core Ultra 5 245K", pwr: 8.2 },
+            { name: "Ryzen 7 9700X", pwr: 8.8 }, { name: "Core i5-12400", pwr: 6.2 },
+            { name: "Ryzen 5 5600X", pwr: 5.8 }
+        ];
+
+        let selGPU = gpus[4]; let selCPU = cpus[3];
+        let options = { multi: false, rec: false };
+
+        function filter(type) {
+            const q = document.getElementById(type + '-search').value.toLowerCase();
+            const tray = document.getElementById(type + '-tray');
+            const data = type === 'gpu' ? gpus : cpus;
+            tray.innerHTML = '';
+            const filtered = q ? data.filter(i => i.name.toLowerCase().includes(q)) : data.slice(0, 8);
+            filtered.forEach(item => {
+                const pill = document.createElement('div');
+                pill.className = `hw-pill ${(type === 'gpu' ? selGPU : selCPU).name === item.name ? 'selected' : ''}`;
+                pill.innerText = item.name;
+                pill.onclick = () => { if(type === 'gpu') selGPU = item; else selCPU = item; filter(type); run(); };
+                tray.appendChild(pill);
+            });
+        }
+
+        function toggleOption(opt) {
+            options[opt] = !options[opt];
+            document.getElementById('toggle-' + opt).classList.toggle('active', options[opt]);
+            run();
+        }
+
+        function run() {
+            const res = parseFloat(document.getElementById('res-val').value);
+            const game = parseFloat(document.getElementById('game-val').value);
+            const net = parseFloat(document.getElementById('net-val').value);
+
+            let overhead = options.multi ? 0.15 : 0;
+            overhead += options.rec ? 0.08 : 0;
+
+            const base = ((selGPU.pwr * 0.75) + (selCPU.pwr * 0.25)) * (1 - overhead);
+            const fps = Math.floor(base * 20 * res * game);
+
+            document.getElementById('fps-out').innerText = `${fps - 5}-${fps + 10}`;
+            document.getElementById('grade-out').innerText = base > 7.5 ? "ULTRA BROADCAST" : base > 5.5 ? "STABLE 1080P" : "BALANCED PERFORMANCE";
+            document.getElementById('enc-out').innerText = selGPU.enc;
+            document.getElementById('bit-out').innerText = Math.min(net * 0.75, 8.5).toFixed(1) + " Mbps";
+
+            const upgradeArea = document.getElementById('upgrade-path-area');
+            if (base < 8.2) {
+                upgradeArea.innerHTML = `
+                    <div class="upgrade-path-card">
+                        <h4>Strategic Path to Ultra</h4>
+                        <span class="upgrade-item">> RTX 5070 SERIES</span>
+                        <span class="upgrade-tier">Tier: Enthusiast Grade</span>
+                        <span class="upgrade-item">> CORE ULTRA 7 / R7 9800X3D</span>
+                        <span class="upgrade-tier">Tier: Professional Performance</span>
+                        <p style="font-size:0.65rem; color:#555; font-style:italic;">*Component availability varies. Mk6Taylor LLC can source and tune this specific loadout for your build.</p>
+                    </div>`;
+            } else {
+                upgradeArea.innerHTML = `<div class="upgrade-path-card" style="border-color:var(--electric-blue);"><span style="color:white; font-size:0.8rem; font-weight:800;">ENHANCED OPERATOR STATUS</span><p style="font-size:0.65rem; color:#555; margin-top:5px;">Current hardware configuration meets professional 2026 broadcast standards.</p></div>`;
+            }
+        }
+        window.onload = () => { filter('gpu'); filter('cpu'); run(); };
+    </script>
+</body>
+</html>

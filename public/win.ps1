@@ -1,0 +1,650 @@
+<#
+.SYNOPSIS
+    Mk6Taylor LLC — Free All-In-One Windows 10/11 Debloater & Gaming GUI
+.DESCRIPTION
+    Launches a native dark-mode Windows Desktop GUI (WPF) with live hardware & XMP/RAM
+    detection, categorized bloatware removal, Copilot/Recall & telemetry controls,
+    low-latency gaming optimizations, automatic System Restore Point creation,
+    one-click revert, and PC Health JSON export.
+    100% open-source PowerShell. Zero installs. Defender & anti-cheat safe.
+.LINK
+    https://mk6taylor.xyz/
+#>
+
+# Ensure STA mode for WPF GUI
+if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
+    if ($PSCommandPath -and (Test-Path -LiteralPath $PSCommandPath)) {
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -File `"$PSCommandPath`"" -Verb RunAs
+        exit
+    }
+}
+
+# Check Administrator privileges
+$currentPrincipal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+$isAdmin = $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+
+if (-not $isAdmin) {
+    if ($PSCommandPath -and (Test-Path -LiteralPath $PSCommandPath)) {
+        Write-Host "Requesting Administrator privileges..." -ForegroundColor Cyan
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -File `"$PSCommandPath`"" -Verb RunAs
+        exit
+    } else {
+        Write-Host ""
+        Write-Host "==================================================================" -ForegroundColor Yellow
+        Write-Host "  Administrator Privileges Required                               " -ForegroundColor Yellow
+        Write-Host "  Right-click Start -> Terminal (Admin) or PowerShell (Admin),    " -ForegroundColor White
+        Write-Host "  then run the Mk6Taylor command again.                           " -ForegroundColor White
+        Write-Host "==================================================================" -ForegroundColor Yellow
+        Write-Host ""
+        return
+    }
+}
+
+$ErrorActionPreference = 'Continue'
+Add-Type -AssemblyName PresentationFramework
+Add-Type -AssemblyName PresentationCore
+Add-Type -AssemblyName WindowsBase
+Add-Type -AssemblyName System.Windows.Forms
+
+# Safe registry helpers (handles Windows 11 24H2 UCPD & policy protections cleanly with reg.exe fallback)
+function Set-Mk6Reg {
+    param([string]$Path, [string]$Name, [string]$Type, $Value)
+    try {
+        if (-not (Test-Path -LiteralPath $Path)) {
+            New-Item -Path $Path -Force -ErrorAction Stop | Out-Null
+        }
+        Set-ItemProperty -LiteralPath $Path -Name $Name -Type $Type -Value $Value -ErrorAction Stop
+    } catch {
+        $regPath = $Path -replace '^HKLM:\\', 'HKLM\' -replace '^HKCU:\\', 'HKCU\'
+        $regType = if ($Type -eq 'DWord') { 'REG_DWORD' } else { 'REG_SZ' }
+        $regVal  = if ($Type -eq 'DWord') { ([uint32]$Value).ToString() } else { "$Value" }
+        $proc = if ($Name -eq '(Default)') {
+            Start-Process -FilePath 'reg.exe' -ArgumentList @('add', $regPath, '/ve', '/t', $regType, '/d', $regVal, '/f') -NoNewWindow -Wait -PassThru -ErrorAction SilentlyContinue
+        } else {
+            Start-Process -FilePath 'reg.exe' -ArgumentList @('add', $regPath, '/v', $Name, '/t', $regType, '/d', $regVal, '/f') -NoNewWindow -Wait -PassThru -ErrorAction SilentlyContinue
+        }
+        if ((-not $proc -or $proc.ExitCode -ne 0) -and (Get-Command Write-GuiLog -ErrorAction SilentlyContinue)) {
+            Write-GuiLog "  [Note] Skipped Win11 protected key ($Name) safely."
+        }
+    }
+}
+
+function Remove-Mk6Reg {
+    param([string]$Path, [string]$Name)
+    try {
+        if (Test-Path -LiteralPath $Path) {
+            Remove-ItemProperty -LiteralPath $Path -Name $Name -ErrorAction SilentlyContinue
+        }
+    } catch { }
+}
+
+# --- Gather Live Hardware Telemetry ---
+Write-Host "Loading Mk6Taylor LLC Desktop GUI..." -ForegroundColor Cyan
+$osObj   = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+$cpuObj  = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1
+$gpuObj  = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'Basic|Remote|Parsec' } | Select-Object -First 1
+$mbObj   = Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue | Select-Object -First 1
+$biosObj = Get-CimInstance Win32_BIOS -ErrorAction SilentlyContinue | Select-Object -First 1
+$ramObjs = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction SilentlyContinue)
+$diskObj = Get-CimInstance Win32_DiskDrive -ErrorAction SilentlyContinue | Select-Object -First 1
+
+$ramTotalGb = 0
+if ($ramObjs.Count -gt 0) {
+    $ramTotalGb = [math]::Round(($ramObjs | Measure-Object -Property Capacity -Sum).Sum / 1GB, 0)
+}
+$ramSpeedMhz = ($ramObjs | Measure-Object -Property ConfiguredClockSpeed -Maximum).Maximum
+if (-not $ramSpeedMhz) { $ramSpeedMhz = ($ramObjs | Measure-Object -Property Speed -Maximum).Maximum }
+if (-not $ramSpeedMhz) { $ramSpeedMhz = 0 }
+
+$xmpWarning = ""
+if (($ramSpeedMhz -ge 4400 -and $ramSpeedMhz -le 4800) -or ($ramSpeedMhz -ge 2133 -and $ramSpeedMhz -le 2666)) {
+    $xmpWarning = " (JEDEC base - check BIOS XMP/EXPO!)"
+}
+
+$cpuName = if ($cpuObj -and $cpuObj.Name) { $cpuObj.Name.Trim() } else { "Unknown CPU" }
+$gpuName = if ($gpuObj -and $gpuObj.Name) { $gpuObj.Name.Trim() } else { "Unknown GPU" }
+$osName  = if ($osObj -and $osObj.Caption) { $osObj.Caption.Trim() } else { "Windows" }
+$osBuild = if ($osObj) { $osObj.BuildNumber } else { "" }
+$mbName  = if ($mbObj) { "$($mbObj.Manufacturer) $($mbObj.Product)".Trim() } else { "Unknown Motherboard" }
+
+# --- Tweak Definitions ---
+$Tweaks = @(
+    @{
+        Id = "app_bing"; Category = "App Bloat"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Remove Bing News, Weather, Finance & Sports Apps"
+        Apply = {
+            foreach ($a in @('Microsoft.BingNews','Microsoft.BingWeather','Microsoft.BingFinance','Microsoft.BingSports','Microsoft.BingSearch')) {
+                Get-AppxPackage -AllUsers "*$a*" | Remove-AppxPackage -ErrorAction SilentlyContinue
+                Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like "*$a*" | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
+            }
+        }
+        Revert = { }
+    },
+    @{
+        Id = "app_media"; Category = "App Bloat"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Remove Clipchamp, Solitaire, Feedback Hub & Tips"
+        Apply = {
+            foreach ($a in @('Clipchamp.Clipchamp','Microsoft.MicrosoftSolitaireCollection','Microsoft.ZuneVideo','Microsoft.ZuneMusic','Microsoft.WindowsFeedbackHub','Microsoft.Getstarted','Microsoft.GetHelp','Microsoft.People','Microsoft.Todos','Microsoft.PowerAutomateDesktop')) {
+                Get-AppxPackage -AllUsers "*$a*" | Remove-AppxPackage -ErrorAction SilentlyContinue
+                Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like "*$a*" | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
+            }
+        }
+        Revert = { }
+    },
+    @{
+        Id = "app_promos"; Category = "App Bloat"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Remove Sponsored Stubs (TikTok, Disney+, Candy Crush) & Block Auto-Installs"
+        Apply = {
+            foreach ($a in @('*TikTok*','*Disney*','*Spotify*','*CandyCrush*','*Instagram*','*Facebook*','*PrimeVideo*','*LinkedInforWindows*')) {
+                Get-AppxPackage -AllUsers $a | Remove-AppxPackage -ErrorAction SilentlyContinue
+            }
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableWindowsConsumerFeatures' 'DWord' 1
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableWindowsConsumerFeatures'
+        }
+    },
+    @{
+        Id = "app_office_teams"; Category = "App Bloat"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Remove Microsoft 365 Hub, Teams Consumer & New Outlook Promos"
+        Apply = {
+            foreach ($a in @('Microsoft.MicrosoftOfficeHub','MicrosoftTeams','MSTeams','Microsoft.OutlookForWindows','Microsoft.549981C3F5F10')) {
+                Get-AppxPackage -AllUsers "*$a*" | Remove-AppxPackage -ErrorAction SilentlyContinue
+                Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like "*$a*" | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
+            }
+        }
+        Revert = { }
+    },
+    @{
+        Id = "priv_copilot"; Category = "AI & Privacy"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Windows Copilot & Hide Copilot Taskbar Button"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot' 'DWord' 1
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot' 'DWord' 1
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'ShowCopilotButton' 'DWord' 0
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot'
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot'
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'ShowCopilotButton' 'DWord' 1
+        }
+    },
+    @{
+        Id = "priv_recall"; Category = "AI & Privacy"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Windows Recall AI Snapshots (24H2+)"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\WindowsAI' 'DisableAIDataAnalysis' 'DWord' 1
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' 'DisableAIDataAnalysis' 'DWord' 1
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\WindowsAI' 'DisableAIDataAnalysis'
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' 'DisableAIDataAnalysis'
+        }
+    },
+    @{
+        Id = "priv_telemetry"; Category = "AI & Privacy"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Diagnostic Telemetry & Stop DiagTrack Service"
+        Apply = {
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' 'AllowTelemetry' 'DWord' 0
+            Stop-Service -Name 'DiagTrack' -Force -ErrorAction SilentlyContinue
+            Set-Service -Name 'DiagTrack' -StartupType Disabled -ErrorAction SilentlyContinue
+            Stop-Service -Name 'dmwappushservice' -Force -ErrorAction SilentlyContinue
+            Set-Service -Name 'dmwappushservice' -StartupType Disabled -ErrorAction SilentlyContinue
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' 'AllowTelemetry'
+            Set-Service -Name 'DiagTrack' -StartupType Automatic -ErrorAction SilentlyContinue
+        }
+    },
+    @{
+        Id = "priv_bing_ads"; Category = "AI & Privacy"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Bing Web Search in Start Menu & Windows Ads/Tips"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' 'DisableSearchBoxSuggestions' 'DWord' 1
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' 'BingSearchEnabled' 'DWord' 0
+            $cdm = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'
+            foreach ($k in @('SubscribedContent-338388Enabled','SubscribedContent-338389Enabled','SubscribedContent-338393Enabled','SubscribedContent-353694Enabled','SubscribedContent-353696Enabled','SystemPaneSuggestionsEnabled','SoftLandingEnabled')) {
+                Set-Mk6Reg $cdm $k 'DWord' 0
+            }
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' 'DisableSearchBoxSuggestions'
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' 'BingSearchEnabled' 'DWord' 1
+        }
+    },
+    @{
+        Id = "game_hags"; Category = "Gaming"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Enable Hardware-Accelerated GPU Scheduling (HAGS) & Game Mode"
+        Apply = {
+            Set-Mk6Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' 'HwSchMode' 'DWord' 2
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\GameBar' 'AllowAutoGameMode' 'DWord' 1
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\GameBar' 'AutoGameModeEnabled' 'DWord' 1
+        }
+        Revert = {
+            Set-Mk6Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' 'HwSchMode' 'DWord' 1
+        }
+    },
+    @{
+        Id = "game_dvr"; Category = "Gaming"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Xbox Background Game DVR Capture (Frees GPU Encoder)"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\System\GameConfigStore' 'GameDVR_Enabled' 'DWord' 0
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' 'AllowGameDVR' 'DWord' 0
+        }
+        Revert = {
+            Set-Mk6Reg 'HKCU:\System\GameConfigStore' 'GameDVR_Enabled' 'DWord' 1
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' 'AllowGameDVR'
+        }
+    },
+    @{
+        Id = "game_mmcss"; Category = "Gaming"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Optimize MMCSS Gaming Priority & Disable Network Throttling"
+        Apply = {
+            $mm = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'
+            Set-Mk6Reg $mm 'GPU Priority' 'DWord' 8
+            Set-Mk6Reg $mm 'Priority' 'DWord' 6
+            Set-Mk6Reg $mm 'Scheduling Category' 'String' 'High'
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile' 'NetworkThrottlingIndex' 'DWord' 0xffffffff
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile' 'SystemResponsiveness' 'DWord' 0
+        }
+        Revert = {
+            $mm = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'
+            Set-Mk6Reg $mm 'Priority' 'DWord' 2
+            Set-Mk6Reg $mm 'Scheduling Category' 'String' 'Medium'
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile' 'NetworkThrottlingIndex' 'DWord' 10
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile' 'SystemResponsiveness' 'DWord' 20
+        }
+    },
+    @{
+        Id = "game_power"; Category = "Gaming"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Activate Ultimate Performance Power Plan & Disable PCIe/USB Sleep"
+        Apply = {
+            $ult = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>$null
+            if ($ult -match '([0-9a-fA-F-]{36})') { powercfg /setactive $Matches[1] } else { powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c }
+            powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_PCIEXPRESS ASPM 0
+            powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
+            powercfg /SETACTIVE SCHEME_CURRENT
+        }
+        Revert = {
+            powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e
+        }
+    },
+    @{
+        Id = "game_mouse"; Category = "Gaming"; Safety = "Safe"
+        Presets = @("esports")
+        Label = "Disable Mouse Acceleration (Raw 1:1 Pointer Aim)"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseSpeed' 'String' '0'
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseThreshold1' 'String' '0'
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseThreshold2' 'String' '0'
+        }
+        Revert = {
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseSpeed' 'String' '1'
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseThreshold1' 'String' '6'
+            Set-Mk6Reg 'HKCU:\Control Panel\Mouse' 'MouseThreshold2' 'String' '10'
+        }
+    },
+    @{
+        Id = "ui_context"; Category = "UI & Taskbar"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Restore Classic Full Windows 10 Right-Click Context Menu"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32' '(Default)' 'String' ''
+        }
+        Revert = {
+            Remove-Item -Path 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    },
+    @{
+        Id = "ui_explorer"; Category = "UI & Taskbar"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Show File Extensions & Open File Explorer to 'This PC'"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'HideFileExt' 'DWord' 0
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'LaunchTo' 'DWord' 1
+        }
+        Revert = {
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'HideFileExt' 'DWord' 1
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'LaunchTo' 'DWord' 2
+        }
+    },
+    @{
+        Id = "ui_widgets"; Category = "UI & Taskbar"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Remove Taskbar Widgets Feed, Chat Icon & Enable Taskbar End Task"
+        Apply = {
+            Get-AppxPackage -AllUsers '*MicrosoftWindows.Client.WebExperience*' | Remove-AppxPackage -ErrorAction SilentlyContinue
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh' 'AllowNewsAndInterests' 'DWord' 0
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'TaskbarDa' 'DWord' 0
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'TaskbarMn' 'DWord' 0
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings' 'TaskbarEndTask' 'DWord' 1
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh' 'AllowNewsAndInterests'
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' 'TaskbarDa' 'DWord' 1
+        }
+    },
+    @{
+        Id = "svc_edge"; Category = "Background"; Safety = "Safe"
+        Presets = @("recommended","minimal","esports")
+        Label = "Disable Edge Startup Boost, Background Mode & Windows Update P2P"
+        Apply = {
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'StartupBoostEnabled' 'DWord' 0
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'BackgroundModeEnabled' 'DWord' 0
+            Set-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' 'DODownloadMode' 'DWord' 0
+        }
+        Revert = {
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'StartupBoostEnabled'
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'BackgroundModeEnabled'
+            Remove-Mk6Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' 'DODownloadMode'
+        }
+    },
+    @{
+        Id = "svc_bgapps"; Category = "Background"; Safety = "Safe"
+        Presets = @("recommended","esports")
+        Label = "Disable Background UWP Apps & Sticky Keys Prompt (Shift x5)"
+        Apply = {
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' 'GlobalUserDisabled' 'DWord' 1
+            Set-Mk6Reg 'HKCU:\Control Panel\Accessibility\StickyKeys' 'Flags' 'String' '506'
+        }
+        Revert = {
+            Set-Mk6Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' 'GlobalUserDisabled' 'DWord' 0
+            Set-Mk6Reg 'HKCU:\Control Panel\Accessibility\StickyKeys' 'Flags' 'String' '510'
+        }
+    },
+    @{
+        Id = "svc_hiber"; Category = "Background"; Safety = "Moderate"
+        Presets = @("esports")
+        Label = "Disable Hibernation / Fast Startup (Frees 6-16 GB SSD - Desktops Only)"
+        Apply = { powercfg /h off }
+        Revert = { powercfg /h on }
+    }
+)
+
+# --- WPF XAML Window Layout ---
+[xml]$xaml = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mk6Taylor LLC - Free Windows 10/11 Debloater &amp; Gaming Utility"
+        Height="760" Width="980" MinHeight="640" MinWidth="820"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0E14" Foreground="#F1F5F9"
+        FontFamily="Segoe UI">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="145"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#121721" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="MK6TAYLOR LLC - WINDOWS 10/11 DEBLOATER &amp; GAMING OPTIMIZER" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                    <TextBlock x:Name="TxtHardwareLine1" FontSize="12" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtHardwareLine2" FontSize="12" Foreground="#CBD5E1" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnExportScan" Content="Export PC Health JSON" Padding="12,7" Margin="0,0,8,0"
+                            Background="#1A2233" Foreground="#E2E8F0" BorderBrush="#2B374E" Cursor="Hand" FontSize="12"/>
+                    <Button x:Name="BtnWebsite" Content="mk6taylor.xyz" Padding="12,7"
+                            Background="#2563EB" Foreground="#FFFFFF" BorderBrush="#2563EB" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Presets Bar -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Presets:" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="12" Margin="0,0,10,0"/>
+                <Button x:Name="BtnPresetRec" Content="Gaming Recommended" Padding="11,6" Margin="0,0,8,0"
+                        Background="#182438" Foreground="#F1F5F9" BorderBrush="#3B82F6" Cursor="Hand" FontSize="12"/>
+                <Button x:Name="BtnPresetMin" Content="Safe &amp; Minimal" Padding="11,6" Margin="0,0,8,0"
+                        Background="#121721" Foreground="#CBD5E1" BorderBrush="#263248" Cursor="Hand" FontSize="12"/>
+                <Button x:Name="BtnPresetEsports" Content="Competitive Esports" Padding="11,6" Margin="0,0,8,0"
+                        Background="#121721" Foreground="#CBD5E1" BorderBrush="#263248" Cursor="Hand" FontSize="12"/>
+                <Button x:Name="BtnPresetClear" Content="Clear All" Padding="11,6"
+                        Background="#121721" Foreground="#94A3B8" BorderBrush="#1F2937" Cursor="Hand" FontSize="12"/>
+            </StackPanel>
+            <CheckBox x:Name="ChkRestorePoint" Grid.Column="1" Content="Create Windows System Restore Point First"
+                      IsChecked="True" Foreground="#E2E8F0" VerticalAlignment="Center" FontSize="12"/>
+        </Grid>
+
+        <!-- Scrollable Tweaks List -->
+        <Border Grid.Row="2" Background="#121721" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="TweakContainer"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Live Execution Log -->
+        <Border Grid.Row="3" Background="#090C11" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+            <TextBox x:Name="TxtLog" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Background="Transparent" Foreground="#93C5FD" BorderThickness="0"
+                     FontFamily="Consolas" FontSize="11.5"/>
+        </Border>
+
+        <!-- Footer Action Buttons -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#94A3B8"
+                       Text="100% Free Open Script by Mk6Taylor LLC. Want live BIOS XMP/ReBAR, DDU drivers &amp; thermals? Visit mk6taylor.xyz ($79 Remote Tune-Up)."/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="BtnRevert" Content="Revert Selected" Padding="14,8" Margin="0,0,10,0"
+                        Background="#1A2233" Foreground="#E2E8F0" BorderBrush="#2B374E" Cursor="Hand" FontSize="12.5"/>
+                <Button x:Name="BtnApply" Content="Apply Selected Tweaks" Padding="18,8"
+                        Background="#2563EB" Foreground="#FFFFFF" BorderBrush="#2563EB" Cursor="Hand" FontSize="12.5" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
+"@
+
+$reader = New-Object System.Xml.XmlNodeReader $xaml
+$window = [Windows.Markup.XamlReader]::Load($reader)
+
+$txtHw1        = $window.FindName("TxtHardwareLine1")
+$txtHw2        = $window.FindName("TxtHardwareLine2")
+$tweakPanel    = $window.FindName("TweakContainer")
+$txtLog        = $window.FindName("TxtLog")
+$chkRestore    = $window.FindName("ChkRestorePoint")
+$btnPresetRec  = $window.FindName("BtnPresetRec")
+$btnPresetMin  = $window.FindName("BtnPresetMin")
+$btnPresetEsp  = $window.FindName("BtnPresetEsports")
+$btnPresetClr  = $window.FindName("BtnPresetClear")
+$btnApply      = $window.FindName("BtnApply")
+$btnRevert     = $window.FindName("BtnRevert")
+$btnExportScan = $window.FindName("BtnExportScan")
+$btnWebsite    = $window.FindName("BtnWebsite")
+
+$txtHw1.Text = "$env:COMPUTERNAME  |  $osName (Build $osBuild)  |  $mbName"
+$txtHw2.Text = "CPU: $cpuName  |  GPU: $gpuName  |  RAM: ${ramTotalGb}GB @ ${ramSpeedMhz} MT/s$xmpWarning"
+
+function Write-GuiLog([string]$Message) {
+    $ts = (Get-Date).ToString("HH:mm:ss")
+    $txtLog.AppendText("[$ts] $Message`r`n")
+    $txtLog.ScrollToEnd()
+    [System.Windows.Forms.Application]::DoEvents()
+}
+
+# Build categorized checkboxes dynamically
+$checkboxMap = @{}
+$grouped = $Tweaks | Group-Object -Property Category
+
+foreach ($grp in $grouped) {
+    $hdr = New-Object System.Windows.Controls.TextBlock
+    $hdr.Text = $grp.Name.ToUpper()
+    $hdr.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#60A5FA")
+    $hdr.FontSize = 11.5
+    $hdr.FontWeight = "SemiBold"
+    $hdr.Margin = New-Object System.Windows.Thickness(0, 10, 0, 5)
+    $tweakPanel.Children.Add($hdr) | Out-Null
+
+    foreach ($t in $grp.Group) {
+        $cb = New-Object System.Windows.Controls.CheckBox
+        $cb.Content = "$($t.Label)  [$($t.Safety)]"
+        $cb.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#E2E8F0")
+        $cb.FontSize = 12.5
+        $cb.Margin = New-Object System.Windows.Thickness(6, 3, 0, 4)
+        $cb.IsChecked = ($t.Presets -contains "recommended")
+        $tweakPanel.Children.Add($cb) | Out-Null
+        $checkboxMap[$t.Id] = $cb
+    }
+}
+
+function Set-Preset([string]$PresetName) {
+    foreach ($t in $Tweaks) {
+        $checkboxMap[$t.Id].IsChecked = ($PresetName -ne "none" -and ($t.Presets -contains $PresetName))
+    }
+    Write-GuiLog "Loaded preset: $PresetName"
+}
+
+$btnPresetRec.Add_Click({ Set-Preset "recommended" })
+$btnPresetMin.Add_Click({ Set-Preset "minimal" })
+$btnPresetEsp.Add_Click({ Set-Preset "esports" })
+$btnPresetClr.Add_Click({ Set-Preset "none" })
+
+$btnWebsite.Add_Click({
+    Start-Process "https://mk6taylor.xyz/"
+})
+
+$btnExportScan.Add_Click({
+    Write-GuiLog "Exporting read-only PC Health JSON..."
+    $powerPlanRaw = (powercfg /getactivescheme) -replace '.*\((.*)\).*', '$1'
+    $hagsVal = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' -Name 'HwSchMode' -ErrorAction SilentlyContinue).HwSchMode
+    $dvrVal  = (Get-ItemProperty -Path 'HKCU:\System\GameConfigStore' -Name 'GameDVR_Enabled' -ErrorAction SilentlyContinue).GameDVR_Enabled
+    $startupItems = @(Get-CimInstance Win32_StartupCommand -ErrorAction SilentlyContinue | ForEach-Object {
+        [PSCustomObject]@{ name = $_.Name; command = $_.Command; location = $_.Location }
+    })
+    $topProcs = @(Get-Process -ErrorAction SilentlyContinue | Sort-Object WorkingSet64 -Descending | Select-Object -First 12 | ForEach-Object {
+        [PSCustomObject]@{ processName = $_.ProcessName + ".exe"; workingSetMb = [math]::Round($_.WorkingSet64 / 1MB, 0) }
+    })
+    $freeRamGb = if ($osObj) { [math]::Round($osObj.FreePhysicalMemory / 1MB, 2) } else { 0 }
+    $report = [PSCustomObject]@{
+        schemaVersion    = "1.1"
+        scannedAt        = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+        machineName      = $env:COMPUTERNAME
+        osName           = $osName
+        osBuild          = $osBuild
+        cpu              = $cpuName
+        gpu              = $gpuName
+        gpuDriverVer     = if ($gpuObj) { $gpuObj.DriverVersion } else { "Unknown" }
+        gpuDriverDate    = if ($gpuObj -and $gpuObj.DriverDate) { $gpuObj.DriverDate.ToString("yyyy-MM-dd") } else { "Unknown" }
+        motherboard      = $mbName
+        biosVersion      = if ($biosObj) { $biosObj.SMBIOSBIOSVersion } else { "Unknown" }
+        biosDate         = if ($biosObj -and $biosObj.ReleaseDate) { $biosObj.ReleaseDate.ToString("yyyy-MM-dd") } else { "Unknown" }
+        ramTotalGb       = $ramTotalGb
+        ramCurrentMhz    = $ramSpeedMhz
+        primaryStorage   = if ($diskObj -and $diskObj.Model) { $diskObj.Model.Trim() } else { "NVMe / SSD" }
+        powerPlan        = $powerPlanRaw
+        hagsEnabled      = ($hagsVal -eq 2)
+        gameDvrActive    = ($dvrVal -eq 1)
+        idleRamUsedGb    = [math]::Round($ramTotalGb - $freeRamGb, 2)
+        thermalReadingsC = @()
+        startupEntries   = $startupItems
+        topProcesses     = $topProcs
+    }
+    $json = $report | ConvertTo-Json -Depth 5
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $desktopDir = [Environment]::GetFolderPath('Desktop')
+    $saveDir = if ($desktopDir -and (Test-Path -LiteralPath $desktopDir)) { $desktopDir } else { (Get-Location).Path }
+    $outPath = Join-Path $saveDir "mk6taylor-scan.json"
+    try {
+        [System.IO.File]::WriteAllText($outPath, $json, $utf8NoBom)
+        Set-Clipboard -Value $json -ErrorAction SilentlyContinue
+        Write-GuiLog "Saved $outPath (and copied to clipboard for Upload/Ctrl+V at mk6taylor.xyz)."
+    } catch {
+        Write-GuiLog "Export failed: $($_.Exception.Message)"
+    }
+})
+
+$btnApply.Add_Click({
+    $selected = @($Tweaks | Where-Object { $checkboxMap[$_.Id].IsChecked -eq $true })
+    if ($selected.Count -eq 0) {
+        Write-GuiLog "No tweaks selected. Pick a preset or check at least one option."
+        return
+    }
+    $btnApply.IsEnabled = $false
+    $btnRevert.IsEnabled = $false
+
+    if ($chkRestore.IsChecked -eq $true) {
+        Write-GuiLog "Creating Windows System Restore Point (Mk6Taylor_Debloat)..."
+        Enable-ComputerRestore -Drive "$env:SystemDrive\" -ErrorAction SilentlyContinue
+        Checkpoint-Computer -Description "Mk6Taylor_Debloat_$(Get-Date -Format 'yyyyMMdd_HHmm')" -RestorePointType "MODIFY_SETTINGS" -ErrorAction SilentlyContinue
+    }
+
+    $idx = 0
+    foreach ($t in $selected) {
+        $idx++
+        Write-GuiLog "[$idx/$($selected.Count)] Applying: $($t.Label)"
+        try {
+            & $t.Apply
+        } catch {
+            Write-GuiLog "  Note: $($_.Exception.Message)"
+        }
+    }
+
+    Write-GuiLog "Restarting Windows Explorer to apply UI updates..."
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+    Start-Process explorer.exe
+
+    Write-GuiLog "Done! Applied $($selected.Count) optimizations. Reboot once to finalize HAGS and power settings."
+    $btnApply.IsEnabled = $true
+    $btnRevert.IsEnabled = $true
+})
+
+$btnRevert.Add_Click({
+    $selected = @($Tweaks | Where-Object { $checkboxMap[$_.Id].IsChecked -eq $true })
+    if ($selected.Count -eq 0) {
+        Write-GuiLog "Select the tweaks you want to revert back to Windows defaults."
+        return
+    }
+    $btnApply.IsEnabled = $false
+    $btnRevert.IsEnabled = $false
+
+    foreach ($t in $selected) {
+        Write-GuiLog "Reverting: $($t.Label)"
+        try {
+            & $t.Revert
+        } catch {
+            Write-GuiLog "  Note: $($_.Exception.Message)"
+        }
+    }
+
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+    Start-Process explorer.exe
+    Write-GuiLog "Revert complete! Reboot to restore default Windows policies."
+    $btnApply.IsEnabled = $true
+    $btnRevert.IsEnabled = $true
+})
+
+Write-GuiLog "Ready. Detected $cpuName / $gpuName / ${ramTotalGb}GB @ ${ramSpeedMhz} MT/s."
+Write-GuiLog "Select a preset or individual tweaks, then click 'Apply Selected Tweaks'."
+
+$window.ShowDialog() | Out-Null

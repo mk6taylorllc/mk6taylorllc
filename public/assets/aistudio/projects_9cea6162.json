@@ -1,0 +1,77 @@
+{
+  "projects": [
+    {
+      "log": "006",
+      "title": "The Celestial: Ryzen 7 5700X + RX 9070 XT",
+      "text": "A 1440p gaming build: Ryzen 7 5700X, PowerColor Reaper RX 9070 XT 16GB, 32GB DDR4-3200 and a 1TB PCIe 4.0 NVMe. A Thermalright 360mm AIO with an LCD shows live temps and the Mk6Taylor logo, in a Corsair 3500X case.",
+      "main": "images/Project-6.webp",
+      "alt": "The Celestial custom gaming PC with RGB fans and a Radeon RX 9070 XT in a Corsair 3500X case",
+      "details": [
+        "images/Project-6-Detail-1.webp",
+        "images/Project-6-Detail-2.webp",
+        "images/Project-6-Detail-3.webp"
+      ]
+    },
+    {
+      "log": "005",
+      "title": "Foundation Gaming Build: Ryzen 5 8600G + RX 7600",
+      "text": "An entry-level AM5 gaming build: Ryzen 5 8600G, XFX Radeon RX 7600 8GB, 16GB DDR5-6000 and a 1TB NVMe, with a Thermaltake 240mm ARGB liquid cooler in a View 170 TG case. Fresh Windows 11 and a 30-day Mk6Taylor warranty.",
+      "main": "images/Project-5.webp",
+      "alt": "Foundation custom gaming PC with blue RGB fans, a Thermaltake liquid cooler and an XFX Radeon RX 7600",
+      "details": [
+        "images/Project-5-Detail-1.webp",
+        "images/Project-5-Detail-2.webp",
+        "images/Project-5-Detail-3.webp"
+      ]
+    },
+    {
+      "log": "004",
+      "title": "Foundation Gaming Build: Ryzen 5 9600X + Intel Arc B580",
+      "text": "A budget-focused, price-to-performance build: Intel Arc B580, Ryzen 5 9600X, 16GB Corsair DDR5 and 1.5TB of NVMe storage. Precision cable management for strong airflow, built and tuned for smooth, high-refresh gaming.",
+      "main": "images/Project-4.webp",
+      "alt": "Foundation gaming PC with an Intel Arc B580 graphics card and RGB fans",
+      "details": [
+        "images/Project-4-Detail-1.webp",
+        "images/Project-4-Detail-2.webp",
+        "images/Project-4-Detail-3.webp"
+      ]
+    },
+    {
+      "log": "003",
+      "title": "GPU Integration & System Tuning",
+      "text": "Vertical GPU mounting for clean aesthetics. Complete BIOS optimization and Windows debloating to ensure maximum FPS and system stability.",
+      "main": "images/Project-3.webp",
+      "alt": "Custom PC with a vertically mounted graphics card",
+      "details": [
+        "images/Project-3-Detail-2.webp",
+        "images/Project-3-Detail-3.webp"
+      ]
+    },
+    {
+      "log": "002",
+      "title": "GPU Thermal Restoration",
+      "text": "Deep hardware cleaning and high-performance thermal paste replacement. Drastically reduced operating temperatures under load.",
+      "main": "images/Project-2.webp",
+      "alt": "Graphics card after deep cleaning and thermal paste replacement",
+      "details": [
+        "images/Project-2-Detail-1.webp",
+        "images/Project-2-Detail-2.webp",
+        "images/Project-2-Detail-3.webp",
+        "images/Project-2-Detail-4.webp"
+      ]
+    },
+    {
+      "log": "001",
+      "title": "The Obsidian Overhaul",
+      "text": "Complete system restoration. Migrated to Corsair Nautilus AiO cooling. Optimized internal airflow and precision cable architecture.",
+      "main": "images/Project-1.webp",
+      "alt": "Restored PC with a Corsair Nautilus AiO liquid cooler",
+      "details": [
+        "images/Project-1-Detail-1.webp",
+        "images/Project-1-Detail-2.webp",
+        "images/Project-1-Detail-3.webp",
+        "images/Project-1-Detail-4.webp"
+      ]
+    }
+  ]
+}

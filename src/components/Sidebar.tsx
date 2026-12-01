@@ -1,0 +1,201 @@
+import React from 'react';
+import {
+  Activity,
+  Cpu,
+  ExternalLink,
+  FileText,
+  HardDriveDownload,
+  Layers,
+  Sliders,
+  Thermometer,
+  Video,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { NavSection } from '../types/diagnostic';
+
+const MK6TAYLOR_LOGO = './assets/aistudio/Mk6Taylor_LLC_Logo-tiny_bea8cc2c.png';
+
+interface SidebarProps {
+  activeSection: NavSection;
+  onSelectSection: (section: NavSection) => void;
+  issueCounts: {
+    thermals: number;
+    bios: number;
+    startup: number;
+    drivers: number;
+  };
+  onOpenRemoteBooking: () => void;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
+}
+
+const NAV_ITEMS: {
+  id: NavSection;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  countKey?: 'thermals' | 'bios' | 'startup' | 'drivers';
+}[] = [
+  { id: 'debloater', label: 'Win11 Debloater', icon: Wrench },
+  { id: 'overview', label: 'PC Health Scan', icon: Activity },
+  { id: 'thermals', label: 'Thermals', icon: Thermometer, countKey: 'thermals' },
+  { id: 'bios', label: 'BIOS & Gaming', icon: Cpu, countKey: 'bios' },
+  { id: 'startup', label: 'Startup & RAM', icon: Layers, countKey: 'startup' },
+  { id: 'drivers', label: 'Drivers & Firmware', icon: HardDriveDownload, countKey: 'drivers' },
+  { id: 'profiles', label: 'Gaming Profiles', icon: Sliders },
+  { id: 'report', label: 'Health Report', icon: FileText },
+];
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  activeSection,
+  onSelectSection,
+  issueCounts,
+  onOpenRemoteBooking,
+  mobileOpen,
+  onCloseMobile,
+}) => {
+  const sidebarBody = (
+    <div className="flex h-full flex-col justify-between bg-[#0E131C] border-r border-[#1F2937] select-none">
+      <div>
+        {/* Brand Zone */}
+        <div className="flex items-center justify-between px-4 h-16 border-b border-[#1F2937]">
+          <button
+            type="button"
+            onClick={() => {
+              onSelectSection('debloater');
+              onCloseMobile();
+            }}
+            className="flex items-center gap-2.5 text-left font-semibold text-base tracking-tight text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            <img
+              src={MK6TAYLOR_LOGO}
+              alt="Mk6Taylor LLC logo"
+              referrerPolicy="no-referrer"
+              className="w-8 h-8 rounded object-contain bg-[#1A1F26] border border-[#263248] shrink-0"
+            />
+            <span>Mk6Taylor LLC</span>
+          </button>
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close navigation menu"
+            className="lg:hidden p-2 text-slate-400 hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="px-3 py-4 space-y-1" aria-label="Utility sections">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            const count = item.countKey ? issueCounts[item.countKey] : 0;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onSelectSection(item.id);
+                  onCloseMobile();
+                }}
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  isActive
+                    ? 'bg-[#182234] text-slate-100'
+                    : 'text-slate-400 hover:text-slate-100 hover:bg-[#141B27]'
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${
+                      isActive ? 'text-blue-400' : 'text-slate-500'
+                    }`}
+                  />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {count > 0 && (
+                  <span className="font-mono text-xs tabular-nums text-amber-400 shrink-0">
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Bottom Traffic & Direct Remote Tune-Up Actions */}
+      <div className="p-4 border-t border-[#1F2937] space-y-4">
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium text-emerald-400">
+            Free Open Utility · No Paywalls
+          </p>
+          <a
+            href="https://mk6taylor.xyz/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
+          >
+            <span>Custom PC Builds &amp; IT — mk6taylor.xyz</span>
+            <ExternalLink className="w-3 h-3 shrink-0 text-slate-400" />
+          </a>
+        </div>
+
+        <div className="pt-4 border-t border-[#1F2937] space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md overflow-hidden bg-[#1A1F26] border border-[#263248] shrink-0 p-0.5">
+              <img
+                src={MK6TAYLOR_LOGO}
+                alt="Mk6Taylor LLC"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-100 truncate">
+                Live Remote Tune-Up
+              </p>
+              <p className="text-xs text-slate-400 truncate">
+                AnyDesk / RustDesk · $79
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onOpenRemoteBooking();
+              onCloseMobile();
+            }}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          >
+            <Video className="w-3.5 h-3.5 shrink-0" />
+            <span>Book $79 Remote Tune-Up</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop fixed sidebar */}
+      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 no-print">
+        {sidebarBody}
+      </aside>
+
+      {/* Mobile slide-over drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex no-print">
+          <div
+            className="fixed inset-0 bg-black/70"
+            onClick={onCloseMobile}
+            aria-hidden="true"
+          />
+          <div className="relative w-72 max-w-[82vw] h-full z-10">{sidebarBody}</div>
+        </div>
+      )}
+    </>
+  );
+};

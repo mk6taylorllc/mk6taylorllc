@@ -1,0 +1,6 @@
+{
+  "name": "Mk6Taylor PC Health & Gaming Tune-Up Utility",
+  "description": "Lightweight Windows diagnostic utility scanning thermals, startup bloat, XMP/Resizable BAR status, outdated drivers, and background RAM hogs with one-click automated tune-up profiles and live remote tune-up booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
