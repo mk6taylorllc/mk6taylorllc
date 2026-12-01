@@ -246,7 +246,7 @@ export const WINGET_APPS: WingetAppItem[] = [
     name: 'RustDesk',
     publisher: 'RustDesk (Open Source)',
     category: 'remote',
-    description: 'Open-source remote desktop tool for Mk6Taylor $79 Live Tune-Up sessions.',
+    description: 'Open-source remote desktop tool for Mk6Taylor $85 OS/Software Cleanup sessions.',
     presets: ['bench'],
   },
   {
@@ -255,7 +255,7 @@ export const WINGET_APPS: WingetAppItem[] = [
     name: 'AnyDesk',
     publisher: 'AnyDesk Software',
     category: 'remote',
-    description: 'Fast screen-sharing client for Mk6Taylor $79 Live Remote Tune-Ups.',
+    description: 'Fast screen-sharing client for Mk6Taylor $85 Remote OS/Software Cleanups.',
     presets: ['bench'],
   },
   {
@@ -377,6 +377,7 @@ export function generateWingetCmdLauncher(
 
   const lines: string[] = [
     '@echo off',
+    'setlocal EnableExtensions',
     'title Mk6Taylor LLC - Essential Windows App Installer (Winget)',
     'color 0B',
     'echo.',
@@ -385,10 +386,10 @@ export function generateWingetCmdLauncher(
     'echo   Installs official signed apps directly via Microsoft winget',
     'echo ==========================================================',
     'echo.',
-    'set "PSFILE=%TEMP%\\Mk6Taylor-Apps.ps1"',
-    'set "B64FILE=%TEMP%\\Mk6Taylor-Apps.b64"',
-    'if exist "%PSFILE%" del /f /q "%PSFILE%"',
-    'if exist "%B64FILE%" del /f /q "%B64FILE%"',
+    'set "MK6_PS=%TEMP%\\Mk6Taylor-Apps-%RANDOM%.ps1"',
+    'set "MK6_B64=%TEMP%\\Mk6Taylor-Apps-%RANDOM%.b64"',
+    'if exist "%MK6_PS%" del /f /q "%MK6_PS%"',
+    'if exist "%MK6_B64%" del /f /q "%MK6_B64%"',
     '(',
   ];
 
@@ -396,11 +397,13 @@ export function generateWingetCmdLauncher(
     lines.push(`echo ${chunk}`);
   });
 
-  lines.push(') > "%B64FILE%"');
-  lines.push('certutil -decode "%B64FILE%" "%PSFILE%" >nul');
-  lines.push('powershell -NoProfile -ExecutionPolicy Bypass -File "%PSFILE%"');
-  lines.push('if exist "%B64FILE%" del /f /q "%B64FILE%"');
-  lines.push('if exist "%PSFILE%" del /f /q "%PSFILE%"');
+  lines.push(') > "%MK6_B64%"');
+  lines.push('certutil -decode "%MK6_B64%" "%MK6_PS%" >nul');
+  lines.push('powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Unblock-File -LiteralPath $env:MK6_PS -ErrorAction SilentlyContinue"');
+  lines.push('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%MK6_PS%"');
+  lines.push('if exist "%MK6_B64%" del /f /q "%MK6_B64%"');
+  lines.push('if exist "%MK6_PS%" del /f /q "%MK6_PS%"');
+  lines.push('endlocal');
 
   return lines.join('\r\n');
 }

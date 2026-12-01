@@ -97,7 +97,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
 
   if (!open) return null;
 
-  const sessionPrice = 79;
+  const sessionPrice = 85;
   const selectedDate =
     dateOptions.find((d) => d.id === selectedDateId) ?? dateOptions[0];
   const activeTimeSlots = selectedDate.isSaturday
@@ -132,7 +132,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
 
   const buildSmsHref = (b: RemoteBooking): string => {
     const lines = [
-      `Hi Taylor, I just requested a $79 Live Remote Tune-Up (${b.id}).`,
+      `Hi Taylor, I just requested an $85 Remote OS/Software Cleanup & Tune-Up (${b.id}).`,
       `Name: ${b.clientName}`,
       b.clientDiscord ? `Discord: ${b.clientDiscord}` : '',
       `Requested Slot: ${b.dateLabel} at ${b.timeSlot}`,
@@ -155,7 +155,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
     const trimmedAddr = remoteAddressId.trim() || 'Will share at session start';
 
     const formattedMessage = [
-      `=== $79 LIVE REMOTE TUNE-UP REQUEST (${bookingId}) ===`,
+      `=== $85 REMOTE OS/SOFTWARE CLEANUP REQUEST (${bookingId}) ===`,
       `Requested Slot: ${selectedDate.label} at ${timeSlot}`,
       trimmedDiscord ? `Discord Username: ${trimmedDiscord}` : '',
       `Remote Tool: ${remoteTool} (${trimmedAddr})`,
@@ -183,7 +183,7 @@ export const RemoteBookingModal: React.FC<RemoteBookingModalProps> = ({
           name: clientName.trim(),
           email: clientEmail.trim(),
           phone: trimmedPhone || 'Not provided',
-          intent: 'Live Remote Tune-Up ($79)',
+          intent: 'OS/Software Cleanup - Remote ($85)',
           message: formattedMessage,
         }),
       });
@@ -250,10 +250,10 @@ END:VCALENDAR`;
             </div>
             <div>
               <h2 id="remote-booking-title" className="text-lg font-bold text-white">
-                Request a ${sessionPrice} Live Remote Tune-Up with Taylor
+                Remote OS/Software Cleanup &amp; Tune-Up — ${sessionPrice}
               </h2>
               <p className="text-xs text-zinc-400">
-                After-Hours Mon–Fri (6–9 PM MT) &amp; Saturday Mornings · AnyDesk / RustDesk
+                After-Hours Mon–Fri (6–9 PM MT) &amp; Sat Mornings · AnyDesk / RustDesk
               </p>
             </div>
           </div>
@@ -577,7 +577,7 @@ END:VCALENDAR`;
               <div className="space-y-0.5 text-xs text-zinc-400">
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Flat $79 · Taylor confirms slot by text/email</span>
+                  <span>Flat $85 OS Cleanup · Bench Diagnostic $65 (waived w/ service) · Overhaul $120</span>
                 </div>
                 <p className="text-[11px] text-zinc-500 pl-5">
                   Text{' '}

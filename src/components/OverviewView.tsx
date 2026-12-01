@@ -482,7 +482,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 White-Glove 60-Min Session · AnyDesk or RustDesk
               </p>
               <h3 className="text-lg font-semibold text-white">
-                Book a $79 Live Remote Tune-Up with Taylor
+                Book an $85 Remote OS/Software Cleanup with Taylor
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
                 Prefer a specialist to handle BIOS XMP/ReBAR walkthroughs, DDU clean GPU driver installs, custom fan curves, and Windows debloat live while you watch?
@@ -491,7 +491,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]">
             <span className="text-xs text-zinc-400">
-              Includes your full PC Health Report review & 7-day stability follow-up
+              Matches mk6taylor.xyz OS/Software Cleanup rate · Includes PC Health Report review
             </span>
             <button
               type="button"
@@ -499,7 +499,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
             >
               <Video className="w-3.5 h-3.5" />
-              <span>Book $79 Live Session</span>
+              <span>Book $85 Live Session</span>
             </button>
           </div>
         </div>

@@ -35,7 +35,7 @@ export const DriversView: React.FC<DriversViewProps> = ({
           onClick={onOpenRemoteBooking}
           className="px-4 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
-          Let Taylor Run Clean DDU & BIOS Update ($79)
+          Let Taylor Run Clean DDU & BIOS Update ($85)
         </button>
       </div>
 

@@ -36,4 +36,4 @@ irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/Mk6Taylor-WinDebloat/
 ## Need Live BIOS, XMP/ReBAR, DDU Driver, or Thermal Tuning?
 
 PowerShell optimizes Windows, while hardware/UEFI tuning requires hands-on work.
-Visit **[mk6taylor.xyz](https://mk6taylor.xyz/)** for Custom PC Builds, IT Solutions, or to book a **$79 Live Remote PC Tune-Up** over AnyDesk / RustDesk.
+Visit **[mk6taylor.xyz](https://mk6taylor.xyz/)** for Custom PC Builds, IT Solutions, or to book an **$85 Remote OS/Software Cleanup & Tune-Up** over AnyDesk / RustDesk.

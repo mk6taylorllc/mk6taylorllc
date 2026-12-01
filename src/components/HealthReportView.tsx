@@ -374,7 +374,7 @@ export const HealthReportView: React.FC<HealthReportViewProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
           >
             <Video className="w-3.5 h-3.5" />
-            <span>Attach Report & Book $79 Session</span>
+            <span>Attach Report & Book $85 Session</span>
           </button>
         </div>
       </section>

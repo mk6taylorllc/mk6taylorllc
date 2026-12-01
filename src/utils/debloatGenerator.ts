@@ -131,28 +131,31 @@ export function generateOneClickCmdLauncher(
   includeRestorePoint: boolean
 ): string {
   const ps1 = generateCustomDebloatPs1(selectedIds, includeRestorePoint);
-  const escapedPs1 = ps1.replace(/\r\n/g, '\n');
-  return `@echo off
-setlocal
-title Mk6Taylor LLC - Free Windows 10/11 Debloater
-:: Check for Administrator privileges and auto-elevate
-net session >nul 2>&1
-if %errorlevel% neq 0 (
-    echo Requesting Administrator privileges...
-    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
-    exit /b
-)
-
-:: Extract the embedded PowerShell script cleanly below the marker and run with Bypass
-set "TMPPS=%TEMP%\\Mk6Taylor-Debloat-%RANDOM%.ps1"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Content -LiteralPath '%~f0' -Raw; $i = $c.IndexOf('###MK6TAYLOR_PS1_START###'); $s = $c.Substring($i + 25).TrimStart(); [System.IO.File]::WriteAllText('%TMPPS%', $s, (New-Object System.Text.UTF8Encoding($false)))"
-powershell -NoProfile -ExecutionPolicy Bypass -File "%TMPPS%"
-del /f /q "%TMPPS%" >nul 2>&1
-exit /b
-
-###MK6TAYLOR_PS1_START###
-${escapedPs1}
-`;
+  const normalizedPs1 = ps1.replace(/\r?\n/g, '\r\n');
+  const cmdHeader = [
+    '@echo off',
+    'setlocal EnableExtensions',
+    'title Mk6Taylor LLC - Free Windows 10/11 Debloater',
+    'set "MK6_SRC=%~f0"',
+    ':: Check for Administrator privileges and auto-elevate safely (supports spaces & special chars in paths)',
+    'net session >nul 2>&1',
+    'if %errorlevel% neq 0 (',
+    '    echo Requesting Administrator privileges...',
+    '    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:MK6_SRC -Verb RunAs"',
+    '    exit /b',
+    ')',
+    '',
+    ':: Extract embedded PowerShell script to TEMP, unblock Mark-of-the-Web, and run with Bypass',
+    'set "MK6_TMP=%TEMP%\\Mk6Taylor-Debloat-%RANDOM%.ps1"',
+    'powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Content -LiteralPath $env:MK6_SRC -Raw; $m = \'###MK6TAYLOR_\' + \'PS1_START###\'; $i = $c.LastIndexOf($m); if ($i -lt 0) { throw \'Embedded script marker not found.\' }; $s = $c.Substring($i + $m.Length).TrimStart(); [System.IO.File]::WriteAllText($env:MK6_TMP, $s, (New-Object System.Text.UTF8Encoding($false))); Unblock-File -LiteralPath $env:MK6_TMP -ErrorAction SilentlyContinue"',
+    'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%MK6_TMP%"',
+    'if exist "%MK6_TMP%" del /f /q "%MK6_TMP%" >nul 2>&1',
+    'endlocal',
+    'exit /b',
+    '',
+    '###MK6TAYLOR_PS1_START###',
+  ].join('\r\n');
+  return `${cmdHeader}\r\n${normalizedPs1}\r\n`;
 }
 
 export function generateRevertPs1(selectedIds: string[]): string {

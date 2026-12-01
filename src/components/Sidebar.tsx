@@ -168,10 +168,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white truncate">
-                Live Remote Tune-Up
+                OS/Software Cleanup
               </p>
               <p className="text-xs text-zinc-400 truncate">
-                AnyDesk / RustDesk · $79
+                Remote Tune-Up · $85
               </p>
             </div>
           </div>
@@ -184,7 +184,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
           >
             <Video className="w-3.5 h-3.5 shrink-0" />
-            <span>Book $79 Remote Tune-Up</span>
+            <span>Book $85 Remote Tune-Up</span>
           </button>
         </div>
       </div>

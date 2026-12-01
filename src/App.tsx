@@ -389,7 +389,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
             >
               <Video className="w-3.5 h-3.5" />
-              <span>{booking ? 'View Remote Booking' : 'Book $79 Tune-Up'}</span>
+              <span>{booking ? 'View Remote Booking' : 'Book $85 Tune-Up'}</span>
             </button>
           </div>
         </header>
@@ -541,13 +541,13 @@ export default function App() {
               onClick={() => setRemoteModalOpen(true)}
               className="hover:text-zinc-300 transition-colors"
             >
-              Live Remote Tune-Up ($79)
+              OS/Software Cleanup ($85)
             </button>
           </div>
         </footer>
       </div>
 
-      {/* $79 Live Remote Tune-Up with Taylor Booking Modal */}
+      {/* $85 Remote OS/Software Cleanup & Tune-Up Booking Modal */}
       <RemoteBookingModal
         open={remoteModalOpen}
         rig={activeRig}

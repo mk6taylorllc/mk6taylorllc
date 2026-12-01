@@ -54,7 +54,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
           onClick={onOpenRemoteBooking}
           className="px-4 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
-          Need Custom Fan Curves? Book Taylor ($79)
+          Need Custom Fan Curves? Book Taylor ($85)
         </button>
       </div>
 

@@ -520,7 +520,7 @@ $WingetApps = @(
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#A1A1AA"
-                       Text="100% Free Open Script by Mk6Taylor LLC. Live BIOS, DDU &amp; Thermals? Visit mk6taylor.xyz ($79 Remote Tune-Up)."/>
+                       Text="100% Free Open Script by Mk6Taylor LLC. Live BIOS, DDU &amp; Thermals? Visit mk6taylor.xyz ($85 OS/Software Cleanup)."/>
             <StackPanel x:Name="FooterTweaksActions" Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="BtnRevert" Content="Revert Selected" Padding="14,8" Margin="0,0,10,0"
                         Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12.5"/>
