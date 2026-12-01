@@ -28,9 +28,11 @@ import { TuneUpProfilesView } from './components/TuneUpProfilesView';
 import { HealthReportView } from './components/HealthReportView';
 import { RemoteBookingModal } from './components/RemoteBookingModal';
 import { ScanRequiredEmptyState } from './components/ScanRequiredEmptyState';
+import { AppInstallerView } from './components/AppInstallerView';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   debloater: 'Win11 Debloater',
+  apps: 'App Installer (Winget)',
   overview: 'PC Health Scan',
   thermals: 'Thermals',
   bios: 'BIOS & Gaming',
@@ -348,7 +350,7 @@ export default function App() {
               </span>
             </div>
 
-            {activeSection !== 'debloater' && activeRig && (
+            {activeSection !== 'debloater' && activeSection !== 'apps' && activeRig && (
               <>
                 <span className="hidden md:inline text-zinc-700" aria-hidden="true">
                   |
@@ -370,7 +372,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            {activeSection !== 'debloater' && activeRig && (
+            {activeSection !== 'debloater' && activeSection !== 'apps' && activeRig && (
               <button
                 type="button"
                 onClick={handleClearScan}
@@ -412,6 +414,11 @@ export default function App() {
             <DebloaterView
               onOpenRemoteBooking={() => setRemoteModalOpen(true)}
               onJumpToScanner={() => setActiveSection('overview')}
+              onNotify={showNotice}
+            />
+          ) : activeSection === 'apps' ? (
+            <AppInstallerView
+              onOpenRemoteBooking={() => setRemoteModalOpen(true)}
               onNotify={showNotice}
             />
           ) : !activeRig ? (

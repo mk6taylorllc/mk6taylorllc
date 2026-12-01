@@ -6,6 +6,7 @@ import {
   FileText,
   HardDriveDownload,
   Layers,
+  Package,
   Sliders,
   Thermometer,
   Video,
@@ -37,6 +38,7 @@ const NAV_ITEMS: {
   countKey?: 'thermals' | 'bios' | 'startup' | 'drivers';
 }[] = [
   { id: 'debloater', label: 'Win11 Debloater', icon: Wrench },
+  { id: 'apps', label: 'App Installer', icon: Package },
   { id: 'overview', label: 'PC Health Scan', icon: Activity },
   { id: 'thermals', label: 'Thermals', icon: Thermometer, countKey: 'thermals' },
   { id: 'bios', label: 'BIOS & Gaming', icon: Cpu, countKey: 'bios' },

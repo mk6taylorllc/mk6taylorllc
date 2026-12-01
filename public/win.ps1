@@ -373,17 +373,52 @@ $Tweaks = @(
     }
 )
 
+# --- Official Microsoft Winget Essential Apps Catalog ---
+$WingetApps = @(
+    [PSCustomObject]@{ Id = "Valve.Steam"; Category = "Gaming & Launchers"; Label = "Steam (Valve)"; Presets = @("gaming","creator") }
+    [PSCustomObject]@{ Id = "Discord.Discord"; Category = "Gaming & Launchers"; Label = "Discord (Voice & Mk6Taylor Support)"; Presets = @("gaming","creator") }
+    [PSCustomObject]@{ Id = "EpicGames.EpicGamesLauncher"; Category = "Gaming & Launchers"; Label = "Epic Games Launcher"; Presets = @() }
+    [PSCustomObject]@{ Id = "GOG.Galaxy"; Category = "Gaming & Launchers"; Label = "GOG Galaxy"; Presets = @() }
+    [PSCustomObject]@{ Id = "ElectronicArts.EADesktop"; Category = "Gaming & Launchers"; Label = "EA App"; Presets = @() }
+
+    [PSCustomObject]@{ Id = "REALiX.HWiNFO"; Category = "Bench & Thermals"; Label = "HWiNFO64 (CPU/GPU Hotspot & XMP Sensors)"; Presets = @("gaming","creator","bench") }
+    [PSCustomObject]@{ Id = "Guru3D.Afterburner"; Category = "Bench & Thermals"; Label = "MSI Afterburner + RTSS Overlay"; Presets = @("gaming","bench") }
+    [PSCustomObject]@{ Id = "Rem0o.FanControl"; Category = "Bench & Thermals"; Label = "FanControl (Lightweight Custom Fan Curves)"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "CPUID.CPU-Z"; Category = "Bench & Thermals"; Label = "CPU-Z (Clocks & BIOS Verification)"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "TechPowerUp.GPU-Z"; Category = "Bench & Thermals"; Label = "GPU-Z (ReBAR & PCIe Verification)"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "CrystalDewWorld.CrystalDiskInfo"; Category = "Bench & Thermals"; Label = "CrystalDiskInfo (NVMe/SSD SMART Health)"; Presets = @("bench") }
+
+    [PSCustomObject]@{ Id = "OBSProject.OBSStudio"; Category = "Streaming & Creator"; Label = "OBS Studio (NVENC/AV1 Streaming & Recording)"; Presets = @("creator") }
+    [PSCustomObject]@{ Id = "VideoLAN.VLC"; Category = "Streaming & Creator"; Label = "VLC Media Player"; Presets = @("gaming","creator") }
+    [PSCustomObject]@{ Id = "ShareX.ShareX"; Category = "Streaming & Creator"; Label = "ShareX (Fast Screenshots & Clips)"; Presets = @("creator") }
+    [PSCustomObject]@{ Id = "Audacity.Audacity"; Category = "Streaming & Creator"; Label = "Audacity (Audio Editor)"; Presets = @("creator") }
+    [PSCustomObject]@{ Id = "HandBrake.HandBrake"; Category = "Streaming & Creator"; Label = "HandBrake (Video Transcoder)"; Presets = @() }
+
+    [PSCustomObject]@{ Id = "7zip.7zip"; Category = "Browsers & Utilities"; Label = "7-Zip (Fast Archive Extractor)"; Presets = @("gaming","creator","bench") }
+    [PSCustomObject]@{ Id = "Brave.Brave"; Category = "Browsers & Utilities"; Label = "Brave Browser (Built-In Adblock)"; Presets = @("gaming") }
+    [PSCustomObject]@{ Id = "Mozilla.Firefox"; Category = "Browsers & Utilities"; Label = "Mozilla Firefox"; Presets = @() }
+    [PSCustomObject]@{ Id = "Google.Chrome"; Category = "Browsers & Utilities"; Label = "Google Chrome"; Presets = @() }
+    [PSCustomObject]@{ Id = "Notepad++.Notepad++"; Category = "Browsers & Utilities"; Label = "Notepad++"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "Microsoft.PowerToys"; Category = "Browsers & Utilities"; Label = "Microsoft PowerToys (FancyZones)"; Presets = @("creator") }
+
+    [PSCustomObject]@{ Id = "RustDesk.RustDesk"; Category = "Remote Support & Runtimes"; Label = "RustDesk (Mk6Taylor Remote Tune-Up)"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "AnyDesk.AnyDesk"; Category = "Remote Support & Runtimes"; Label = "AnyDesk (Mk6Taylor Remote Tune-Up)"; Presets = @("bench") }
+    [PSCustomObject]@{ Id = "Microsoft.VCRedist.2015+.x64"; Category = "Remote Support & Runtimes"; Label = "Visual C++ 2015-2022 Redistributable (x64)"; Presets = @("gaming","creator","bench") }
+    [PSCustomObject]@{ Id = "Microsoft.DotNet.DesktopRuntime.8"; Category = "Remote Support & Runtimes"; Label = ".NET 8 Desktop Runtime"; Presets = @("bench") }
+)
+
 # --- WPF XAML Window Layout ---
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mk6Taylor LLC - Free Windows 10/11 Debloater &amp; Gaming Utility"
-        Height="760" Width="980" MinHeight="640" MinWidth="820"
+        Title="Mk6Taylor LLC - Free Windows 10/11 Debloater &amp; Winget App Installer"
+        Height="780" Width="1000" MinHeight="660" MinWidth="840"
         WindowStartupLocation="CenterScreen"
         Background="#0A0A0B" Foreground="#FFFFFF"
         FontFamily="Segoe UI">
     <Grid Margin="18">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -392,14 +427,14 @@ $Tweaks = @(
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="16,12" Margin="0,0,0,12">
+        <Border Grid.Row="0" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="16,12" Margin="0,0,0,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="MK6TAYLOR LLC - WINDOWS 10/11 DEBLOATER &amp; GAMING OPTIMIZER" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock Text="MK6TAYLOR LLC - WINDOWS 10/11 DEBLOATER &amp; WINGET INSTALLER" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
                     <TextBlock x:Name="TxtHardwareLine1" FontSize="12" Foreground="#A1A1AA" Margin="0,4,0,0"/>
                     <TextBlock x:Name="TxtHardwareLine2" FontSize="12" Foreground="#D4D4D8" Margin="0,2,0,0"/>
                 </StackPanel>
@@ -412,8 +447,16 @@ $Tweaks = @(
             </Grid>
         </Border>
 
-        <!-- Presets Bar -->
-        <Grid Grid.Row="1" Margin="0,0,0,12">
+        <!-- Mode Switcher (Debloater vs Essential Apps) -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="BtnTabTweaks" Content="01  Debloat &amp; Gaming Tweaks" Padding="14,7" Margin="0,0,8,0"
+                    Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+            <Button x:Name="BtnTabApps" Content="02  Essential Apps (Official Winget)" Padding="14,7"
+                    Background="#1A1A20" Foreground="#D4D4D8" BorderBrush="#27272A" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+        </StackPanel>
+
+        <!-- Presets Bar: Tweaks -->
+        <Grid x:Name="BarTweaksPresets" Grid.Row="2" Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -433,32 +476,60 @@ $Tweaks = @(
                       IsChecked="True" Foreground="#E4E4E7" VerticalAlignment="Center" FontSize="12"/>
         </Grid>
 
+        <!-- Presets Bar: Winget Apps -->
+        <Grid x:Name="BarAppsPresets" Grid.Row="2" Margin="0,0,0,10" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="App Packs:" VerticalAlignment="Center" Foreground="#A1A1AA" FontSize="12" Margin="0,0,10,0"/>
+                <Button x:Name="BtnAppGaming" Content="New Gaming PC Pack" Padding="11,6" Margin="0,0,8,0"
+                        Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+                <Button x:Name="BtnAppCreator" Content="Creator &amp; Streamer Pack" Padding="11,6" Margin="0,0,8,0"
+                        Background="#1A1A20" Foreground="#D4D4D8" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
+                <Button x:Name="BtnAppBench" Content="Mk6Taylor Bench &amp; Remote" Padding="11,6" Margin="0,0,8,0"
+                        Background="#1A1A20" Foreground="#D4D4D8" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
+                <Button x:Name="BtnAppClear" Content="Clear All" Padding="11,6"
+                        Background="#111115" Foreground="#A1A1AA" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
+            </StackPanel>
+        </Grid>
+
         <!-- Scrollable Tweaks List -->
-        <Border Grid.Row="2" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
+        <Border x:Name="PanelTweaks" Grid.Row="3" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="TweakContainer"/>
             </ScrollViewer>
         </Border>
 
+        <!-- Scrollable Winget Apps List -->
+        <Border x:Name="PanelApps" Grid.Row="3" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12" Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="AppContainer"/>
+            </ScrollViewer>
+        </Border>
+
         <!-- Live Execution Log -->
-        <Border Grid.Row="3" Background="#0A0A0B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+        <Border Grid.Row="4" Background="#0A0A0B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
             <TextBox x:Name="TxtLog" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                      Background="Transparent" Foreground="#3B9EFF" BorderThickness="0"
                      FontFamily="Consolas" FontSize="11.5"/>
         </Border>
 
         <!-- Footer Action Buttons -->
-        <Grid Grid.Row="4">
+        <Grid Grid.Row="5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#A1A1AA"
-                       Text="100% Free Open Script by Mk6Taylor LLC. Want live BIOS XMP/ReBAR, DDU drivers &amp; thermals? Visit mk6taylor.xyz ($79 Remote Tune-Up)."/>
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                       Text="100% Free Open Script by Mk6Taylor LLC. Live BIOS, DDU &amp; Thermals? Visit mk6taylor.xyz ($79 Remote Tune-Up)."/>
+            <StackPanel x:Name="FooterTweaksActions" Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="BtnRevert" Content="Revert Selected" Padding="14,8" Margin="0,0,10,0"
                         Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12.5"/>
                 <Button x:Name="BtnApply" Content="Apply Selected Tweaks" Padding="18,8"
+                        Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12.5" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel x:Name="FooterAppsActions" Grid.Column="1" Orientation="Horizontal" Visibility="Collapsed">
+                <Button x:Name="BtnUpgradeAll" Content="Upgrade All Installed Apps" Padding="14,8" Margin="0,0,10,0"
+                        Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12.5"/>
+                <Button x:Name="BtnInstallApps" Content="Install Selected Apps (Winget)" Padding="18,8"
                         Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12.5" FontWeight="SemiBold"/>
             </StackPanel>
         </Grid>
@@ -469,19 +540,34 @@ $Tweaks = @(
 $reader = New-Object System.Xml.XmlNodeReader $xaml
 $window = [Windows.Markup.XamlReader]::Load($reader)
 
-$txtHw1        = $window.FindName("TxtHardwareLine1")
-$txtHw2        = $window.FindName("TxtHardwareLine2")
-$tweakPanel    = $window.FindName("TweakContainer")
-$txtLog        = $window.FindName("TxtLog")
-$chkRestore    = $window.FindName("ChkRestorePoint")
-$btnPresetRec  = $window.FindName("BtnPresetRec")
-$btnPresetMin  = $window.FindName("BtnPresetMin")
-$btnPresetEsp  = $window.FindName("BtnPresetEsports")
-$btnPresetClr  = $window.FindName("BtnPresetClear")
-$btnApply      = $window.FindName("BtnApply")
-$btnRevert     = $window.FindName("BtnRevert")
-$btnExportScan = $window.FindName("BtnExportScan")
-$btnWebsite    = $window.FindName("BtnWebsite")
+$txtHw1            = $window.FindName("TxtHardwareLine1")
+$txtHw2            = $window.FindName("TxtHardwareLine2")
+$tweakPanel        = $window.FindName("TweakContainer")
+$appPanel          = $window.FindName("AppContainer")
+$panelTweaks       = $window.FindName("PanelTweaks")
+$panelApps         = $window.FindName("PanelApps")
+$barTweaksPresets  = $window.FindName("BarTweaksPresets")
+$barAppsPresets    = $window.FindName("BarAppsPresets")
+$footerTweaks      = $window.FindName("FooterTweaksActions")
+$footerApps        = $window.FindName("FooterAppsActions")
+$btnTabTweaks      = $window.FindName("BtnTabTweaks")
+$btnTabApps        = $window.FindName("BtnTabApps")
+$txtLog            = $window.FindName("TxtLog")
+$chkRestore        = $window.FindName("ChkRestorePoint")
+$btnPresetRec      = $window.FindName("BtnPresetRec")
+$btnPresetMin      = $window.FindName("BtnPresetMin")
+$btnPresetEsp      = $window.FindName("BtnPresetEsports")
+$btnPresetClr      = $window.FindName("BtnPresetClear")
+$btnAppGaming      = $window.FindName("BtnAppGaming")
+$btnAppCreator     = $window.FindName("BtnAppCreator")
+$btnAppBench       = $window.FindName("BtnAppBench")
+$btnAppClear       = $window.FindName("BtnAppClear")
+$btnApply          = $window.FindName("BtnApply")
+$btnRevert         = $window.FindName("BtnRevert")
+$btnInstallApps    = $window.FindName("BtnInstallApps")
+$btnUpgradeAll     = $window.FindName("BtnUpgradeAll")
+$btnExportScan     = $window.FindName("BtnExportScan")
+$btnWebsite        = $window.FindName("BtnWebsite")
 
 $txtHw1.Text = "$env:COMPUTERNAME  |  $osName (Build $osBuild)  |  $mbName"
 $txtHw2.Text = "CPU: $cpuName  |  GPU: $gpuName  |  RAM: ${ramTotalGb}GB @ ${ramSpeedMhz} MT/s$xmpWarning"
@@ -518,17 +604,73 @@ foreach ($grp in $grouped) {
     }
 }
 
+# Build Winget Essential Apps checkboxes dynamically
+$appCheckboxMap = @{}
+$groupedApps = $WingetApps | Group-Object -Property Category
+$brushConverter = [System.Windows.Media.BrushConverter]::new()
+
+foreach ($grp in $groupedApps) {
+    $hdr = New-Object System.Windows.Controls.TextBlock
+    $hdr.Text = $grp.Name.ToUpper()
+    $hdr.Foreground = $brushConverter.ConvertFromString("#2E90FF")
+    $hdr.FontSize = 11.5
+    $hdr.FontWeight = "SemiBold"
+    $hdr.Margin = New-Object System.Windows.Thickness(0, 10, 0, 5)
+    $appPanel.Children.Add($hdr) | Out-Null
+
+    foreach ($a in $grp.Group) {
+        $cb = New-Object System.Windows.Controls.CheckBox
+        $cb.Content = "$($a.Label)  [$($a.Id)]"
+        $cb.Foreground = $brushConverter.ConvertFromString("#E4E4E7")
+        $cb.FontSize = 12.5
+        $cb.Margin = New-Object System.Windows.Thickness(6, 3, 0, 4)
+        $cb.IsChecked = ($a.Presets -contains "gaming")
+        $appPanel.Children.Add($cb) | Out-Null
+        $appCheckboxMap[$a.Id] = $cb
+    }
+}
+
+function Set-ActiveTab([string]$TabName) {
+    $isTweaks = ($TabName -eq "tweaks")
+    $panelTweaks.Visibility      = if ($isTweaks) { "Visible" } else { "Collapsed" }
+    $barTweaksPresets.Visibility = if ($isTweaks) { "Visible" } else { "Collapsed" }
+    $footerTweaks.Visibility     = if ($isTweaks) { "Visible" } else { "Collapsed" }
+    $panelApps.Visibility        = if ($isTweaks) { "Collapsed" } else { "Visible" }
+    $barAppsPresets.Visibility   = if ($isTweaks) { "Collapsed" } else { "Visible" }
+    $footerApps.Visibility       = if ($isTweaks) { "Collapsed" } else { "Visible" }
+
+    $btnTabTweaks.Background  = $brushConverter.ConvertFromString($(if ($isTweaks) { "#0070F3" } else { "#1A1A20" }))
+    $btnTabTweaks.BorderBrush = $brushConverter.ConvertFromString($(if ($isTweaks) { "#0070F3" } else { "#27272A" }))
+    $btnTabApps.Background    = $brushConverter.ConvertFromString($(if ($isTweaks) { "#1A1A20" } else { "#0070F3" }))
+    $btnTabApps.BorderBrush   = $brushConverter.ConvertFromString($(if ($isTweaks) { "#27272A" } else { "#0070F3" }))
+}
+
+$btnTabTweaks.Add_Click({ Set-ActiveTab "tweaks" })
+$btnTabApps.Add_Click({ Set-ActiveTab "apps" })
+
 function Set-Preset([string]$PresetName) {
     foreach ($t in $Tweaks) {
         $checkboxMap[$t.Id].IsChecked = ($PresetName -ne "none" -and ($t.Presets -contains $PresetName))
     }
-    Write-GuiLog "Loaded preset: $PresetName"
+    Write-GuiLog "Loaded debloat preset: $PresetName"
+}
+
+function Set-AppPack([string]$PackName) {
+    foreach ($a in $WingetApps) {
+        $appCheckboxMap[$a.Id].IsChecked = ($PackName -ne "none" -and ($a.Presets -contains $PackName))
+    }
+    Write-GuiLog "Loaded Winget app pack: $PackName"
 }
 
 $btnPresetRec.Add_Click({ Set-Preset "recommended" })
 $btnPresetMin.Add_Click({ Set-Preset "minimal" })
 $btnPresetEsp.Add_Click({ Set-Preset "esports" })
 $btnPresetClr.Add_Click({ Set-Preset "none" })
+
+$btnAppGaming.Add_Click({ Set-AppPack "gaming" })
+$btnAppCreator.Add_Click({ Set-AppPack "creator" })
+$btnAppBench.Add_Click({ Set-AppPack "bench" })
+$btnAppClear.Add_Click({ Set-AppPack "none" })
 
 $btnWebsite.Add_Click({
     Start-Process "https://mk6taylor.xyz/"
@@ -644,7 +786,57 @@ $btnRevert.Add_Click({
     $btnRevert.IsEnabled = $true
 })
 
+$btnInstallApps.Add_Click({
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-GuiLog "ERROR: Microsoft winget (App Installer) was not found. Update 'App Installer' in Microsoft Store first."
+        return
+    }
+    $selectedApps = @($WingetApps | Where-Object { $appCheckboxMap[$_.Id].IsChecked -eq $true })
+    if ($selectedApps.Count -eq 0) {
+        Write-GuiLog "No apps selected. Pick an App Pack or check at least one app."
+        return
+    }
+    $btnInstallApps.IsEnabled = $false
+    $btnUpgradeAll.IsEnabled = $false
+    $idx = 0
+    foreach ($a in $selectedApps) {
+        $idx++
+        Write-GuiLog "[$idx/$($selectedApps.Count)] Installing $($a.Label) via official winget..."
+        try {
+            $proc = Start-Process -FilePath "winget" -ArgumentList "install --id $($a.Id) -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity" -Wait -PassThru -NoNewWindow
+            if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq -1978335189) {
+                Write-GuiLog "  [OK] $($a.Label) ready."
+            } else {
+                Write-GuiLog "  [NOTE] $($a.Label) exited with code $($proc.ExitCode) (may already be up to date)."
+            }
+        } catch {
+            Write-GuiLog "  Note: $($_.Exception.Message)"
+        }
+    }
+    Write-GuiLog "Finished installing $($selectedApps.Count) official Winget apps!"
+    $btnInstallApps.IsEnabled = $true
+    $btnUpgradeAll.IsEnabled = $true
+})
+
+$btnUpgradeAll.Add_Click({
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-GuiLog "ERROR: Microsoft winget (App Installer) was not found."
+        return
+    }
+    $btnInstallApps.IsEnabled = $false
+    $btnUpgradeAll.IsEnabled = $false
+    Write-GuiLog "Running 'winget upgrade --all' to update installed apps..."
+    try {
+        Start-Process -FilePath "winget" -ArgumentList "upgrade --all --accept-package-agreements --accept-source-agreements --disable-interactivity" -Wait -NoNewWindow
+        Write-GuiLog "All available Winget app updates finished!"
+    } catch {
+        Write-GuiLog "Upgrade note: $($_.Exception.Message)"
+    }
+    $btnInstallApps.IsEnabled = $true
+    $btnUpgradeAll.IsEnabled = $true
+})
+
 Write-GuiLog "Ready. Detected $cpuName / $gpuName / ${ramTotalGb}GB @ ${ramSpeedMhz} MT/s."
-Write-GuiLog "Select a preset or individual tweaks, then click 'Apply Selected Tweaks'."
+Write-GuiLog "Use tab 01 for Debloat & Gaming Tweaks or tab 02 for Essential Apps (Official Microsoft Winget)."
 
 $window.ShowDialog() | Out-Null

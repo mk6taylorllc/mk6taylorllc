@@ -2,6 +2,7 @@ export type DiagnosticSeverity = 'optimal' | 'warning' | 'critical';
 
 export type NavSection =
   | 'debloater'
+  | 'apps'
   | 'overview'
   | 'thermals'
   | 'bios'
