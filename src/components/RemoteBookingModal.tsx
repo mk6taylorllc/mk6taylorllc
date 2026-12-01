@@ -90,10 +90,10 @@ END:VCALENDAR`;
       aria-modal="true"
       aria-labelledby="remote-booking-title"
     >
-      <div className="w-full max-w-2xl bg-[#121721] border border-[#243044] rounded-lg overflow-hidden max-h-[92vh] overflow-y-auto">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1F2937]">
+      <div className="w-full max-w-2xl bg-[#111115] border border-[#27272A] rounded-lg overflow-hidden max-h-[92vh] overflow-y-auto">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#27272A]">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-md overflow-hidden bg-[#1A1F26] border border-[#263248] shrink-0 p-0.5">
+            <div className="w-12 h-12 rounded-md overflow-hidden bg-[#16161A] border border-[#27272A] shrink-0 p-0.5">
               <img
                 src={MK6TAYLOR_LOGO}
                 alt="Mk6Taylor LLC logo"
@@ -102,10 +102,10 @@ END:VCALENDAR`;
               />
             </div>
             <div>
-              <h2 id="remote-booking-title" className="text-lg font-bold text-slate-100">
+              <h2 id="remote-booking-title" className="text-lg font-bold text-white">
                 Book a ${sessionPrice} Live Remote Tune-Up with Taylor
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 60-minute live screen-shared session via AnyDesk or RustDesk · You watch every click
               </p>
             </div>
@@ -114,7 +114,7 @@ END:VCALENDAR`;
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="p-2 text-slate-400 hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="p-2 text-zinc-400 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -122,16 +122,16 @@ END:VCALENDAR`;
 
         {confirmed ? (
           <div className="p-6 space-y-6">
-            <div className="flex items-start gap-3.5 pb-5 border-b border-[#1F2937]">
+            <div className="flex items-start gap-3.5 pb-5 border-b border-[#27272A]">
               <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="text-xs font-mono text-emerald-400">
                   Confirmation {confirmed.id}
                 </p>
-                <h3 className="text-lg font-semibold text-slate-100">
+                <h3 className="text-lg font-semibold text-white">
                   Your Live Remote Tune-Up with Taylor is Reserved
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400">
                   Receipt and connection checklist sent to {confirmed.clientEmail}.
                 </p>
               </div>
@@ -139,35 +139,35 @@ END:VCALENDAR`;
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <span className="text-slate-500">Scheduled Window</span>
-                <p className="text-slate-100 font-medium mt-0.5">
+                <span className="text-zinc-500">Scheduled Window</span>
+                <p className="text-white font-medium mt-0.5">
                   {confirmed.dateLabel} · {confirmed.timeSlot}
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Remote Access Tool</span>
-                <p className="font-mono text-slate-100 mt-0.5">
+                <span className="text-zinc-500">Remote Access Tool</span>
+                <p className="font-mono text-white mt-0.5">
                   {confirmed.remoteTool} ({confirmed.remoteAddressId})
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Target System & Report</span>
-                <p className="font-mono text-slate-100 mt-0.5">
+                <span className="text-zinc-500">Target System & Report</span>
+                <p className="font-mono text-white mt-0.5">
                   {confirmed.machineName}{' '}
                   {confirmed.attachReport ? '· Health Report Attached' : ''}
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Session Total</span>
-                <p className="font-mono text-slate-100 font-semibold mt-0.5">
+                <span className="text-zinc-500">Session Total</span>
+                <p className="font-mono text-white font-semibold mt-0.5">
                   ${confirmed.priceUsd}.00 USD (Flat Rate)
                 </p>
               </div>
             </div>
 
-            <div className="bg-[#0B0E14] border border-[#1F2937] rounded-md p-4 space-y-2 text-xs text-slate-300">
-              <p className="font-semibold text-slate-100">Pre-Session 2-Minute Prep</p>
-              <ul className="list-disc pl-4 space-y-1 text-slate-400">
+            <div className="bg-[#0A0A0B] border border-[#27272A] rounded-md p-4 space-y-2 text-xs text-zinc-300">
+              <p className="font-semibold text-white">Pre-Session 2-Minute Prep</p>
+              <ul className="list-disc pl-4 space-y-1 text-zinc-400">
                 <li>Have {confirmed.remoteTool} installed and open 5 minutes before your slot.</li>
                 <li>Keep your phone handy on Discord/voice if we reboot into UEFI BIOS for XMP & Resizable BAR.</li>
                 <li>You maintain full keyboard/mouse override control at all times.</li>
@@ -178,7 +178,7 @@ END:VCALENDAR`;
               <button
                 type="button"
                 onClick={() => setConfirmed(null)}
-                className="text-xs text-slate-400 hover:text-slate-200 transition-colors"
+                className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
               >
                 Reschedule or Edit Details
               </button>
@@ -186,7 +186,7 @@ END:VCALENDAR`;
                 <button
                   type="button"
                   onClick={() => handleDownloadIcs(confirmed)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Add to Calendar (.ics)</span>
@@ -194,7 +194,7 @@ END:VCALENDAR`;
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors"
+                  className="px-4 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors"
                 >
                   Done
                 </button>
@@ -204,22 +204,22 @@ END:VCALENDAR`;
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-5">
             {/* Concrete Scope Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-4 border-b border-[#1F2937] text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-4 border-b border-[#27272A] text-xs">
               <div>
-                <p className="font-semibold text-slate-100">BIOS & Drivers</p>
-                <p className="text-slate-400 mt-0.5">
+                <p className="font-semibold text-white">BIOS & Drivers</p>
+                <p className="text-zinc-400 mt-0.5">
                   XMP/EXPO, ReBAR, DDU GPU clean install & chipset update
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-slate-100">Windows Debloat</p>
-                <p className="text-slate-400 mt-0.5">
+                <p className="font-semibold text-white">Windows Debloat</p>
+                <p className="text-zinc-400 mt-0.5">
                   Startup strip, DPC latency & power scheme calibration
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-slate-100">Thermals & Verify</p>
-                <p className="text-slate-400 mt-0.5">
+                <p className="font-semibold text-white">Thermals & Verify</p>
+                <p className="text-zinc-400 mt-0.5">
                   Fan curve tuning + before/after 1% low benchmark pass
                 </p>
               </div>
@@ -228,7 +228,7 @@ END:VCALENDAR`;
             {/* Client Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-zinc-300">
                   Your Name
                 </label>
                 <input
@@ -237,11 +237,11 @@ END:VCALENDAR`;
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full px-3 py-2 text-sm bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-sm bg-[#0A0A0B] border border-[#27272A] rounded-md text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-zinc-300">
                   Email for Confirmation
                 </label>
                 <input
@@ -250,7 +250,7 @@ END:VCALENDAR`;
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="alex@example.com"
-                  className="w-full px-3 py-2 text-sm bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-sm bg-[#0A0A0B] border border-[#27272A] rounded-md text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                 />
               </div>
             </div>
@@ -258,10 +258,10 @@ END:VCALENDAR`;
             {/* Remote Tool Choice (AnyDesk vs RustDesk) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-zinc-300">
                   Preferred Remote Desktop Tool
                 </label>
-                <div className="grid grid-cols-2 gap-2 p-1 bg-[#0B0E14] border border-[#1F2937] rounded-md">
+                <div className="grid grid-cols-2 gap-2 p-1 bg-[#0A0A0B] border border-[#27272A] rounded-md">
                   {(['AnyDesk', 'RustDesk'] as const).map((tool) => (
                     <button
                       key={tool}
@@ -269,8 +269,8 @@ END:VCALENDAR`;
                       onClick={() => setRemoteTool(tool)}
                       className={`py-2 text-xs font-medium rounded transition-colors ${
                         remoteTool === tool
-                          ? 'bg-[#1D283A] text-slate-100'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#1A1A20] text-white'
+                          : 'text-zinc-400 hover:text-zinc-200'
                       }`}
                     >
                       {tool}
@@ -280,7 +280,7 @@ END:VCALENDAR`;
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-zinc-300">
                   {remoteTool} ID (Optional — can share later)
                 </label>
                 <input
@@ -288,15 +288,15 @@ END:VCALENDAR`;
                   value={remoteAddressId}
                   onChange={(e) => setRemoteAddressId(e.target.value)}
                   placeholder={remoteTool === 'AnyDesk' ? 'e.g. 482 910 331' : 'e.g. 819 204 512'}
-                  className="w-full px-3 py-2 text-sm font-mono bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 text-sm font-mono bg-[#0A0A0B] border border-[#27272A] rounded-md text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                 />
               </div>
             </div>
 
             {/* Date & Time Slot */}
             <div className="space-y-3">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-300">
+                <Calendar className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Select Live Session Window</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -307,8 +307,8 @@ END:VCALENDAR`;
                     onClick={() => setDateLabel(d)}
                     className={`py-2 px-2.5 text-xs rounded-md border transition-colors text-center ${
                       dateLabel === d
-                        ? 'bg-[#172133] border-blue-500 text-slate-100 font-medium'
-                        : 'bg-[#0B0E14] border-[#1F2937] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#161A22] border-[#0070F3] text-white font-medium'
+                        : 'bg-[#0A0A0B] border-[#27272A] text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     {d}
@@ -323,8 +323,8 @@ END:VCALENDAR`;
                     onClick={() => setTimeSlot(slot)}
                     className={`py-1.5 px-3 text-xs font-mono tabular-nums rounded-md border transition-colors ${
                       timeSlot === slot
-                        ? 'bg-[#172133] border-blue-500 text-slate-100 font-medium'
-                        : 'bg-[#0B0E14] border-[#1F2937] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#161A22] border-[#0070F3] text-white font-medium'
+                        : 'bg-[#0A0A0B] border-[#27272A] text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     {slot}
@@ -336,16 +336,16 @@ END:VCALENDAR`;
             {/* Report Attachment & Notes */}
             <div className="space-y-3">
               {rig && (
-                <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-zinc-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={attachReport}
                     onChange={(e) => setAttachReport(e.target.checked)}
-                    className="w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500"
+                    className="w-4 h-4 rounded border-[#3F3F46] bg-[#0A0A0B] text-[#0070F3] focus:ring-[#0070F3]"
                   />
                   <span>
                     Attach current diagnostic Health Report for{' '}
-                    <span className="font-mono text-slate-100">{rig.specs.machineName}</span>
+                    <span className="font-mono text-white">{rig.specs.machineName}</span>
                   </span>
                 </label>
               )}
@@ -355,18 +355,18 @@ END:VCALENDAR`;
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Primary games you play or specific stuttering/thermal symptoms (optional)..."
-                className="w-full px-3 py-2 text-xs bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 text-xs bg-[#0A0A0B] border border-[#27272A] rounded-md text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#1F2937]">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#27272A]">
+              <div className="flex items-center gap-2 text-xs text-zinc-400">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Flat $79 rate · No hidden hourly fees</span>
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
               >
                 <Video className="w-3.5 h-3.5" />
                 <span>Confirm ${sessionPrice} Remote Session</span>

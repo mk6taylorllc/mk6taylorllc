@@ -297,10 +297,10 @@ export function generateHtmlReport(
 <meta charset="utf-8" />
 <title>Mk6Taylor Health Report - ${rig.specs.machineName}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0B0E14; color: #F1F5F9; padding: 40px; max-width: 900px; margin: 0 auto; line-height: 1.6; }
-  h1 { font-size: 24px; border-bottom: 1px solid #232C3D; padding-bottom: 12px; }
-  h2 { font-size: 16px; margin-top: 28px; color: #93C5FD; }
-  pre { background: #121721; border: 1px solid #232C3D; padding: 20px; border-radius: 8px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 13px; color: #E2E8F0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0A0A0B; color: #F1F5F9; padding: 40px; max-width: 900px; margin: 0 auto; line-height: 1.6; }
+  h1 { font-size: 24px; border-bottom: 1px solid #27272A; padding-bottom: 12px; }
+  h2 { font-size: 16px; margin-top: 28px; color: #2E90FF; }
+  pre { background: #111115; border: 1px solid #27272A; padding: 20px; border-radius: 8px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 13px; color: #E4E4E7; }
 </style>
 </head>
 <body>

@@ -380,7 +380,7 @@ $Tweaks = @(
         Title="Mk6Taylor LLC - Free Windows 10/11 Debloater &amp; Gaming Utility"
         Height="760" Width="980" MinHeight="640" MinWidth="820"
         WindowStartupLocation="CenterScreen"
-        Background="#0B0E14" Foreground="#F1F5F9"
+        Background="#0A0A0B" Foreground="#FFFFFF"
         FontFamily="Segoe UI">
     <Grid Margin="18">
         <Grid.RowDefinitions>
@@ -392,22 +392,22 @@ $Tweaks = @(
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="#121721" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="16,12" Margin="0,0,0,12">
+        <Border Grid.Row="0" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="16,12" Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="MK6TAYLOR LLC - WINDOWS 10/11 DEBLOATER &amp; GAMING OPTIMIZER" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                    <TextBlock x:Name="TxtHardwareLine1" FontSize="12" Foreground="#94A3B8" Margin="0,4,0,0"/>
-                    <TextBlock x:Name="TxtHardwareLine2" FontSize="12" Foreground="#CBD5E1" Margin="0,2,0,0"/>
+                    <TextBlock Text="MK6TAYLOR LLC - WINDOWS 10/11 DEBLOATER &amp; GAMING OPTIMIZER" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock x:Name="TxtHardwareLine1" FontSize="12" Foreground="#A1A1AA" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtHardwareLine2" FontSize="12" Foreground="#D4D4D8" Margin="0,2,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button x:Name="BtnExportScan" Content="Export PC Health JSON" Padding="12,7" Margin="0,0,8,0"
-                            Background="#1A2233" Foreground="#E2E8F0" BorderBrush="#2B374E" Cursor="Hand" FontSize="12"/>
+                            Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
                     <Button x:Name="BtnWebsite" Content="mk6taylor.xyz" Padding="12,7"
-                            Background="#2563EB" Foreground="#FFFFFF" BorderBrush="#2563EB" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+                            Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -419,31 +419,31 @@ $Tweaks = @(
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal">
-                <TextBlock Text="Presets:" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="12" Margin="0,0,10,0"/>
+                <TextBlock Text="Presets:" VerticalAlignment="Center" Foreground="#A1A1AA" FontSize="12" Margin="0,0,10,0"/>
                 <Button x:Name="BtnPresetRec" Content="Gaming Recommended" Padding="11,6" Margin="0,0,8,0"
-                        Background="#182438" Foreground="#F1F5F9" BorderBrush="#3B82F6" Cursor="Hand" FontSize="12"/>
+                        Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
                 <Button x:Name="BtnPresetMin" Content="Safe &amp; Minimal" Padding="11,6" Margin="0,0,8,0"
-                        Background="#121721" Foreground="#CBD5E1" BorderBrush="#263248" Cursor="Hand" FontSize="12"/>
+                        Background="#1A1A20" Foreground="#D4D4D8" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
                 <Button x:Name="BtnPresetEsports" Content="Competitive Esports" Padding="11,6" Margin="0,0,8,0"
-                        Background="#121721" Foreground="#CBD5E1" BorderBrush="#263248" Cursor="Hand" FontSize="12"/>
+                        Background="#1A1A20" Foreground="#D4D4D8" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
                 <Button x:Name="BtnPresetClear" Content="Clear All" Padding="11,6"
-                        Background="#121721" Foreground="#94A3B8" BorderBrush="#1F2937" Cursor="Hand" FontSize="12"/>
+                        Background="#111115" Foreground="#A1A1AA" BorderBrush="#27272A" Cursor="Hand" FontSize="12"/>
             </StackPanel>
             <CheckBox x:Name="ChkRestorePoint" Grid.Column="1" Content="Create Windows System Restore Point First"
-                      IsChecked="True" Foreground="#E2E8F0" VerticalAlignment="Center" FontSize="12"/>
+                      IsChecked="True" Foreground="#E4E4E7" VerticalAlignment="Center" FontSize="12"/>
         </Grid>
 
         <!-- Scrollable Tweaks List -->
-        <Border Grid.Row="2" Background="#121721" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
+        <Border Grid.Row="2" Background="#111115" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="TweakContainer"/>
             </ScrollViewer>
         </Border>
 
         <!-- Live Execution Log -->
-        <Border Grid.Row="3" Background="#090C11" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+        <Border Grid.Row="3" Background="#0A0A0B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
             <TextBox x:Name="TxtLog" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                     Background="Transparent" Foreground="#93C5FD" BorderThickness="0"
+                     Background="Transparent" Foreground="#3B9EFF" BorderThickness="0"
                      FontFamily="Consolas" FontSize="11.5"/>
         </Border>
 
@@ -453,13 +453,13 @@ $Tweaks = @(
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#94A3B8"
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#A1A1AA"
                        Text="100% Free Open Script by Mk6Taylor LLC. Want live BIOS XMP/ReBAR, DDU drivers &amp; thermals? Visit mk6taylor.xyz ($79 Remote Tune-Up)."/>
             <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="BtnRevert" Content="Revert Selected" Padding="14,8" Margin="0,0,10,0"
-                        Background="#1A2233" Foreground="#E2E8F0" BorderBrush="#2B374E" Cursor="Hand" FontSize="12.5"/>
+                        Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12.5"/>
                 <Button x:Name="BtnApply" Content="Apply Selected Tweaks" Padding="18,8"
-                        Background="#2563EB" Foreground="#FFFFFF" BorderBrush="#2563EB" Cursor="Hand" FontSize="12.5" FontWeight="SemiBold"/>
+                        Background="#0070F3" Foreground="#FFFFFF" BorderBrush="#0070F3" Cursor="Hand" FontSize="12.5" FontWeight="SemiBold"/>
             </StackPanel>
         </Grid>
     </Grid>
@@ -500,7 +500,7 @@ $grouped = $Tweaks | Group-Object -Property Category
 foreach ($grp in $grouped) {
     $hdr = New-Object System.Windows.Controls.TextBlock
     $hdr.Text = $grp.Name.ToUpper()
-    $hdr.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#60A5FA")
+    $hdr.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#2E90FF")
     $hdr.FontSize = 11.5
     $hdr.FontWeight = "SemiBold"
     $hdr.Margin = New-Object System.Windows.Thickness(0, 10, 0, 5)
@@ -509,7 +509,7 @@ foreach ($grp in $grouped) {
     foreach ($t in $grp.Group) {
         $cb = New-Object System.Windows.Controls.CheckBox
         $cb.Content = "$($t.Label)  [$($t.Safety)]"
-        $cb.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#E2E8F0")
+        $cb.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#E4E4E7")
         $cb.FontSize = 12.5
         $cb.Margin = New-Object System.Windows.Thickness(6, 3, 0, 4)
         $cb.IsChecked = ($t.Presets -contains "recommended")

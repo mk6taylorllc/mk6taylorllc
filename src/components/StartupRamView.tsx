@@ -69,22 +69,22 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             Startup Bloat & Background RAM Hogs
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Select auto-start suites and idle memory consumers to include in your reversible cleanup queue.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="text-xs font-mono tabular-nums text-slate-400">
+          <div className="text-xs font-mono tabular-nums text-zinc-400">
             Queue Savings:{' '}
-            <span className="text-slate-100 font-semibold">
+            <span className="text-white font-semibold">
               -{queuedBootSavedSec.toFixed(1)}s boot
             </span>{' '}
             ·{' '}
-            <span className="text-slate-100 font-semibold">
+            <span className="text-white font-semibold">
               +{queuedRamSavedGb.toFixed(1)} GB RAM
             </span>
           </div>
@@ -92,7 +92,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
             type="button"
             onClick={onApplySelectedCleanup}
             disabled={queuedBootSavedSec === 0 && queuedRamSavedGb === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Apply Cleanup to Script Queue</span>
@@ -102,14 +102,14 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
 
       {/* Controls Bar: Segmented View Switch + Search + Category Filter */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 bg-[#121721] border border-[#1F2937] rounded-md self-start">
+        <div className="inline-flex items-center gap-1 p-1 bg-[#111115] border border-[#27272A] rounded-md self-start">
           <button
             type="button"
             onClick={() => setActiveTab('startup')}
             className={`px-3.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
               activeTab === 'startup'
-                ? 'bg-[#1D283A] text-slate-100'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#1A1A20] text-white'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             Startup Bloat ({rig.startupEntries.length})
@@ -119,8 +119,8 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
             onClick={() => setActiveTab('ram')}
             className={`px-3.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
               activeTab === 'ram'
-                ? 'bg-[#1D283A] text-slate-100'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#1A1A20] text-white'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             Background RAM Hogs ({rig.ramHogs.length})
@@ -133,7 +133,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filter startup entries by category"
-              className="px-3 py-2 text-xs bg-[#121721] border border-[#1F2937] rounded-md text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-2 text-xs bg-[#111115] border border-[#27272A] rounded-md text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -144,7 +144,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
           )}
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
@@ -154,19 +154,19 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                   ? 'Filter startup apps...'
                   : 'Filter background processes...'
               }
-              className="pl-8 pr-3 py-2 text-xs bg-[#121721] border border-[#1F2937] rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+              className="pl-8 pr-3 py-2 text-xs bg-[#111115] border border-[#27272A] rounded-md text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#0070F3] w-56"
             />
           </div>
         </div>
       </div>
 
       {/* High-Density Data Table */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] overflow-hidden">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] overflow-hidden">
         {activeTab === 'startup' ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#1F2937] text-xs text-slate-400 bg-[#0F141E]">
+                <tr className="border-b border-[#27272A] text-xs text-zinc-400 bg-[#0F141E]">
                   <th className="py-3 pl-5 pr-2 font-medium w-10">Fix</th>
                   <th className="py-3 px-4 font-medium">Startup Application</th>
                   <th className="py-3 px-4 font-medium">Category & Registry Key</th>
@@ -175,10 +175,10 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                   <th className="py-3 px-5 font-medium text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937] text-sm">
+              <tbody className="divide-y divide-[#27272A] text-sm">
                 {filteredStartups.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-xs text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-xs text-zinc-400">
                       No startup entries match your current filter.
                     </td>
                   </tr>
@@ -190,7 +190,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#161D2B] transition-colors"
+                        className="hover:bg-[#16161A] transition-colors"
                       >
                         <td className="py-3 pl-5 pr-2">
                           <input
@@ -199,33 +199,33 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                             disabled={isAlreadyDisabled}
                             onChange={() => onToggleStartupSelection(item.id)}
                             aria-label={`Select ${item.name} for startup cleanup`}
-                            className="w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500"
+                            className="w-4 h-4 rounded border-[#3F3F46] bg-[#0A0A0B] text-[#0070F3] focus:ring-[#0070F3]"
                           />
                         </td>
                         <td className="py-3 px-4">
                           <p
                             className={`font-medium ${
                               isAlreadyDisabled
-                                ? 'line-through text-slate-500'
-                                : 'text-slate-100'
+                                ? 'line-through text-zinc-500'
+                                : 'text-white'
                             }`}
                           >
                             {item.name}
                           </p>
-                          <p className="text-xs text-slate-400 mt-0.5 max-w-md">
+                          <p className="text-xs text-zinc-400 mt-0.5 max-w-md">
                             {item.reason}
                           </p>
                         </td>
-                        <td className="py-3 px-4 text-xs text-slate-400">
-                          <p className="text-slate-300">{item.category}</p>
-                          <p className="font-mono text-[11px] text-slate-500 mt-0.5">
+                        <td className="py-3 px-4 text-xs text-zinc-400">
+                          <p className="text-zinc-300">{item.category}</p>
+                          <p className="font-mono text-[11px] text-zinc-500 mt-0.5">
                             {item.location}
                           </p>
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-200 whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-200 whitespace-nowrap">
                           +{(item.bootImpactMs / 1000).toFixed(2)}s
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-300 whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-300 whitespace-nowrap">
                           {item.idleRamMb} MB
                         </td>
                         <td className="py-3 px-5 text-right text-xs whitespace-nowrap">
@@ -239,7 +239,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                               Recommended Disable
                             </span>
                           ) : (
-                            <span className="text-slate-400">Optional</span>
+                            <span className="text-zinc-400">Optional</span>
                           )}
                         </td>
                       </tr>
@@ -253,7 +253,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#1F2937] text-xs text-slate-400 bg-[#0F141E]">
+                <tr className="border-b border-[#27272A] text-xs text-zinc-400 bg-[#0F141E]">
                   <th className="py-3 pl-5 pr-2 font-medium w-10">Trim</th>
                   <th className="py-3 px-4 font-medium">Process</th>
                   <th className="py-3 px-4 font-medium text-right">Working Set</th>
@@ -262,10 +262,10 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                   <th className="py-3 px-5 font-medium">Actionable Guidance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1F2937] text-sm">
+              <tbody className="divide-y divide-[#27272A] text-sm">
                 {filteredRam.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-xs text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-xs text-zinc-400">
                       No background processes match your search.
                     </td>
                   </tr>
@@ -275,7 +275,7 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                     const isChecked = selectedRamIds.includes(proc.id);
 
                     return (
-                      <tr key={proc.id} className="hover:bg-[#161D2B] transition-colors">
+                      <tr key={proc.id} className="hover:bg-[#16161A] transition-colors">
                         <td className="py-3 pl-5 pr-2">
                           <input
                             type="checkbox"
@@ -283,31 +283,31 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                             disabled={isTrimmed || !proc.canAutoTrim}
                             onChange={() => onToggleRamSelection(proc.id)}
                             aria-label={`Select ${proc.friendlyName} to trim background memory`}
-                            className="w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500 disabled:opacity-40"
+                            className="w-4 h-4 rounded border-[#3F3F46] bg-[#0A0A0B] text-[#0070F3] focus:ring-[#0070F3] disabled:opacity-40"
                           />
                         </td>
                         <td className="py-3 px-4">
                           <p
                             className={`font-medium ${
-                              isTrimmed ? 'line-through text-slate-500' : 'text-slate-100'
+                              isTrimmed ? 'line-through text-zinc-500' : 'text-white'
                             }`}
                           >
                             {proc.friendlyName}
                           </p>
-                          <p className="font-mono text-xs text-slate-500 mt-0.5">
+                          <p className="font-mono text-xs text-zinc-500 mt-0.5">
                             {proc.processName} · {proc.category}
                           </p>
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-200 whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-200 whitespace-nowrap">
                           {proc.workingSetMb.toLocaleString()} MB
                         </td>
                         <td className="py-3 px-4 text-right font-mono tabular-nums text-amber-400 font-medium whitespace-nowrap">
                           {isTrimmed ? 'Reclaimed' : `${proc.reclaimableMb.toLocaleString()} MB`}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-300 whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-300 whitespace-nowrap">
                           {proc.cpuPercent.toFixed(1)}%
                         </td>
-                        <td className="py-3 px-5 text-xs text-slate-400 max-w-sm">
+                        <td className="py-3 px-5 text-xs text-zinc-400 max-w-sm">
                           {proc.recommendedAction}
                         </td>
                       </tr>

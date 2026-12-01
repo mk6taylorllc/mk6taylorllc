@@ -42,29 +42,29 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             Thermal & Cooling Diagnostics
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Idle vs sustained gaming load sensors, throttle headroom, and fan/pump telemetry for {rig.specs.machineName}.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenRemoteBooking}
-          className="px-4 py-2 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="px-4 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           Need Custom Fan Curves? Book Taylor ($79)
         </button>
       </div>
 
       {/* Thermal Sensor Table */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#1F2937] flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-100">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#27272A] flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-white">
             Hardware Sensor Readings
           </h2>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-zinc-400">
             Click a sensor row to inspect thermal mitigation guidance
           </span>
         </div>
@@ -72,7 +72,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#1F2937] text-xs text-slate-400 bg-[#0F141E]">
+              <tr className="border-b border-[#27272A] text-xs text-zinc-400 bg-[#0F141E]">
                 <th className="py-3 px-6 font-medium">Component</th>
                 <th className="py-3 px-4 font-medium text-right">Idle</th>
                 <th className="py-3 px-4 font-medium text-right">Load Peak</th>
@@ -81,7 +81,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                 <th className="py-3 px-6 font-medium text-right">State</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F2937] text-sm">
+            <tbody className="divide-y divide-[#27272A] text-sm">
               {rig.thermals.map((sensor) => {
                 const margin = sensor.throttleC - sensor.loadC;
                 const fillPct = Math.min(100, Math.round((sensor.loadC / sensor.throttleC) * 100));
@@ -92,27 +92,27 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                     key={sensor.id}
                     onClick={() => setSelectedSensorId(sensor.id)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#182234]' : 'hover:bg-[#161D2B]'
+                      isSelected ? 'bg-[#1A1A20]' : 'hover:bg-[#161D2B]'
                     }`}
                   >
                     <td className="py-3.5 px-6">
-                      <p className="font-medium text-slate-100">{sensor.component}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="font-medium text-white">{sensor.component}</p>
+                      <p className="text-xs text-zinc-400 mt-0.5">
                         {sensor.sensorName} · {sensor.rpmOrFlow}
                       </p>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-300">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-zinc-300">
                       {sensor.idleC}°C
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-slate-100">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-white">
                       {sensor.loadC}°C
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-400">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-zinc-400">
                       {sensor.throttleC}°C
                     </td>
                     <td className="py-3.5 px-4 min-w-[180px]">
                       <div className="space-y-1.5">
-                        <div className="w-full h-1.5 bg-[#1F2937] rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-[#27272A] rounded-full overflow-hidden">
                           <div
                             className={`h-full ${
                               sensor.status === 'critical'
@@ -124,7 +124,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                             style={{ width: `${fillPct}%` }}
                           />
                         </div>
-                        <p className="text-xs font-mono tabular-nums text-slate-400">
+                        <p className="text-xs font-mono tabular-nums text-zinc-400">
                           {margin}°C headroom remaining
                         </p>
                       </div>
@@ -148,20 +148,20 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
 
       {/* Split: 60-Second Thermal Load Trace + Selected Sensor Engineering Notes */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 border border-[#1F2937] rounded-lg bg-[#121721] p-6 space-y-4">
+        <div className="lg:col-span-7 border border-[#27272A] rounded-lg bg-[#111115] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-100">
+              <h2 className="text-sm font-semibold text-white">
                 60-Second Sustained Load Thermal Trace
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-zinc-400 mt-0.5">
                 Temperature soak behavior from idle (0s) to sustained load (60s)
               </p>
             </div>
             <div className="flex items-center gap-4 text-xs">
-              <span className="text-blue-400 font-medium">CPU Package</span>
+              <span className="text-[#2E90FF] font-medium">CPU Package</span>
               <span className="text-amber-400 font-medium">GPU Hotspot</span>
-              <span className="text-slate-400 font-medium">NVMe SSD</span>
+              <span className="text-zinc-400 font-medium">NVMe SSD</span>
             </div>
           </div>
 
@@ -182,7 +182,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                       x2={chartWidth - padX}
                       y1={y}
                       y2={y}
-                      stroke={temp === 95 ? '#7F1D1D' : '#1F2937'}
+                      stroke={temp === 95 ? '#7F1D1D' : '#27272A'}
                       strokeDasharray={temp === 95 ? '4 4' : undefined}
                       strokeWidth="1"
                     />
@@ -190,7 +190,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                       x={padX - 8}
                       y={y + 4}
                       textAnchor="end"
-                      fill={temp === 95 ? '#F87171' : '#64748B'}
+                      fill={temp === 95 ? '#F87171' : '#71717A'}
                       fontSize="10"
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -207,7 +207,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                   x={secToX(sec)}
                   y={chartHeight - 2}
                   textAnchor="middle"
-                  fill="#64748B"
+                  fill="#71717A"
                   fontSize="10"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -219,7 +219,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
               <path
                 d={buildPath('nvmeC')}
                 fill="none"
-                stroke="#64748B"
+                stroke="#71717A"
                 strokeWidth="2"
               />
               <path
@@ -231,7 +231,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
               <path
                 d={buildPath('cpuC')}
                 fill="none"
-                stroke="#3B82F6"
+                stroke="#0070F3"
                 strokeWidth="2.25"
               />
 
@@ -242,7 +242,7 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
                     cx={secToX(60)}
                     cy={tempToY(rig.thermalTrace[rig.thermalTrace.length - 1].cpuC)}
                     r="3.5"
-                    fill="#3B82F6"
+                    fill="#0070F3"
                   />
                   <circle
                     cx={secToX(60)}
@@ -256,44 +256,44 @@ export const ThermalsView: React.FC<ThermalsViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-5 border border-[#1F2937] rounded-lg bg-[#121721] p-6 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-5 border border-[#27272A] rounded-lg bg-[#111115] p-6 flex flex-col justify-between gap-5">
           {selectedSensor && (
             <>
               <div className="space-y-3">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400">
                   Selected Sensor Diagnosis · {selectedSensor.sensorName}
                 </p>
-                <h3 className="text-lg font-semibold text-slate-100">
+                <h3 className="text-lg font-semibold text-white">
                   {selectedSensor.component}
                 </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-zinc-300 leading-relaxed">
                   {selectedSensor.note}
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#1F2937]">
+              <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#27272A]">
                 <div>
-                  <p className="text-xs text-slate-500">Idle</p>
-                  <p className="font-mono text-lg font-semibold tabular-nums text-slate-100 mt-0.5">
+                  <p className="text-xs text-zinc-500">Idle</p>
+                  <p className="font-mono text-lg font-semibold tabular-nums text-white mt-0.5">
                     {selectedSensor.idleC}°C
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">Load Peak</p>
-                  <p className="font-mono text-lg font-semibold tabular-nums text-slate-100 mt-0.5">
+                  <p className="text-xs text-zinc-500">Load Peak</p>
+                  <p className="font-mono text-lg font-semibold tabular-nums text-white mt-0.5">
                     {selectedSensor.loadC}°C
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">TjMax</p>
-                  <p className="font-mono text-lg font-semibold tabular-nums text-slate-400 mt-0.5">
+                  <p className="text-xs text-zinc-500">TjMax</p>
+                  <p className="font-mono text-lg font-semibold tabular-nums text-zinc-400 mt-0.5">
                     {selectedSensor.throttleC}°C
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs text-slate-400">
-                <p className="font-medium text-slate-200">Recommended Cooling Checklist</p>
+              <div className="space-y-2 text-xs text-zinc-400">
+                <p className="font-medium text-zinc-200">Recommended Cooling Checklist</p>
                 <ul className="space-y-1.5 list-disc pl-4">
                   <li>Confirm positive front-to-back intake airflow and clean dust filters.</li>
                   <li>Set custom PWM fan curve to reach 75% duty cycle by 72°C load.</li>

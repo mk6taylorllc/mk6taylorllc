@@ -315,7 +315,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#0B0E14] text-slate-100">
+    <div className="min-h-screen flex bg-[#0A0A0B] text-white">
       {/* Left Navigation Sidebar */}
       <Sidebar
         activeSection={activeSection}
@@ -329,35 +329,35 @@ export default function App() {
       {/* Right Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Contextual Top Bar */}
-        <header className="h-16 sticky top-0 z-30 bg-[#0B0E14]/95 backdrop-blur border-b border-[#1F2937] px-4 sm:px-8 flex items-center justify-between gap-4 no-print">
+        <header className="h-16 sticky top-0 z-30 bg-[#0A0A0B]/95 backdrop-blur border-b border-[#27272A] px-4 sm:px-8 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 text-slate-400 hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="lg:hidden p-2 -ml-2 text-zinc-400 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 whitespace-nowrap">
+            <div className="hidden sm:flex items-center gap-2 text-xs text-zinc-400 whitespace-nowrap">
               <span>Mk6Taylor Free Utility</span>
               <span aria-hidden="true">/</span>
-              <span className="text-slate-100 font-medium">
+              <span className="text-white font-medium">
                 {SECTION_LABELS[activeSection]}
               </span>
             </div>
 
             {activeSection !== 'debloater' && activeRig && (
               <>
-                <span className="hidden md:inline text-slate-700" aria-hidden="true">
+                <span className="hidden md:inline text-zinc-700" aria-hidden="true">
                   |
                 </span>
                 <select
                   value={activeRig.id}
                   onChange={(e) => setActiveRigId(e.target.value)}
                   aria-label="Select uploaded Windows scan"
-                  className="max-w-[220px] sm:max-w-[270px] truncate px-2.5 py-1.5 text-xs font-mono bg-[#121721] border border-[#1F2937] rounded-md text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="max-w-[220px] sm:max-w-[270px] truncate px-2.5 py-1.5 text-xs font-mono bg-[#111115] border border-[#27272A] rounded-md text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                 >
                   {rigs.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -374,9 +374,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleClearScan}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-slate-300 bg-[#151C28] hover:bg-[#1D2638] border border-[#253147] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-zinc-300 bg-[#16161A] hover:bg-[#22222A] border border-[#27272A] transition-colors whitespace-nowrap shrink-0"
               >
-                <Trash2 className="w-3.5 h-3.5 text-slate-400" />
+                <Trash2 className="w-3.5 h-3.5 text-zinc-400" />
                 <span className="hidden sm:inline">Clear Scan</span>
               </button>
             )}
@@ -384,7 +384,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setRemoteModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
             >
               <Video className="w-3.5 h-3.5" />
               <span>{booking ? 'View Remote Booking' : 'Book $79 Tune-Up'}</span>
@@ -394,12 +394,12 @@ export default function App() {
 
         {/* Action Notice Bar */}
         {notice && (
-          <div className="bg-[#132035] border-b border-blue-500/30 px-4 sm:px-8 py-2.5 text-xs text-blue-100 flex items-center justify-between gap-4 no-print">
+          <div className="bg-[#0E1624] border-b border-[#0070F3]/40 px-4 sm:px-8 py-2.5 text-xs text-blue-100 flex items-center justify-between gap-4 no-print">
             <span>{notice}</span>
             <button
               type="button"
               onClick={() => setNotice(null)}
-              className="text-blue-300 hover:text-white whitespace-nowrap shrink-0"
+              className="text-[#2E90FF] hover:text-white whitespace-nowrap shrink-0"
             >
               Dismiss
             </button>
@@ -502,13 +502,13 @@ export default function App() {
         </main>
 
         {/* Quiet Functional Footer */}
-        <footer className="border-t border-[#1F2937] px-4 sm:px-8 py-4 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
+        <footer className="border-t border-[#27272A] px-4 sm:px-8 py-4 text-xs text-zinc-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
           <span>
             <a
               href="https://mk6taylor.xyz/"
               target="_blank"
               rel="noreferrer"
-              className="text-slate-400 hover:text-slate-200 transition-colors"
+              className="text-zinc-400 hover:text-zinc-200 transition-colors"
             >
               Mk6Taylor LLC (mk6taylor.xyz)
             </a>{' '}
@@ -518,21 +518,21 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveSection('debloater')}
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-zinc-300 transition-colors"
             >
               Free Win11 Debloater
             </button>
             <button
               type="button"
               onClick={handleDownloadScanner}
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-zinc-300 transition-colors"
             >
               Read-Only Scanner (.ps1)
             </button>
             <button
               type="button"
               onClick={() => setRemoteModalOpen(true)}
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-zinc-300 transition-colors"
             >
               Live Remote Tune-Up ($79)
             </button>

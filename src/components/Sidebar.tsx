@@ -55,24 +55,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const sidebarBody = (
-    <div className="flex h-full flex-col justify-between bg-[#0E131C] border-r border-[#1F2937] select-none">
+    <div className="flex h-full flex-col justify-between bg-[#0E0E11] border-r border-[#27272A] select-none">
       <div>
         {/* Brand Zone */}
-        <div className="flex items-center justify-between px-4 h-16 border-b border-[#1F2937]">
+        <div className="flex items-center justify-between px-4 h-16 border-b border-[#27272A]">
           <button
             type="button"
             onClick={() => {
               onSelectSection('debloater');
               onCloseMobile();
             }}
-            className="flex items-center gap-2.5 text-left font-semibold text-base tracking-tight text-slate-100 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            className="flex items-center gap-2.5 text-left font-semibold text-base tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3] rounded"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             <img
               src={MK6TAYLOR_LOGO}
               alt="Mk6Taylor LLC logo"
               referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded object-contain bg-[#1A1F26] border border-[#263248] shrink-0"
+              className="w-8 h-8 rounded object-contain bg-[#16161A] border border-[#27272A] shrink-0"
             />
             <span>Mk6Taylor LLC</span>
           </button>
@@ -80,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation menu"
-            className="lg:hidden p-2 text-slate-400 hover:text-slate-100 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="lg:hidden p-2 text-zinc-400 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -101,16 +101,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   onSelectSection(item.id);
                   onCloseMobile();
                 }}
-                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3] ${
                   isActive
-                    ? 'bg-[#182234] text-slate-100'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-[#141B27]'
+                    ? 'bg-[#1A1A20] text-white'
+                    : 'text-zinc-400 hover:text-white hover:bg-[#16161A]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-blue-400' : 'text-slate-500'
+                      isActive ? 'text-[#2E90FF]' : 'text-zinc-500'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
@@ -127,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Traffic & Direct Remote Tune-Up Actions */}
-      <div className="p-4 border-t border-[#1F2937] space-y-4">
+      <div className="p-4 border-t border-[#27272A] space-y-4">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-emerald-400">
             Free Open Utility · No Paywalls
@@ -136,16 +136,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             href="https://mk6taylor.xyz/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
           >
             <span>Custom PC Builds &amp; IT — mk6taylor.xyz</span>
-            <ExternalLink className="w-3 h-3 shrink-0 text-slate-400" />
+            <ExternalLink className="w-3 h-3 shrink-0 text-zinc-400" />
           </a>
         </div>
 
-        <div className="pt-4 border-t border-[#1F2937] space-y-3">
+        <div className="pt-4 border-t border-[#27272A] space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md overflow-hidden bg-[#1A1F26] border border-[#263248] shrink-0 p-0.5">
+            <div className="w-10 h-10 rounded-md overflow-hidden bg-[#16161A] border border-[#27272A] shrink-0 p-0.5">
               <img
                 src={MK6TAYLOR_LOGO}
                 alt="Mk6Taylor LLC"
@@ -154,10 +154,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-slate-100 truncate">
+              <p className="text-xs font-semibold text-white truncate">
                 Live Remote Tune-Up
               </p>
-              <p className="text-xs text-slate-400 truncate">
+              <p className="text-xs text-zinc-400 truncate">
                 AnyDesk / RustDesk · $79
               </p>
             </div>
@@ -168,7 +168,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onOpenRemoteBooking();
               onCloseMobile();
             }}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
           >
             <Video className="w-3.5 h-3.5 shrink-0" />
             <span>Book $79 Remote Tune-Up</span>

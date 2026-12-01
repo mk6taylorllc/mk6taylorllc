@@ -2,16 +2,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-deep: #0A0A0B;
+  --bg-card: #111115;
+  --bg-slate: #16161A;
+  --bg-chip: #1A1A20;
+  --electric-blue: #0070F3;
+  --blue-hover: #0051AF;
+  --text-high: #FFFFFF;
+  --text-mid: #A1A1AA;
+  --text-low: #71717A;
+  --border: #27272A;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #0B0E14;
-    color: #F1F5F9;
+    background-color: #0A0A0B;
+    color: #FFFFFF;
     letter-spacing: 0.005em;
   }
 
@@ -30,23 +43,23 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars for dark utility workspace */
+/* Silicon & Carbon custom scrollbars matching mk6taylor.xyz */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0E14;
+  background: #0A0A0B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232C3D;
+  background: #27272A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3F3F46;
 }
 
 /* Clean print formatting for Health Report */

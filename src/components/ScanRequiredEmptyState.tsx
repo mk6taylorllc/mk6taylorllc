@@ -112,15 +112,15 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <section className="rounded-lg border border-[#1F2937] bg-[#121721] p-6 sm:p-8 space-y-4">
-        <div className="flex items-center gap-2.5 text-xs font-medium text-blue-400">
+      <section className="rounded-lg border border-[#27272A] bg-[#111115] p-6 sm:p-8 space-y-4">
+        <div className="flex items-center gap-2.5 text-xs font-medium text-[#2E90FF]">
           <Activity className="w-4 h-4 shrink-0" />
           <span>Awaiting Real Windows Telemetry · Zero Pre-Filled Sample Data</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
           {meta.title}
         </h1>
-        <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+        <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl">
           {meta.subtitle}
         </p>
       </section>
@@ -128,24 +128,24 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
       {/* 2-Step Workflow Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Step 1: Download Read-Only Scanner */}
-        <div className="lg:col-span-5 rounded-lg border border-[#1F2937] bg-[#121721] p-6 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-5 rounded-lg border border-[#27272A] bg-[#111115] p-6 flex flex-col justify-between gap-6">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="font-mono text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 rounded">
-                STEP 1
+            <div className="flex items-center gap-3 pb-3 border-b border-[#27272A]">
+              <span className="font-mono text-[11px] font-extrabold text-white bg-[#0070F3] px-2 py-0.5 rounded-sm">
+                01
               </span>
-              <h2 className="text-base font-semibold text-slate-100">
-                Run the Read-Only Windows Scanner
+              <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+                Run Read-Only Windows Scanner
               </h2>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Download <span className="font-mono text-slate-200">Mk6Taylor-Scan.ps1</span>, right-click it, and choose{' '}
-              <strong className="text-slate-200">Run with PowerShell</strong>. It makes zero system changes, saves{' '}
-              <span className="font-mono text-slate-200">mk6taylor-scan.json</span> to your Desktop, and copies the JSON straight to your clipboard.
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Download <span className="font-mono text-zinc-200">Mk6Taylor-Scan.ps1</span>, right-click it, and choose{' '}
+              <strong className="text-zinc-200">Run with PowerShell</strong>. It makes zero system changes, saves{' '}
+              <span className="font-mono text-zinc-200">mk6taylor-scan.json</span> to your Desktop, and copies the JSON straight to your clipboard.
             </p>
 
-            <div className="rounded-md bg-[#0B0E14] border border-[#1F2937] p-3.5 space-y-1.5 text-xs text-slate-400">
+            <div className="rounded-md bg-[#0A0A0B] border border-[#27272A] p-3.5 space-y-1.5 text-xs text-zinc-400">
               <div className="flex items-center gap-2 text-emerald-400 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 <span>100% Read-Only &amp; Local in Your Browser</span>
@@ -160,7 +160,7 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
             <button
               type="button"
               onClick={onDownloadScanner}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>Download Mk6Taylor-Scan.ps1</span>
@@ -168,21 +168,21 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
             <button
               type="button"
               onClick={onJumpToDebloater}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs font-medium text-slate-300 bg-[#151C28] hover:bg-[#1D2638] border border-[#253147] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs font-medium text-zinc-300 bg-[#16161A] hover:bg-[#22222A] border border-[#27272A] transition-colors"
             >
-              <Wrench className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <Wrench className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <span>Just want the Win11 Debloater? Open Debloater</span>
             </button>
           </div>
         </div>
 
         {/* Step 2: Upload or Paste JSON */}
-        <div className="lg:col-span-7 rounded-lg border border-[#1F2937] bg-[#121721] p-6 space-y-5">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded">
-              STEP 2
+        <div className="lg:col-span-7 rounded-lg border border-[#27272A] bg-[#111115] p-6 space-y-5">
+          <div className="flex items-center gap-3 pb-3 border-b border-[#27272A]">
+            <span className="font-mono text-[11px] font-extrabold text-white bg-[#0070F3] px-2 py-0.5 rounded-sm">
+              02
             </span>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white">
               Upload or Paste mk6taylor-scan.json
             </h2>
           </div>
@@ -197,15 +197,15 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
             onDrop={handleDrop}
             className={`rounded-lg border border-dashed p-6 text-center transition-colors ${
               isDragging
-                ? 'border-blue-500 bg-blue-500/10'
-                : 'border-[#2B374E] bg-[#0B0E14]'
+                ? 'border-[#0070F3] bg-[#0070F3]/15'
+                : 'border-[#2E2E34] bg-[#0A0A0B]'
             }`}
           >
-            <FileJson className="w-7 h-7 text-blue-400 mx-auto mb-2.5" />
-            <p className="text-sm font-medium text-slate-200">
+            <FileJson className="w-7 h-7 text-[#2E90FF] mx-auto mb-2.5" />
+            <p className="text-sm font-medium text-zinc-200">
               Drop <span className="font-mono">mk6taylor-scan.json</span> here
             </p>
-            <p className="text-xs text-slate-400 mt-1 mb-4">
+            <p className="text-xs text-zinc-400 mt-1 mb-4">
               or browse your Desktop / OneDrive Desktop folder
             </p>
             <input
@@ -218,7 +218,7 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
             >
               <Upload className="w-3.5 h-3.5 shrink-0" />
               <span>Upload Scan (.json)</span>
@@ -226,12 +226,12 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
           </div>
 
           {/* Direct Paste Option */}
-          <div className="space-y-2.5 pt-2 border-t border-[#1F2937]">
+          <div className="space-y-2.5 pt-2 border-t border-[#27272A]">
             <label
               htmlFor="scan-json-paste"
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-300"
+              className="flex items-center gap-1.5 text-xs font-medium text-zinc-300"
             >
-              <ClipboardPaste className="w-3.5 h-3.5 text-slate-400" />
+              <ClipboardPaste className="w-3.5 h-3.5 text-zinc-400" />
               <span>Or press Ctrl+V to paste the JSON copied by the scanner</span>
             </label>
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -241,13 +241,13 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
                 value={pasteJson}
                 onChange={(e) => setPasteJson(e.target.value)}
                 placeholder='{"machineName":"YOUR-PC","cpu":"..."}'
-                className="flex-1 px-3 py-2 text-xs font-mono bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 px-3 py-2 text-xs font-mono bg-[#0A0A0B] border border-[#27272A] rounded-md text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
               />
               <button
                 type="button"
                 disabled={!pasteJson.trim()}
                 onClick={() => processRawJson(pasteJson)}
-                className="sm:self-end px-4 py-2.5 rounded-md text-xs font-semibold text-slate-100 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+                className="sm:self-end px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
               >
                 Load Pasted JSON
               </button>

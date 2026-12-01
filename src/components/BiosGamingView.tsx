@@ -45,30 +45,30 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             BIOS, XMP/EXPO & Resizable BAR Audit
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Hardware-level firmware and Windows gaming pipeline flags detected on {rig.specs.motherboard}.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenRemoteBooking}
-          className="px-4 py-2 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="px-4 py-2 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           Walk Through BIOS Live with Taylor ($79)
         </button>
       </div>
 
       {/* Memory Clock Gap Strip */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] p-6 space-y-4">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-400">
               SMBIOS Memory Speed Verification · {rig.specs.ramSummary}
             </p>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-white">
               {memoryUnderclocked
                 ? `Running at ${rig.specs.ramCurrentMhz} MT/s instead of rated ${rig.specs.ramRatedMhz} MT/s`
                 : `Verified at full rated ${rig.specs.ramCurrentMhz} MT/s speed`}
@@ -86,13 +86,13 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
         </div>
 
         <div className="space-y-2">
-          <div className="w-full h-2 bg-[#1F2937] rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-[#27272A] rounded-full overflow-hidden">
             <div
               className={`h-full ${memoryUnderclocked ? 'bg-red-500' : 'bg-emerald-500'}`}
               style={{ width: `${memoryRatio}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-xs font-mono tabular-nums text-slate-400">
+          <div className="flex items-center justify-between text-xs font-mono tabular-nums text-zinc-400">
             <span>Current: {rig.specs.ramCurrentMhz} MT/s</span>
             <span>Rated XMP / EXPO Target: {rig.specs.ramRatedMhz} MT/s</span>
           </div>
@@ -100,14 +100,14 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
       </section>
 
       {/* Flag Matrix */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#1F2937]">
-          <h2 className="text-sm font-semibold text-slate-100">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#27272A]">
+          <h2 className="text-sm font-semibold text-white">
             UEFI & Windows Gaming Configuration Checks
           </h2>
         </div>
 
-        <div className="divide-y divide-[#1F2937]">
+        <div className="divide-y divide-[#27272A]">
           {rig.biosChecks.map((check) => {
             const isFixed = applied?.fixedBiosCheckIds.includes(check.id) ?? false;
             const effectiveStatus = isFixed ? 'optimal' : check.status;
@@ -136,36 +136,36 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
                         ? 'Warning · Suboptimal'
                         : 'Optimal'}
                     </span>
-                    <span className="text-slate-600" aria-hidden="true">
+                    <span className="text-zinc-600" aria-hidden="true">
                       ·
                     </span>
-                    <span className="text-slate-400">{check.category}</span>
-                    <span className="text-slate-600" aria-hidden="true">
+                    <span className="text-zinc-400">{check.category}</span>
+                    <span className="text-zinc-600" aria-hidden="true">
                       ·
                     </span>
-                    <span className="font-mono text-slate-300">{check.fpsImpact}</span>
+                    <span className="font-mono text-zinc-300">{check.fpsImpact}</span>
                   </div>
 
-                  <h3 className="text-base font-semibold text-slate-100">{check.label}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <h3 className="text-base font-semibold text-white">{check.label}</h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
                     {check.explanation}
                   </p>
 
                   <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="text-slate-500">Detected State: </span>
-                      <span className="font-mono text-slate-200">
+                      <span className="text-zinc-500">Detected State: </span>
+                      <span className="font-mono text-zinc-200">
                         {isFixed ? check.expectedValue : check.currentValue}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500">Recommended Target: </span>
+                      <span className="text-zinc-500">Recommended Target: </span>
                       <span className="font-mono text-emerald-400">{check.expectedValue}</span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-400 pt-1">
-                    <span className="text-slate-300 font-medium">Fix Path: </span>
+                  <p className="text-xs text-zinc-400 pt-1">
+                    <span className="text-zinc-300 font-medium">Fix Path: </span>
                     {check.fixGuidance}
                   </p>
                 </div>
@@ -180,13 +180,13 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onApplyAutoFixBios(check.id)}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap"
                     >
                       <Sliders className="w-3.5 h-3.5" />
                       <span>Queue Free Script Fix</span>
                     </button>
                   ) : (
-                    <span className="text-xs text-slate-400 whitespace-nowrap">
+                    <span className="text-xs text-zinc-400 whitespace-nowrap">
                       Manual UEFI BIOS Toggle
                     </span>
                   )}
@@ -198,17 +198,17 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
       </section>
 
       {/* Interactive Motherboard BIOS Guide */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1F2937] pb-4">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#27272A] pb-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-white">
               Exact UEFI Menu Paths by Motherboard Vendor
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               BIOS toggles cannot be safely changed from inside Windows; follow your board&apos;s exact path below.
             </p>
           </div>
-          <div className="inline-flex items-center gap-1 p-1 bg-[#0B0E14] border border-[#1F2937] rounded-md self-start sm:self-auto">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#0A0A0B] border border-[#27272A] rounded-md self-start sm:self-auto">
             {VENDORS.map((v) => (
               <button
                 key={v}
@@ -216,8 +216,8 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
                 onClick={() => setVendor(v)}
                 className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                   vendor === v
-                    ? 'bg-[#1D283A] text-slate-100'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#1A1A20] text-white'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {v}
@@ -228,24 +228,24 @@ export const BiosGamingView: React.FC<BiosGamingViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-400">1. Enter UEFI Setup</p>
-            <p className="text-slate-200">{vendorGuide.biosKey}</p>
+            <p className="text-xs font-medium text-zinc-400">1. Enter UEFI Setup</p>
+            <p className="text-zinc-200">{vendorGuide.biosKey}</p>
           </div>
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-400">2. Enable XMP / EXPO Memory</p>
-            <p className="font-mono text-xs text-slate-200 leading-relaxed">
+            <p className="text-xs font-medium text-zinc-400">2. Enable XMP / EXPO Memory</p>
+            <p className="font-mono text-xs text-zinc-200 leading-relaxed">
               {vendorGuide.xmpPath}
             </p>
           </div>
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-400">3. Enable Resizable BAR</p>
-            <p className="font-mono text-xs text-slate-200 leading-relaxed">
+            <p className="text-xs font-medium text-zinc-400">3. Enable Resizable BAR</p>
+            <p className="font-mono text-xs text-zinc-200 leading-relaxed">
               {vendorGuide.rebarPath}
             </p>
           </div>
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-400">4. Chassis & CPU Fan Tip</p>
-            <p className="text-xs text-slate-300 leading-relaxed">{vendorGuide.fanTip}</p>
+            <p className="text-xs font-medium text-zinc-400">4. Chassis & CPU Fan Tip</p>
+            <p className="text-xs text-zinc-300 leading-relaxed">{vendorGuide.fanTip}</p>
           </div>
         </div>
       </section>

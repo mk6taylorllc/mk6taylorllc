@@ -176,16 +176,16 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
     <div className="space-y-8">
       {/* Live Scan Progress Bar (only visible during active scan) */}
       {isScanning && (
-        <div className="bg-[#121721] border border-blue-500/40 rounded-lg p-5 space-y-3">
+        <div className="bg-[#111115] border border-[#0070F3]/60 rounded-lg p-5 space-y-3">
           <div className="flex items-center justify-between gap-4 text-sm">
-            <span className="font-medium text-slate-100">{scanStageLabel}</span>
-            <span className="font-mono text-xs tabular-nums text-blue-400">
+            <span className="font-medium text-white">{scanStageLabel}</span>
+            <span className="font-mono text-xs tabular-nums text-[#2E90FF]">
               {scanProgress}%
             </span>
           </div>
-          <div className="w-full h-1.5 bg-[#1D2535] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-[#22222A] rounded-full overflow-hidden">
             <div
-              className="h-full bg-blue-500 transition-transform duration-150 origin-left"
+              className="h-full bg-[#0070F3] transition-transform duration-150 origin-left"
               style={{ transform: `scaleX(${scanProgress / 100})` }}
             />
           </div>
@@ -193,43 +193,43 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       )}
 
       {/* Hardware Identification Banner */}
-      <section className="relative overflow-hidden rounded-lg border border-[#1F2937] bg-[#121721]">
+      <section className="relative overflow-hidden rounded-lg border border-[#27272A] bg-[#111115]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                <span className="font-mono text-slate-300">{rig.specs.machineName}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <span className="font-mono text-zinc-300">{rig.specs.machineName}</span>
                 <span aria-hidden="true">·</span>
                 <span>{rig.specs.osName}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">Scanned {rig.scannedAt}</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 {applied
                   ? 'Tune-Up Applied — Hardware Verification Ready'
                   : totalOpenIssues > 0
                   ? `${totalOpenIssues} Performance Bottlenecks Detected`
                   : 'System Verified Optimal for Gaming'}
               </h1>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl">
                 {applied
                   ? `Profile "${applied.profileId}" executed with restore point ${applied.restorePointName}. Review remaining BIOS-level steps (XMP/ReBAR) or export your clean health report.`
                   : 'Free read-only Windows diagnostic completed across thermal sensors, UEFI memory & Resizable BAR flags, startup bloat, driver signatures, and background RAM hogs.'}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-4 border-t border-[#1F2937] text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-4 border-t border-[#27272A] text-xs">
               <div>
-                <span className="text-slate-500">Processor</span>
-                <p className="text-slate-200 font-medium mt-0.5">{rig.specs.cpu}</p>
+                <span className="text-zinc-500">Processor</span>
+                <p className="text-zinc-200 font-medium mt-0.5">{rig.specs.cpu}</p>
               </div>
               <div>
-                <span className="text-slate-500">Graphics</span>
-                <p className="text-slate-200 font-medium mt-0.5">{rig.specs.gpu}</p>
+                <span className="text-zinc-500">Graphics</span>
+                <p className="text-zinc-200 font-medium mt-0.5">{rig.specs.gpu}</p>
               </div>
               <div>
-                <span className="text-slate-500">Memory Clock</span>
-                <p className="font-mono tabular-nums text-slate-200 font-medium mt-0.5">
+                <span className="text-zinc-500">Memory Clock</span>
+                <p className="font-mono tabular-nums text-zinc-200 font-medium mt-0.5">
                   {rig.specs.ramTotalGb} GB · {rig.specs.ramCurrentMhz} MT/s
                   {rig.specs.ramCurrentMhz < rig.specs.ramRatedMhz && (
                     <span className="text-red-400"> (Rated {rig.specs.ramRatedMhz})</span>
@@ -237,8 +237,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Motherboard & BIOS</span>
-                <p className="text-slate-200 font-medium mt-0.5 truncate">
+                <span className="text-zinc-500">Motherboard & BIOS</span>
+                <p className="text-zinc-200 font-medium mt-0.5 truncate">
                   {rig.specs.motherboard} · {rig.specs.biosVersion}
                 </p>
               </div>
@@ -250,7 +250,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   type="button"
                   onClick={onRunScan}
                   disabled={isScanning}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>{isScanning ? 'Scanning Hardware...' : 'Re-Run Diagnostic Scan'}</span>
@@ -258,7 +258,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <button
                   type="button"
                   onClick={onDownloadScanner}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Scanner (.ps1)</span>
@@ -273,7 +273,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload Scan (.json)</span>
@@ -285,7 +285,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#1B2026] border-t lg:border-t-0 lg:border-l border-[#1F2937] p-6 lg:p-8 flex flex-col items-center justify-between gap-5">
+          <div className="lg:col-span-5 bg-[#1B2026] border-t lg:border-t-0 lg:border-l border-[#27272A] p-6 lg:p-8 flex flex-col items-center justify-between gap-5">
             <div className="w-full flex-1 flex items-center justify-center py-2">
               <img
                 src={MK6TAYLOR_LOGO}
@@ -294,11 +294,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="w-56 sm:w-64 lg:w-60 max-w-full h-auto object-contain"
               />
             </div>
-            <div className="w-full pt-4 border-t border-[#2A3340] text-xs text-slate-300 space-y-1 text-center">
-              <p className="font-medium text-slate-100">
+            <div className="w-full pt-4 border-t border-[#27272A] text-xs text-zinc-300 space-y-1 text-center">
+              <p className="font-medium text-white">
                 Signed Read-Only Windows Scanner
               </p>
-              <p className="text-slate-400">
+              <p className="text-zinc-400">
                 Inspects WMI/CIM, UEFI memory clocks, startup registry keys &amp; driver versions without modifying system files.
               </p>
             </div>
@@ -307,13 +307,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       </section>
 
       {/* 4-Column KPI Strip (Full width below hero split) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border border-[#1F2937] rounded-lg bg-[#121721] divide-y sm:divide-y-0 sm:divide-x divide-[#1F2937]">
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border border-[#27272A] rounded-lg bg-[#111115] divide-y sm:divide-y-0 sm:divide-x divide-[#27272A]">
         <div className="p-5 space-y-1.5">
-          <p className="text-xs text-slate-400">Open Bottlenecks</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="text-xs text-zinc-400">Open Bottlenecks</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-white">
             {totalOpenIssues}
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             {biosAlerts.filter((b) => b.status === 'critical').length +
               thermalAlerts.filter((t) => t.status === 'critical').length +
               driverAlerts.filter((d) => d.status === 'critical').length}{' '}
@@ -322,11 +322,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
 
         <div className="p-5 space-y-1.5">
-          <p className="text-xs text-slate-400">Estimated Boot Time</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="text-xs text-zinc-400">Estimated Boot Time</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-white">
             {currentBootSec.toFixed(1)}s
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             {applied
               ? `Saved ${(startupSavedMs / 1000).toFixed(1)}s via Pro cleanup`
               : `${reclaimableStartupSec.toFixed(1)}s recoverable from startup bloat`}
@@ -334,11 +334,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
 
         <div className="p-5 space-y-1.5">
-          <p className="text-xs text-slate-400">Idle Memory Footprint</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="text-xs text-zinc-400">Idle Memory Footprint</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-white">
             {currentIdleRamGb.toFixed(1)} GB
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             {applied
               ? `Reclaimed ${(reclaimedRamMb / 1024).toFixed(1)} GB background RAM`
               : `${remainingReclaimableRamGb.toFixed(1)} GB reclaimable RAM hogs`}
@@ -346,7 +346,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
 
         <div className="p-5 space-y-1.5">
-          <p className="text-xs text-slate-400">Peak Load Temperature</p>
+          <p className="text-xs text-zinc-400">Peak Load Temperature</p>
           <p
             className={`font-mono text-2xl font-semibold tabular-nums ${
               peakThermal.status === 'critical'
@@ -358,27 +358,27 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           >
             {peakThermal.loadC}°C
           </p>
-          <p className="text-xs text-slate-400 truncate">
+          <p className="text-xs text-zinc-400 truncate">
             {peakThermal.component} · Limit {peakThermal.throttleC}°C
           </p>
         </div>
       </section>
 
       {/* Priority Findings Table */}
-      <section className="border border-[#1F2937] rounded-lg bg-[#121721] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#1F2937] flex flex-wrap items-center justify-between gap-4">
+      <section className="border border-[#27272A] rounded-lg bg-[#111115] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#27272A] flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-white">
               Priority Diagnostic Findings
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Ranked by frame-pacing and thermal stability impact. Select any item to inspect fix guidance.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('report')}
-            className="text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap"
+            className="text-xs font-medium text-[#2E90FF] hover:text-[#60A5FA] transition-colors whitespace-nowrap"
           >
             Open Full Health Report
           </button>
@@ -387,21 +387,21 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         {priorityFindings.length === 0 ? (
           <div className="p-8 text-center space-y-2">
             <CheckCircle2 className="w-7 h-7 text-emerald-400 mx-auto" />
-            <p className="text-sm font-medium text-slate-100">
+            <p className="text-sm font-medium text-white">
               No active critical or warning bottlenecks detected.
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-400">
               Your configuration matches Mk6Taylor gaming baseline targets.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-[#1F2937]">
+          <div className="divide-y divide-[#27272A]">
             {priorityFindings.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.targetSection)}
-                className="w-full px-6 py-3.5 text-left hover:bg-[#161D2B] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 focus-visible:outline-none focus-visible:bg-[#161D2B]"
+                className="w-full px-6 py-3.5 text-left hover:bg-[#16161A] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 focus-visible:outline-none focus-visible:bg-[#16161A]"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -414,18 +414,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     >
                       {item.severity === 'critical' ? 'Critical' : 'Warning'}
                     </span>
-                    <span className="text-slate-600" aria-hidden="true">
+                    <span className="text-zinc-600" aria-hidden="true">
                       ·
                     </span>
-                    <span className="text-slate-400">{item.area}</span>
+                    <span className="text-zinc-400">{item.area}</span>
                   </div>
-                  <p className="text-sm font-medium text-slate-100 truncate">
+                  <p className="text-sm font-medium text-white truncate">
                     {item.title}
                   </p>
                 </div>
                 <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                  <span className="text-xs font-mono text-slate-400">{item.impact}</span>
-                  <ArrowRight className="w-4 h-4 text-slate-500" />
+                  <span className="text-xs font-mono text-zinc-400">{item.impact}</span>
+                  <ArrowRight className="w-4 h-4 text-zinc-500" />
                 </div>
               </button>
             ))}
@@ -435,23 +435,23 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
       {/* Dual Resolution Paths: Free Script Debloater vs Live Remote Session with Taylor */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="border border-[#1F2937] rounded-lg bg-[#121721] p-6 flex flex-col justify-between gap-6">
+        <div className="border border-[#27272A] rounded-lg bg-[#111115] p-6 flex flex-col justify-between gap-6">
           <div className="space-y-2.5">
             <p className="text-xs text-emerald-400 font-medium">
               100% Free Windows Utility · Open PowerShell &amp; .cmd Launcher
             </p>
-            <h3 className="text-lg font-semibold text-slate-100">
+            <h3 className="text-lg font-semibold text-white">
               Generate Your Free All-In-One Debloat &amp; Gaming Script
             </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-zinc-400 leading-relaxed">
               Automatically creates a Windows System Restore Point, strips bloatware apps, Copilot &amp; telemetry, enables HAGS, disables Xbox DVR, and deploys a low-latency power scheme locally on your PC.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#1F2937]">
+          <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#27272A]">
             <button
               type="button"
               onClick={() => onNavigate('debloater')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap"
             >
               <Wrench className="w-3.5 h-3.5" />
               <span>Open Free Win11 Debloater</span>
@@ -459,7 +459,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('profiles')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-slate-300 hover:text-slate-100 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap"
             >
               <Sliders className="w-3.5 h-3.5" />
               <span>Gaming Tune-Up Profiles</span>
@@ -467,9 +467,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="border border-[#1F2937] rounded-lg bg-[#121721] p-6 flex flex-col justify-between gap-6">
+        <div className="border border-[#27272A] rounded-lg bg-[#111115] p-6 flex flex-col justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 rounded-lg overflow-hidden bg-[#1A1F26] border border-[#263248] shrink-0 p-1">
+            <div className="w-16 h-16 rounded-lg overflow-hidden bg-[#16161A] border border-[#27272A] shrink-0 p-1">
               <img
                 src={MK6TAYLOR_LOGO}
                 alt="Mk6Taylor LLC logo"
@@ -478,25 +478,25 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               />
             </div>
             <div className="space-y-1.5">
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 White-Glove 60-Min Session · AnyDesk or RustDesk
               </p>
-              <h3 className="text-lg font-semibold text-slate-100">
+              <h3 className="text-lg font-semibold text-white">
                 Book a $79 Live Remote Tune-Up with Taylor
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-zinc-400 leading-relaxed">
                 Prefer a specialist to handle BIOS XMP/ReBAR walkthroughs, DDU clean GPU driver installs, custom fan curves, and Windows debloat live while you watch?
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1F2937]">
-            <span className="text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]">
+            <span className="text-xs text-zinc-400">
               Includes your full PC Health Report review & 7-day stability follow-up
             </span>
             <button
               type="button"
               onClick={onOpenRemoteBooking}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
             >
               <Video className="w-3.5 h-3.5" />
               <span>Book $79 Live Session</span>

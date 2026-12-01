@@ -178,36 +178,36 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Hero Banner: Free Win11Debloat-style All-in-One Script Builder */}
-      <section className="rounded-lg border border-[#1F2937] bg-[#121721] overflow-hidden">
+      <section className="rounded-lg border border-[#27272A] bg-[#111115] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-8 p-6 lg:p-8 flex flex-col justify-between gap-5">
             <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                 <span className="text-emerald-400 font-semibold">100% Free &amp; Open Script</span>
                 <span aria-hidden="true">·</span>
                 <span>Windows 10 &amp; 11</span>
                 <span aria-hidden="true">·</span>
                 <span>Anti-Cheat &amp; Defender Safe</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 Mk6Taylor All-In-One Windows Debloater &amp; Gaming Optimizer
               </h1>
-              <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
-                Pick the exact bloatware removals, AI/telemetry blocks, and low-latency gaming tweaks you want below, then download a single double-click Windows launcher (<span className="font-mono text-slate-200">.cmd</span>) or auditable PowerShell script (<span className="font-mono text-slate-200">.ps1</span>). Because browsers can&apos;t touch Windows directly, your custom script runs locally on your PC with an automatic System Restore Point.
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl">
+                Pick the exact bloatware removals, AI/telemetry blocks, and low-latency gaming tweaks you want below, then download a single double-click Windows launcher (<span className="font-mono text-zinc-200">.cmd</span>) or auditable PowerShell script (<span className="font-mono text-zinc-200">.ps1</span>). Because browsers can&apos;t touch Windows directly, your custom script runs locally on your PC with an automatic System Restore Point.
               </p>
             </div>
 
             {/* 1-Click Presets */}
-            <div className="space-y-2 pt-2 border-t border-[#1F2937]">
-              <p className="text-xs text-slate-400">Quick Presets</p>
+            <div className="space-y-2 pt-2 border-t border-[#27272A]">
+              <p className="text-xs text-zinc-400">Quick Presets</p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => applyPreset('recommended')}
                   className={`px-3.5 py-2 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
                     activePreset === 'recommended'
-                      ? 'bg-[#182438] border-blue-500 text-slate-100'
-                      : 'bg-[#0E131C] border-[#1F2937] text-slate-300 hover:text-slate-100'
+                      ? 'bg-[#182438] border-[#0070F3] text-white'
+                      : 'bg-[#0E0E11] border-[#27272A] text-zinc-300 hover:text-white'
                   }`}
                 >
                   Gaming Recommended
@@ -217,8 +217,8 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                   onClick={() => applyPreset('minimal')}
                   className={`px-3.5 py-2 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
                     activePreset === 'minimal'
-                      ? 'bg-[#182438] border-blue-500 text-slate-100'
-                      : 'bg-[#0E131C] border-[#1F2937] text-slate-300 hover:text-slate-100'
+                      ? 'bg-[#182438] border-[#0070F3] text-white'
+                      : 'bg-[#0E0E11] border-[#27272A] text-zinc-300 hover:text-white'
                   }`}
                 >
                   Safe &amp; Minimal
@@ -228,8 +228,8 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                   onClick={() => applyPreset('esports')}
                   className={`px-3.5 py-2 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
                     activePreset === 'esports'
-                      ? 'bg-[#182438] border-blue-500 text-slate-100'
-                      : 'bg-[#0E131C] border-[#1F2937] text-slate-300 hover:text-slate-100'
+                      ? 'bg-[#182438] border-[#0070F3] text-white'
+                      : 'bg-[#0E0E11] border-[#27272A] text-zinc-300 hover:text-white'
                   }`}
                 >
                   Competitive Esports
@@ -240,7 +240,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                     setSelectedIds([]);
                     setActivePreset('custom');
                   }}
-                  className="px-3 py-2 text-xs text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap"
+                  className="px-3 py-2 text-xs text-zinc-400 hover:text-zinc-200 transition-colors whitespace-nowrap"
                 >
                   Clear All
                 </button>
@@ -248,7 +248,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#1B2026] border-t lg:border-t-0 lg:border-l border-[#1F2937] p-6 flex flex-col items-center justify-between gap-4">
+          <div className="lg:col-span-4 bg-[#1B2026] border-t lg:border-t-0 lg:border-l border-[#27272A] p-6 flex flex-col items-center justify-between gap-4">
             <div className="flex-1 flex items-center justify-center py-2">
               <img
                 src={MK6TAYLOR_LOGO}
@@ -257,12 +257,12 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                 className="w-44 sm:w-48 max-w-full h-auto object-contain"
               />
             </div>
-            <div className="w-full pt-3 border-t border-[#2A3340] flex items-center justify-between text-xs">
+            <div className="w-full pt-3 border-t border-[#27272A] flex items-center justify-between text-xs">
               <a
                 href="https://mk6taylor.xyz/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#2E90FF] hover:text-[#60A5FA] font-medium transition-colors"
               >
                 <span>mk6taylor.xyz</span>
                 <ExternalLink className="w-3 h-3" />
@@ -270,7 +270,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
               <button
                 type="button"
                 onClick={onJumpToScanner}
-                className="text-slate-300 hover:text-white transition-colors"
+                className="text-zinc-300 hover:text-white transition-colors"
               >
                 PC Health Scan
               </button>
@@ -280,33 +280,33 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
       </section>
 
       {/* Native Windows WPF Desktop GUI — 1-Line PowerShell Command (WinUtil / Win11Debloat Style) */}
-      <section className="rounded-lg border border-[#243248] bg-[#121721] p-6 space-y-4">
+      <section className="rounded-lg border border-[#243248] bg-[#111115] p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-              <span className="text-blue-400 font-semibold">Native Windows Desktop GUI</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+              <span className="text-[#2E90FF] font-semibold">Native Windows Desktop GUI</span>
               <span aria-hidden="true">·</span>
               <span>Built-in .NET WPF (No .exe install)</span>
               <span aria-hidden="true">·</span>
               <span>Live CPU/GPU/XMP Detection</span>
             </div>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-white">
               Launch the Interactive Windows GUI in 1 PowerShell Line
             </h2>
-            <p className="text-xs text-slate-400">
-              Open <span className="text-slate-200 font-medium">Windows Terminal (Admin)</span> or{' '}
-              <span className="text-slate-200 font-medium">PowerShell (Admin)</span> and paste this command—just like Win11Debloat &amp; WinUtil:
+            <p className="text-xs text-zinc-400">
+              Open <span className="text-zinc-200 font-medium">Windows Terminal (Admin)</span> or{' '}
+              <span className="text-zinc-200 font-medium">PowerShell (Admin)</span> and paste this command—just like Win11Debloat &amp; WinUtil:
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-[#0B0E14] border border-[#1F2937] rounded-md self-start lg:self-auto shrink-0">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#0A0A0B] border border-[#27272A] rounded-md self-start lg:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setHostSource('netlify')}
               className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                 hostSource === 'netlify'
-                  ? 'bg-[#1D283A] text-slate-100'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#1A1A20] text-white'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               Hosted on mk6taylor.xyz
@@ -316,8 +316,8 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
               onClick={() => setHostSource('github')}
               className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                 hostSource === 'github'
-                  ? 'bg-[#1D283A] text-slate-100'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#1A1A20] text-white'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               GitHub Raw URL
@@ -328,34 +328,34 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
         {hostSource === 'github' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="space-y-1">
-              <label className="block text-[11px] text-slate-400">GitHub Username / Org</label>
+              <label className="block text-[11px] text-zinc-400">GitHub Username / Org</label>
               <input
                 type="text"
                 value={githubUser}
                 onChange={(e) => setGithubUser(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs font-mono bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-1.5 text-xs font-mono bg-[#0A0A0B] border border-[#27272A] rounded-md text-white focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
               />
             </div>
             <div className="space-y-1">
-              <label className="block text-[11px] text-slate-400">GitHub Repository Name</label>
+              <label className="block text-[11px] text-zinc-400">GitHub Repository Name</label>
               <input
                 type="text"
                 value={githubRepo}
                 onChange={(e) => setGithubRepo(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs font-mono bg-[#0B0E14] border border-[#1F2937] rounded-md text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-1.5 text-xs font-mono bg-[#0A0A0B] border border-[#27272A] rounded-md text-white focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
               />
             </div>
           </div>
         )}
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="flex-1 bg-[#090C11] border border-[#1F2937] rounded-md px-4 py-3 font-mono text-xs sm:text-sm text-blue-300 overflow-x-auto whitespace-nowrap select-all">
+          <div className="flex-1 bg-[#0A0A0B] border border-[#27272A] rounded-md px-4 py-3 font-mono text-xs sm:text-sm text-blue-300 overflow-x-auto whitespace-nowrap select-all">
             {oneLineCommand}
           </div>
           <button
             type="button"
             onClick={handleCopyOneLiner}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] transition-colors whitespace-nowrap shrink-0"
           >
             {copiedOneLiner ? (
               <Check className="w-4 h-4 text-emerald-300" />
@@ -366,15 +366,15 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1F2937] text-xs">
-          <span className="text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A] text-xs">
+          <span className="text-zinc-400">
             Test the native desktop window locally right now or publish it straight to GitHub:
           </span>
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={handleDownloadWpfGui}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] transition-colors whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Mk6Taylor-GUI.ps1</span>
@@ -382,7 +382,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             <button
               type="button"
               onClick={handleDownloadReadme}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 bg-[#0E131C] hover:bg-[#172030] border border-[#1F2937] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-300 bg-[#0E0E11] hover:bg-[#1A1A20] border border-[#27272A] transition-colors whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download GitHub README.md</span>
@@ -397,7 +397,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
         <div className="xl:col-span-8 space-y-4">
           {/* Category Filter + Search Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#121721] border border-[#1F2937] rounded-md">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#111115] border border-[#27272A] rounded-md">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -405,8 +405,8 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                   onClick={() => setCategoryFilter(cat)}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                     categoryFilter === cat
-                      ? 'bg-[#1D283A] text-slate-100'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-[#1A1A20] text-white'
+                      : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {cat === 'all' ? 'All' : DEBLOAT_CATEGORY_META[cat].label.split(' ')[0]}
@@ -415,21 +415,21 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tweaks (Copilot, HAGS...)"
-                className="pl-8 pr-3 py-2 text-xs bg-[#121721] border border-[#1F2937] rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-60"
+                className="pl-8 pr-3 py-2 text-xs bg-[#111115] border border-[#27272A] rounded-md text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#0070F3] w-full sm:w-60"
               />
             </div>
           </div>
 
           {/* Tweaks List */}
-          <section className="border border-[#1F2937] rounded-lg bg-[#121721] divide-y divide-[#1F2937]">
+          <section className="border border-[#27272A] rounded-lg bg-[#111115] divide-y divide-[#27272A]">
             {filteredTweaks.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-zinc-400">
                 No tweaks match your search. Clear your filter to see all {DEBLOAT_TWEAKS.length} options.
               </div>
             ) : (
@@ -438,20 +438,20 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                 const isCodeOpen = expandedCodeIds.includes(tweak.id);
 
                 return (
-                  <div key={tweak.id} className="p-4 sm:px-5 transition-colors hover:bg-[#151C29]">
+                  <div key={tweak.id} className="p-4 sm:px-5 transition-colors hover:bg-[#16161A]">
                     <div className="flex items-start gap-3.5">
                       <input
                         id={`tweak-${tweak.id}`}
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleTweak(tweak.id)}
-                        className="mt-1 w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500 shrink-0"
+                        className="mt-1 w-4 h-4 rounded border-[#3F3F46] bg-[#0A0A0B] text-[#0070F3] focus:ring-[#0070F3] shrink-0"
                       />
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <label
                             htmlFor={`tweak-${tweak.id}`}
-                            className="text-sm font-medium text-slate-100 cursor-pointer"
+                            className="text-sm font-medium text-white cursor-pointer"
                           >
                             {tweak.name}
                           </label>
@@ -467,16 +467,16 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                             </span>
                             {tweak.win11Only && (
                               <>
-                                <span className="text-slate-600" aria-hidden="true">
+                                <span className="text-zinc-600" aria-hidden="true">
                                   ·
                                 </span>
-                                <span className="text-slate-400">Win 11</span>
+                                <span className="text-zinc-400">Win 11</span>
                               </>
                             )}
                             <button
                               type="button"
                               onClick={() => toggleExpandCode(tweak.id)}
-                              className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors"
+                              className="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-200 transition-colors"
                               aria-expanded={isCodeOpen}
                             >
                               <span>Code</span>
@@ -488,12 +488,12 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                             </button>
                           </div>
                         </div>
-                        <p className="text-xs text-slate-400 leading-relaxed">
+                        <p className="text-xs text-zinc-400 leading-relaxed">
                           {tweak.description}
                         </p>
 
                         {isCodeOpen && (
-                          <pre className="mt-3 p-3 rounded-md bg-[#0B0E14] border border-[#1F2937] font-mono text-[11px] text-slate-300 overflow-x-auto leading-relaxed">
+                          <pre className="mt-3 p-3 rounded-md bg-[#0A0A0B] border border-[#27272A] font-mono text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">
                             {tweak.applyCode.trim()}
                           </pre>
                         )}
@@ -508,33 +508,33 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
 
         {/* Right: Sticky Build & Download Launcher Panel (4 cols) */}
         <aside className="xl:col-span-4 xl:sticky xl:top-20 space-y-5">
-          <div className="border border-[#1F2937] rounded-lg bg-[#121721] p-6 space-y-5">
-            <div className="flex items-baseline justify-between gap-2 pb-4 border-b border-[#1F2937]">
+          <div className="border border-[#0070F3]/60 rounded-lg bg-[#16161A] p-6 space-y-5">
+            <div className="flex items-baseline justify-between gap-2 pb-4 border-b border-[#27272A]">
               <div>
-                <h2 className="text-base font-semibold text-slate-100">
+                <h2 className="text-base font-semibold text-white">
                   Your Custom Debloater
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-zinc-400 mt-0.5">
                   Runs locally on Windows · Zero install
                 </p>
               </div>
-              <span className="font-mono text-lg font-bold tabular-nums text-blue-400">
+              <span className="font-mono text-lg font-bold tabular-nums text-[#2E90FF]">
                 {selectedIds.length}/{DEBLOAT_TWEAKS.length}
               </span>
             </div>
 
-            <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+            <label className="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeRestorePoint}
                 onChange={(e) => setIncludeRestorePoint(e.target.checked)}
-                className="mt-0.5 w-4 h-4 rounded border-[#334155] bg-[#0B0E14] text-blue-600 focus:ring-blue-500"
+                className="mt-0.5 w-4 h-4 rounded border-[#3F3F46] bg-[#0A0A0B] text-[#0070F3] focus:ring-[#0070F3]"
               />
               <span>
-                <span className="font-medium text-slate-100 block">
+                <span className="font-medium text-white block">
                   Create Windows System Restore Point First
                 </span>
-                <span className="text-slate-400">
+                <span className="text-zinc-400">
                   Recommended snapshot before applying registry &amp; app changes.
                 </span>
               </span>
@@ -546,7 +546,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                 type="button"
                 disabled={selectedIds.length === 0}
                 onClick={handleDownloadCmd}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-40 transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md text-xs font-semibold text-white bg-[#0070F3] hover:bg-[#0051AF] disabled:opacity-40 transition-colors whitespace-nowrap"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>Download 1-Click Launcher (.cmd)</span>
@@ -556,7 +556,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                 type="button"
                 disabled={selectedIds.length === 0}
                 onClick={handleDownloadPs1}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-slate-200 bg-[#1A2233] hover:bg-[#232E44] border border-[#2B374E] disabled:opacity-40 transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-zinc-200 bg-[#1A1A20] hover:bg-[#22222A] border border-[#2E2E34] disabled:opacity-40 transition-colors whitespace-nowrap"
               >
                 <Terminal className="w-3.5 h-3.5 shrink-0" />
                 <span>Download PowerShell Script (.ps1)</span>
@@ -567,7 +567,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                   type="button"
                   disabled={selectedIds.length === 0}
                   onClick={handleCopyScript}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-slate-300 bg-[#0E131C] hover:bg-[#172030] border border-[#1F2937] disabled:opacity-40 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-zinc-300 bg-[#0E0E11] hover:bg-[#1A1A20] border border-[#27272A] disabled:opacity-40 transition-colors whitespace-nowrap"
                 >
                   {copiedPs1 ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -580,7 +580,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                   type="button"
                   disabled={selectedIds.length === 0}
                   onClick={handleDownloadRevert}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-slate-300 bg-[#0E131C] hover:bg-[#172030] border border-[#1F2937] disabled:opacity-40 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-zinc-300 bg-[#0E0E11] hover:bg-[#1A1A20] border border-[#27272A] disabled:opacity-40 transition-colors whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Revert (.ps1)</span>
@@ -591,42 +591,42 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             <button
               type="button"
               onClick={() => setShowFullPreview((v) => !v)}
-              className="w-full inline-flex items-center justify-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors pt-1"
+              className="w-full inline-flex items-center justify-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors pt-1"
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>{showFullPreview ? 'Hide Full Script Preview' : 'Audit Full Generated Script'}</span>
             </button>
 
-            <div className="pt-4 border-t border-[#1F2937] space-y-2 text-xs text-slate-400">
-              <p className="font-medium text-slate-200 flex items-center gap-1.5">
+            <div className="pt-4 border-t border-[#27272A] space-y-2 text-xs text-zinc-400">
+              <p className="font-medium text-zinc-200 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>How to Run on Windows</span>
               </p>
               <ol className="list-decimal pl-4 space-y-1">
-                <li>Download <span className="font-mono text-slate-200">Run-Mk6Taylor-Debloat.cmd</span> above.</li>
-                <li>Double-click the file (if SmartScreen asks, click <span className="text-slate-200">More info -&gt; Run anyway</span>).</li>
-                <li>Click <span className="text-slate-200">Yes</span> on Administrator prompt and reboot once finished.</li>
+                <li>Download <span className="font-mono text-zinc-200">Run-Mk6Taylor-Debloat.cmd</span> above.</li>
+                <li>Double-click the file (if SmartScreen asks, click <span className="text-zinc-200">More info -&gt; Run anyway</span>).</li>
+                <li>Click <span className="text-zinc-200">Yes</span> on Administrator prompt and reboot once finished.</li>
               </ol>
             </div>
           </div>
 
           {/* Traffic Conversion Card -> $79 Remote Tune-Up / Custom Builds */}
-          <div className="border border-[#1F2937] rounded-lg bg-[#121721] p-5 space-y-3.5">
+          <div className="border border-[#27272A] rounded-lg bg-[#111115] p-5 space-y-3.5">
             <div className="space-y-1">
-              <p className="text-xs text-slate-400">Mk6Taylor LLC · Live Hardware &amp; BIOS Service</p>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <p className="text-xs text-zinc-400">Mk6Taylor LLC · Live Hardware &amp; BIOS Service</p>
+              <h3 className="text-sm font-semibold text-white">
                 Want BIOS XMP, ReBAR, DDU &amp; Thermals Done Live?
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Scripts handle Windows—book Taylor over AnyDesk or RustDesk for full UEFI BIOS tuning, custom fan curves, and clean GPU driver installs.
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenRemoteBooking}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#1A2436] hover:bg-[#23314A] border border-[#2D3E5E] transition-colors whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold text-white bg-[#1A1A20] hover:bg-[#22222A] border border-[#0070F3]/50 transition-colors whitespace-nowrap"
             >
-              <Video className="w-3.5 h-3.5 text-blue-400" />
+              <Video className="w-3.5 h-3.5 text-[#2E90FF]" />
               <span>Book $79 Live Remote Tune-Up</span>
             </button>
           </div>
@@ -635,20 +635,20 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
 
       {/* Full Script Audit Drawer */}
       {showFullPreview && (
-        <section className="border border-[#1F2937] rounded-lg bg-[#0E131C] p-6 space-y-3">
+        <section className="border border-[#27272A] rounded-lg bg-[#0E0E11] p-6 space-y-3">
           <div className="flex items-center justify-between gap-4">
-            <p className="text-xs font-mono text-slate-300">
+            <p className="text-xs font-mono text-zinc-300">
               Mk6Taylor-Debloat.ps1 ({selectedIds.length} tweaks · 100% open &amp; auditable)
             </p>
             <button
               type="button"
               onClick={handleCopyScript}
-              className="text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="text-xs font-medium text-[#2E90FF] hover:text-[#60A5FA]"
             >
               {copiedPs1 ? 'Copied' : 'Copy Full Script'}
             </button>
           </div>
-          <pre className="p-4 rounded-md bg-[#0B0E14] border border-[#1F2937] font-mono text-xs text-slate-300 overflow-x-auto max-h-96 leading-relaxed">
+          <pre className="p-4 rounded-md bg-[#0A0A0B] border border-[#27272A] font-mono text-xs text-zinc-300 overflow-x-auto max-h-96 leading-relaxed">
             {fullPs1Script}
           </pre>
         </section>
