@@ -61,13 +61,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div>
         {/* Brand Zone */}
         <div className="flex items-center justify-between px-4 h-16 border-b border-[#27272A]">
-          <button
-            type="button"
-            onClick={() => {
-              onSelectSection('debloater');
-              onCloseMobile();
-            }}
-            className="flex items-center gap-2.5 text-left font-semibold text-base tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3] rounded"
+          <a
+            href="https://mk6taylor.xyz/"
+            title="Back to mk6taylor.xyz"
+            onClick={onCloseMobile}
+            className="flex items-center gap-2.5 text-left font-semibold text-base tracking-tight text-white hover:text-[#2E90FF] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3] rounded"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             <img
@@ -77,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="w-8 h-8 rounded object-contain bg-[#16161A] border border-[#27272A] shrink-0"
             />
             <span>Mk6Taylor LLC</span>
-          </button>
+          </a>
           <button
             type="button"
             onClick={onCloseMobile}
