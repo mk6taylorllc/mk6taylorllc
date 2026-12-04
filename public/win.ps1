@@ -580,6 +580,103 @@ function Write-GuiLog([string]$Message) {
     [System.Windows.Forms.Application]::DoEvents()
 }
 
+function Format-WingetLine([string]$Raw) {
+    if ($null -eq $Raw) { return $null }
+    $clean = ($Raw -replace '\x1b\[[0-9;?]*[ -/]*[@-~]', '').Trim()
+    if ([string]::IsNullOrWhiteSpace($clean)) { return $null }
+    if ($clean -match '^[\-\/\\\|]+$') { return $null }
+    if ($clean -match '^[\s\u2580-\u259F\u2500-\u257F\.\-]+$') { return $null }
+    return $clean
+}
+
+function Invoke-WingetLive {
+    param([string]$Arguments)
+
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = "winget.exe"
+    $psi.Arguments = $Arguments
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+    $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    $proc.Start() | Out-Null
+
+    $outTask = $proc.StandardOutput.ReadLineAsync()
+    $errTask = $proc.StandardError.ReadLineAsync()
+    $lastProgressAt = [DateTime]::MinValue
+    $lastLine = ""
+
+    try {
+        while ($true) {
+            if (-not $window.IsVisible) {
+                try { if (-not $proc.HasExited) { $proc.Kill() } } catch {}
+                break
+            }
+
+            $didWork = $false
+
+            if ($null -ne $outTask -and $outTask.IsCompleted) {
+                $didWork = $true
+                $rawOut = $outTask.Result
+                if ($null -eq $rawOut) {
+                    $outTask = $null
+                } else {
+                    $clean = Format-WingetLine $rawOut
+                    if ($clean -and $clean -ne $lastLine) {
+                        $isProgress = ($clean -match '(\d+(\.\d+)?\s*(KB|MB|GB)\s*/\s*\d+)|(\d{1,3}%)|[\u2588\u2591\u2592\u2593]')
+                        if ($isProgress) {
+                            $now = Get-Date
+                            if (($now - $lastProgressAt).TotalSeconds -ge 2.0) {
+                                $compact = ($clean -replace '[\u2580-\u259F]+', '').Trim()
+                                if ($compact) {
+                                    Write-GuiLog "  | $compact"
+                                    $lastLine = $clean
+                                    $lastProgressAt = $now
+                                }
+                            }
+                        } else {
+                            Write-GuiLog "  | $clean"
+                            $lastLine = $clean
+                        }
+                    }
+                    $outTask = $proc.StandardOutput.ReadLineAsync()
+                }
+            }
+
+            if ($null -ne $errTask -and $errTask.IsCompleted) {
+                $didWork = $true
+                $rawErr = $errTask.Result
+                if ($null -eq $rawErr) {
+                    $errTask = $null
+                } else {
+                    $cleanErr = Format-WingetLine $rawErr
+                    if ($cleanErr) {
+                        Write-GuiLog "  | $cleanErr"
+                    }
+                    $errTask = $proc.StandardError.ReadLineAsync()
+                }
+            }
+
+            [System.Windows.Forms.Application]::DoEvents()
+
+            if ($proc.HasExited -and $null -eq $outTask -and $null -eq $errTask) {
+                break
+            }
+            if (-not $didWork) {
+                Start-Sleep -Milliseconds 35
+            }
+        }
+        return $proc.ExitCode
+    } finally {
+        $proc.Dispose()
+    }
+}
+
 # Build categorized checkboxes dynamically
 $checkboxMap = @{}
 $grouped = $Tweaks | Group-Object -Property Category
@@ -799,24 +896,28 @@ $btnInstallApps.Add_Click({
     }
     $btnInstallApps.IsEnabled = $false
     $btnUpgradeAll.IsEnabled = $false
-    $idx = 0
-    foreach ($a in $selectedApps) {
-        $idx++
-        Write-GuiLog "[$idx/$($selectedApps.Count)] Installing $($a.Label) via official winget..."
-        try {
-            $proc = Start-Process -FilePath "winget" -ArgumentList "install --id $($a.Id) -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity" -Wait -PassThru -NoNewWindow
-            if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq -1978335189) {
-                Write-GuiLog "  [OK] $($a.Label) ready."
-            } else {
-                Write-GuiLog "  [NOTE] $($a.Label) exited with code $($proc.ExitCode) (may already be up to date)."
+    try {
+        $idx = 0
+        foreach ($a in $selectedApps) {
+            if (-not $window.IsVisible) { break }
+            $idx++
+            Write-GuiLog "[$idx/$($selectedApps.Count)] Installing $($a.Label) via official winget..."
+            try {
+                $code = Invoke-WingetLive -Arguments "install --id $($a.Id) -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity"
+                if ($code -eq 0 -or $code -eq -1978335189) {
+                    Write-GuiLog "  [OK] $($a.Label) ready."
+                } else {
+                    Write-GuiLog "  [NOTE] $($a.Label) exited with code $code (may already be up to date)."
+                }
+            } catch {
+                Write-GuiLog "  Note: $($_.Exception.Message)"
             }
-        } catch {
-            Write-GuiLog "  Note: $($_.Exception.Message)"
         }
+        Write-GuiLog "Finished installing $($selectedApps.Count) official Winget apps!"
+    } finally {
+        $btnInstallApps.IsEnabled = $true
+        $btnUpgradeAll.IsEnabled = $true
     }
-    Write-GuiLog "Finished installing $($selectedApps.Count) official Winget apps!"
-    $btnInstallApps.IsEnabled = $true
-    $btnUpgradeAll.IsEnabled = $true
 })
 
 $btnUpgradeAll.Add_Click({
@@ -826,15 +927,20 @@ $btnUpgradeAll.Add_Click({
     }
     $btnInstallApps.IsEnabled = $false
     $btnUpgradeAll.IsEnabled = $false
-    Write-GuiLog "Running 'winget upgrade --all' to update installed apps..."
     try {
-        Start-Process -FilePath "winget" -ArgumentList "upgrade --all --accept-package-agreements --accept-source-agreements --disable-interactivity" -Wait -NoNewWindow
-        Write-GuiLog "All available Winget app updates finished!"
+        Write-GuiLog "Running 'winget upgrade --all' to update installed apps..."
+        $code = Invoke-WingetLive -Arguments "upgrade --all --accept-package-agreements --accept-source-agreements --disable-interactivity"
+        if ($code -eq 0 -or $code -eq -1978335189) {
+            Write-GuiLog "All available Winget app updates finished!"
+        } else {
+            Write-GuiLog "Winget upgrade completed (exit code $code)."
+        }
     } catch {
         Write-GuiLog "Upgrade note: $($_.Exception.Message)"
+    } finally {
+        $btnInstallApps.IsEnabled = $true
+        $btnUpgradeAll.IsEnabled = $true
     }
-    $btnInstallApps.IsEnabled = $true
-    $btnUpgradeAll.IsEnabled = $true
 })
 
 Write-GuiLog "Ready. Detected $cpuName / $gpuName / ${ramTotalGb}GB @ ${ramSpeedMhz} MT/s."
