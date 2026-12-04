@@ -139,7 +139,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
             >
-              <span>Custom PC Builds &amp; IT — mk6taylor.xyz</span>
+              <span>Custom PC Builds &amp; IT - mk6taylor.xyz</span>
               <ExternalLink className="w-3 h-3 shrink-0 text-zinc-400" />
             </a>
             <a

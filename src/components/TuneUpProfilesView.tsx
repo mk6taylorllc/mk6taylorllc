@@ -171,7 +171,7 @@ export const TuneUpProfilesView: React.FC<TuneUpProfilesViewProps> = ({
               Selected Profile Manifest · {activeProfile.powerPlanTarget}
             </p>
             <h2 className="text-lg font-semibold text-white">
-              {activeProfile.name} — {activeProfile.actions.length} Reversible Steps
+              {activeProfile.name} - {activeProfile.actions.length} Reversible Steps
             </h2>
           </div>
 

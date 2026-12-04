@@ -92,7 +92,7 @@ export const AppInstallerView: React.FC<AppInstallerViewProps> = ({
       setTimeout(() => setCopiedCmd(false), 2000);
       onNotify('Copied winget PowerShell command. Paste into Windows Terminal to install.');
     } catch {
-      onNotify('Copy blocked — download the .cmd or .ps1 launcher instead.');
+      onNotify('Copy blocked - download the .cmd or .ps1 launcher instead.');
     }
   };
 
@@ -337,7 +337,7 @@ export const AppInstallerView: React.FC<AppInstallerViewProps> = ({
                 <span>100% Official Vendor Sources</span>
               </p>
               <p className="leading-relaxed">
-                Uses Microsoft&apos;s built-in <span className="font-mono text-zinc-300">winget</span> repository—no mirrored downloads, no adware wrappers.
+                Uses Microsoft&apos;s built-in <span className="font-mono text-zinc-300">winget</span> repository - no mirrored downloads, no adware wrappers.
               </p>
             </div>
           </div>

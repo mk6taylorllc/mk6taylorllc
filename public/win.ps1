@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Mk6Taylor LLC — Free All-In-One Windows 10/11 Debloater & Gaming GUI
+    Mk6Taylor LLC - Free All-In-One Windows 10/11 Debloater & Gaming GUI
 .DESCRIPTION
     Launches a native dark-mode Windows Desktop GUI (WPF) with live hardware & XMP/RAM
     detection, categorized bloatware removal, Copilot/Recall & telemetry controls,

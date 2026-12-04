@@ -20,37 +20,37 @@ interface ScanRequiredEmptyStateProps {
 
 const SECTION_CONTEXT: Partial<Record<NavSection, { title: string; subtitle: string }>> = {
   overview: {
-    title: 'PC Health Scan — No Report Uploaded Yet',
+    title: 'PC Health Scan - No Report Uploaded Yet',
     subtitle:
       'Run the free read-only Windows scanner on your PC and upload mk6taylor-scan.json below to inspect your real hardware specs, thermals, BIOS XMP/ReBAR flags, startup load, and driver status.',
   },
   thermals: {
-    title: 'Thermal Sensors — Upload a PC Scan First',
+    title: 'Thermal Sensors - Upload a PC Scan First',
     subtitle:
       'CPU, GPU, and NVMe temperatures stay blank until you upload your real mk6taylor-scan.json report from Windows.',
   },
   bios: {
-    title: 'BIOS & Gaming Flags — Upload a PC Scan First',
+    title: 'BIOS & Gaming Flags - Upload a PC Scan First',
     subtitle:
       'Check whether XMP/EXPO, Resizable BAR, HAGS, and Ultimate Performance power settings are active on your actual motherboard by uploading your scan JSON.',
   },
   startup: {
-    title: 'Startup Bloat & RAM — Upload a PC Scan First',
+    title: 'Startup Bloat & RAM - Upload a PC Scan First',
     subtitle:
       'Audit your Windows startup programs and idle background RAM consumers once you upload mk6taylor-scan.json.',
   },
   drivers: {
-    title: 'Drivers & Firmware — Upload a PC Scan First',
+    title: 'Drivers & Firmware - Upload a PC Scan First',
     subtitle:
       'Inspect your installed GPU, chipset, audio, and BIOS versions by uploading your scan JSON.',
   },
   profiles: {
-    title: 'Gaming Profiles — Upload a PC Scan First',
+    title: 'Gaming Profiles - Upload a PC Scan First',
     subtitle:
       'Generate tailored Windows gaming optimization scripts matched to your scanned hardware once you upload mk6taylor-scan.json.',
   },
   report: {
-    title: 'Health Report — Upload a PC Scan First',
+    title: 'Health Report - Upload a PC Scan First',
     subtitle:
       'Export a clean printable PDF, HTML, or Markdown summary for your rig after uploading mk6taylor-scan.json.',
   },
@@ -151,7 +151,7 @@ export const ScanRequiredEmptyState: React.FC<ScanRequiredEmptyStateProps> = ({
                 <span>100% Read-Only &amp; Local in Your Browser</span>
               </div>
               <p className="leading-relaxed">
-                Your scan file stays in your browser tab—nothing is sent to any external server.
+                Your scan file stays in your browser tab - nothing is sent to any external server.
               </p>
             </div>
           </div>

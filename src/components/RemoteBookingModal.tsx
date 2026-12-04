@@ -344,7 +344,7 @@ END:VCALENDAR`;
             </div>
             <div>
               <h2 id="remote-booking-title" className="text-lg font-bold text-white">
-                Remote OS/Software Cleanup &amp; Tune-Up — ${sessionPrice}
+                Remote OS/Software Cleanup &amp; Tune-Up - ${sessionPrice}
               </h2>
               <p className="text-xs text-zinc-400">
                 After-Hours Mon–Fri (6–9 PM MT) &amp; Sat Mornings · AnyDesk / RustDesk
@@ -430,7 +430,7 @@ END:VCALENDAR`;
                 <h3 className="text-lg font-semibold text-white">
                   {confirmed.submittedViaNetlify
                     ? 'Tune-Up Request Sent to Taylor'
-                    : 'Request Ready — Tap Text Taylor Below to Send'}
+                    : 'Request Ready - Tap Text Taylor Below to Send'}
                 </h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   {confirmed.submittedViaNetlify ? (
@@ -440,7 +440,7 @@ END:VCALENDAR`;
                     </>
                   ) : (
                     <>
-                      Could not confirm automatic email delivery from this environment—tap{' '}
+                      Could not confirm automatic email delivery from this environment - tap{' '}
                       <strong className="text-zinc-200">Text Taylor {TAYLOR_PHONE_DISPLAY}</strong> below to send your pre-filled slot and specs directly.
                     </>
                   )}
@@ -685,7 +685,7 @@ END:VCALENDAR`;
 
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-zinc-300">
-                  {remoteTool} ID (Optional — can share later)
+                  {remoteTool} ID (Optional - can share later)
                 </label>
                 <input
                   type="text"

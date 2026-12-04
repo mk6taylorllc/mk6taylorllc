@@ -206,7 +206,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 {applied
-                  ? 'Tune-Up Applied — Hardware Verification Ready'
+                  ? 'Tune-Up Applied - Hardware Verification Ready'
                   : totalOpenIssues > 0
                   ? `${totalOpenIssues} Performance Bottlenecks Detected`
                   : 'System Verified Optimal for Gaming'}
@@ -289,7 +289,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="w-full flex-1 flex items-center justify-center py-2">
               <img
                 src={MK6TAYLOR_LOGO}
-                alt="Mk6Taylor LLC — Custom PC Builds & IT Solutions"
+                alt="Mk6Taylor LLC - Custom PC Builds & IT Solutions"
                 referrerPolicy="no-referrer"
                 className="w-56 sm:w-64 lg:w-60 max-w-full h-auto object-contain"
               />

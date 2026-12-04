@@ -84,7 +84,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
     }
     setCommandSelected(true);
     setTimeout(() => setCommandSelected(false), 3000);
-    onNotify('Command highlighted — press Ctrl+C to copy, then paste into Windows Terminal (Admin).');
+    onNotify('Command highlighted - press Ctrl+C to copy, then paste into Windows Terminal (Admin).');
   };
 
   const handleDownloadWpfGuiCmd = async () => {
@@ -197,7 +197,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
       setTimeout(() => setCopiedPs1(false), 2000);
       onNotify('Copied full PowerShell script to clipboard.');
     } catch {
-      onNotify('Clipboard access blocked — use Download .ps1 instead.');
+      onNotify('Clipboard access blocked - use Download .ps1 instead.');
     }
   };
 
@@ -278,7 +278,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             <div className="flex-1 flex items-center justify-center py-2">
               <img
                 src={MK6TAYLOR_LOGO}
-                alt="Mk6Taylor LLC — Custom PC Builds & IT Solutions"
+                alt="Mk6Taylor LLC - Custom PC Builds & IT Solutions"
                 referrerPolicy="no-referrer"
                 className="w-44 sm:w-48 max-w-full h-auto object-contain"
               />
@@ -321,7 +321,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             </h2>
             <p className="text-xs text-zinc-400">
               Open <span className="text-zinc-200 font-medium">Windows Terminal (Admin)</span> or{' '}
-              <span className="text-zinc-200 font-medium">PowerShell (Admin)</span> and paste this command—just like Win11Debloat &amp; WinUtil:
+              <span className="text-zinc-200 font-medium">PowerShell (Admin)</span> and paste this command - just like Win11Debloat &amp; WinUtil:
             </p>
           </div>
 
@@ -398,7 +398,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
             ) : (
               <Terminal className="w-4 h-4 text-[#2E90FF]" />
             )}
-            <span>{commandSelected ? 'Selected — Press Ctrl+C' : 'Select Command (Ctrl+C)'}</span>
+            <span>{commandSelected ? 'Selected - Press Ctrl+C' : 'Select Command (Ctrl+C)'}</span>
           </button>
           <button
             type="button"
@@ -662,7 +662,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                 Want BIOS XMP, ReBAR, DDU &amp; Thermals Done Live?
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Scripts handle Windows—book Taylor over AnyDesk or RustDesk for full OS cleanup, driver optimization, UEFI BIOS tuning, and custom fan curves.
+                Scripts handle Windows - book Taylor over AnyDesk or RustDesk for full OS cleanup, driver optimization, UEFI BIOS tuning, and custom fan curves.
               </p>
             </div>
             <button
