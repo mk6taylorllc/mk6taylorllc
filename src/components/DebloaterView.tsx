@@ -96,6 +96,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
         text,
         'Mk6Taylor LLC - Free Windows Debloater & App Installer GUI',
         'Mk6Taylor-GUI',
+        true,
         true
       );
       downloadTextFile('Run-Mk6Taylor-GUI.cmd', cmdContent, 'text/plain;charset=utf-8');

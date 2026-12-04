@@ -130,10 +130,20 @@ export function wrapPs1InCmdLauncher(
   ps1: string,
   windowTitle: string,
   tempPrefix: string,
-  useSta = false
+  useSta = false,
+  hideConsole = false
 ): string {
   const normalizedPs1 = ps1.replace(/\r?\n/g, '\r\n');
   const staFlag = useSta ? '-STA ' : '';
+  const elevateWindowStyle = hideConsole ? ' -WindowStyle Hidden' : '';
+  const launchLines = hideConsole
+    ? [
+        `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$q = [char]34; Start-Process -FilePath 'powershell.exe' -ArgumentList ('-NoProfile ${staFlag}-WindowStyle Hidden -ExecutionPolicy Bypass -File ' + $q + $env:MK6_TMP + $q) -WindowStyle Hidden"`,
+      ]
+    : [
+        `powershell.exe -NoProfile ${staFlag}-ExecutionPolicy Bypass -File "%MK6_TMP%"`,
+        'if exist "%MK6_TMP%" del /f /q "%MK6_TMP%" >nul 2>&1',
+      ];
   const cmdHeader = [
     '@echo off',
     'setlocal EnableExtensions',
@@ -143,15 +153,14 @@ export function wrapPs1InCmdLauncher(
     'net session >nul 2>&1',
     'if %errorlevel% neq 0 (',
     '    echo Requesting Administrator privileges...',
-    '    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:MK6_SRC -Verb RunAs"',
+    `    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:MK6_SRC -Verb RunAs${elevateWindowStyle}"`,
     '    exit /b',
     ')',
     '',
     ':: Extract embedded PowerShell script to TEMP, unblock Mark-of-the-Web, and run with Bypass',
     `set "MK6_TMP=%TEMP%\\${tempPrefix}-%RANDOM%.ps1"`,
     'powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Content -LiteralPath $env:MK6_SRC -Raw; $m = \'###MK6TAYLOR_\' + \'PS1_START###\'; $i = $c.LastIndexOf($m); if ($i -lt 0) { throw \'Embedded script marker not found.\' }; $s = $c.Substring($i + $m.Length).TrimStart(); [System.IO.File]::WriteAllText($env:MK6_TMP, $s, (New-Object System.Text.UTF8Encoding($false))); Unblock-File -LiteralPath $env:MK6_TMP -ErrorAction SilentlyContinue"',
-    `powershell.exe -NoProfile ${staFlag}-ExecutionPolicy Bypass -File "%MK6_TMP%"`,
-    'if exist "%MK6_TMP%" del /f /q "%MK6_TMP%" >nul 2>&1',
+    ...launchLines,
     'endlocal',
     'exit /b',
     '',

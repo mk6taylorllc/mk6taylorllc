@@ -14,7 +14,7 @@
 # Ensure STA mode for WPF GUI
 if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     if ($PSCommandPath -and (Test-Path -LiteralPath $PSCommandPath)) {
-        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -File `"$PSCommandPath`"" -Verb RunAs
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$PSCommandPath`"" -Verb RunAs -WindowStyle Hidden
         exit
     }
 }
@@ -26,7 +26,7 @@ $isAdmin = $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::A
 if (-not $isAdmin) {
     if ($PSCommandPath -and (Test-Path -LiteralPath $PSCommandPath)) {
         Write-Host "Requesting Administrator privileges..." -ForegroundColor Cyan
-        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -File `"$PSCommandPath`"" -Verb RunAs
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$PSCommandPath`"" -Verb RunAs -WindowStyle Hidden
         exit
     } else {
         Write-Host ""
@@ -841,3 +841,8 @@ Write-GuiLog "Ready. Detected $cpuName / $gpuName / ${ramTotalGb}GB @ ${ramSpeed
 Write-GuiLog "Use tab 01 for Debloat & Gaming Tweaks or tab 02 for Essential Apps (Official Microsoft Winget)."
 
 $window.ShowDialog() | Out-Null
+
+# Clean up temporary extracted script when launched from Run-Mk6Taylor-GUI.cmd
+if ($PSCommandPath -and ($PSCommandPath -like "$env:TEMP\Mk6Taylor-GUI-*.ps1")) {
+    Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+}
