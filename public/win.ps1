@@ -409,7 +409,7 @@ $WingetApps = @(
 )
 
 # --- WPF XAML Window Layout ---
-[xml]$xaml = @"
+[xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Mk6Taylor LLC - Free Windows 10/11 Debloater &amp; Winget App Installer"
@@ -520,7 +520,8 @@ $WingetApps = @(
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="#A1A1AA"
-                       Text="100% Free Open Script by Mk6Taylor LLC. Live BIOS, DDU &amp; Thermals? Visit mk6taylor.xyz ($85 OS/Software Cleanup)."/>
+                       TextWrapping="Wrap" Margin="0,0,16,0"
+                       Text="100% Free by Mk6Taylor LLC | Live BIOS &amp; OS Cleanup ($85) at mk6taylor.xyz"/>
             <StackPanel x:Name="FooterTweaksActions" Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="BtnRevert" Content="Revert Selected" Padding="14,8" Margin="0,0,10,0"
                         Background="#1A1A20" Foreground="#FFFFFF" BorderBrush="#27272A" Cursor="Hand" FontSize="12.5"/>
@@ -536,7 +537,7 @@ $WingetApps = @(
         </Grid>
     </Grid>
 </Window>
-"@
+'@
 
 $reader = New-Object System.Xml.XmlNodeReader $xaml
 $window = [Windows.Markup.XamlReader]::Load($reader)
@@ -728,6 +729,37 @@ foreach ($grp in $groupedApps) {
     }
 }
 
+function Set-ActiveButtonGroup {
+    param([hashtable]$ButtonMap, [string]$ActiveKey)
+    foreach ($key in $ButtonMap.Keys) {
+        $btn = $ButtonMap[$key]
+        $isActive = ($key -eq $ActiveKey)
+        $btn.Background  = $brushConverter.ConvertFromString($(if ($isActive) { "#0070F3" } else { "#1A1A20" }))
+        $btn.BorderBrush = $brushConverter.ConvertFromString($(if ($isActive) { "#0070F3" } else { "#27272A" }))
+        $btn.Foreground  = $brushConverter.ConvertFromString($(if ($isActive) { "#FFFFFF" } else { "#D4D4D8" }))
+        $btn.FontWeight  = if ($isActive) { "SemiBold" } else { "Normal" }
+    }
+}
+
+$tweakPresetButtons = @{
+    recommended = $btnPresetRec
+    minimal     = $btnPresetMin
+    esports     = $btnPresetEsp
+}
+
+$appPackButtons = @{
+    gaming  = $btnAppGaming
+    creator = $btnAppCreator
+    bench   = $btnAppBench
+}
+
+foreach ($cb in $checkboxMap.Values) {
+    $cb.Add_Click({ Set-ActiveButtonGroup -ButtonMap $tweakPresetButtons -ActiveKey "custom" })
+}
+foreach ($cb in $appCheckboxMap.Values) {
+    $cb.Add_Click({ Set-ActiveButtonGroup -ButtonMap $appPackButtons -ActiveKey "custom" })
+}
+
 function Set-ActiveTab([string]$TabName) {
     $isTweaks = ($TabName -eq "tweaks")
     $panelTweaks.Visibility      = if ($isTweaks) { "Visible" } else { "Collapsed" }
@@ -739,8 +771,10 @@ function Set-ActiveTab([string]$TabName) {
 
     $btnTabTweaks.Background  = $brushConverter.ConvertFromString($(if ($isTweaks) { "#0070F3" } else { "#1A1A20" }))
     $btnTabTweaks.BorderBrush = $brushConverter.ConvertFromString($(if ($isTweaks) { "#0070F3" } else { "#27272A" }))
+    $btnTabTweaks.Foreground  = $brushConverter.ConvertFromString($(if ($isTweaks) { "#FFFFFF" } else { "#D4D4D8" }))
     $btnTabApps.Background    = $brushConverter.ConvertFromString($(if ($isTweaks) { "#1A1A20" } else { "#0070F3" }))
     $btnTabApps.BorderBrush   = $brushConverter.ConvertFromString($(if ($isTweaks) { "#27272A" } else { "#0070F3" }))
+    $btnTabApps.Foreground    = $brushConverter.ConvertFromString($(if ($isTweaks) { "#D4D4D8" } else { "#FFFFFF" }))
 }
 
 $btnTabTweaks.Add_Click({ Set-ActiveTab "tweaks" })
@@ -750,6 +784,7 @@ function Set-Preset([string]$PresetName) {
     foreach ($t in $Tweaks) {
         $checkboxMap[$t.Id].IsChecked = ($PresetName -ne "none" -and ($t.Presets -contains $PresetName))
     }
+    Set-ActiveButtonGroup -ButtonMap $tweakPresetButtons -ActiveKey $PresetName
     Write-GuiLog "Loaded debloat preset: $PresetName"
 }
 
@@ -757,6 +792,7 @@ function Set-AppPack([string]$PackName) {
     foreach ($a in $WingetApps) {
         $appCheckboxMap[$a.Id].IsChecked = ($PackName -ne "none" -and ($a.Presets -contains $PackName))
     }
+    Set-ActiveButtonGroup -ButtonMap $appPackButtons -ActiveKey $PackName
     Write-GuiLog "Loaded Winget app pack: $PackName"
 }
 
