@@ -19,26 +19,31 @@ export interface DebloatTweak {
 
 export const DEBLOAT_CATEGORY_META: Record<
   DebloatCategory,
-  { label: string; description: string }
+  { label: string; shortLabel: string; description: string }
 > = {
   apps: {
     label: 'App Bloat Removal',
+    shortLabel: 'Apps',
     description: 'Uninstall pre-installed Microsoft Store promotional apps and consumer clutter.',
   },
   privacy: {
     label: 'AI, Copilot & Telemetry',
+    shortLabel: 'AI & Privacy',
     description: 'Disable Windows Copilot, Recall, diagnostic telemetry, Bing web search, and Start ads.',
   },
   gaming: {
     label: 'Gaming & Latency',
+    shortLabel: 'Gaming',
     description: 'Optimize GPU scheduling (HAGS), MMCSS priority, power plan, and disable Game DVR overhead.',
   },
   ui: {
     label: 'Taskbar & Explorer UI',
+    shortLabel: 'Taskbar & UI',
     description: 'Restore classic right-click menu, show file extensions, and clean taskbar widgets.',
   },
   services: {
     label: 'Background & Startup',
+    shortLabel: 'Startup',
     description: 'Trim Edge background boost, background UWP app execution, and unneeded scheduled tasks.',
   },
 };

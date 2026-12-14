@@ -523,39 +523,45 @@ export default function App() {
         </main>
 
         {/* Quiet Functional Footer */}
-        <footer className="border-t border-[#27272A] px-4 sm:px-8 py-4 text-xs text-zinc-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
+        <footer className="border-t border-[#27272A] px-4 sm:px-8 py-4 text-xs text-zinc-500 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
           <span>
             <a
               href="https://mk6taylor.xyz/"
-              target="_blank"
-              rel="noreferrer"
               className="text-zinc-400 hover:text-zinc-200 transition-colors"
             >
               Mk6Taylor LLC (mk6taylor.xyz)
             </a>{' '}
             · Free Windows 10 &amp; 11 Debloater &amp; PC Health Utility
           </span>
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setActiveSection('debloater')}
-              className="hover:text-zinc-300 transition-colors"
-            >
-              Free Win11 Debloater
-            </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <a href="https://mk6taylor.xyz/gallery.html" className="hover:text-zinc-300 transition-colors">
+              Gallery
+            </a>
+            <a href="https://mk6taylor.xyz/advisor.html" className="hover:text-zinc-300 transition-colors">
+              Rig Advisor
+            </a>
+            <a href="https://mk6taylor.xyz/guides.html" className="hover:text-zinc-300 transition-colors">
+              Guides
+            </a>
+            <a href="https://www.youtube.com/@Mk6Taylor" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">
+              YouTube
+            </a>
+            <a href="https://discord.gg/CbrUuvEuey" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">
+              Discord
+            </a>
             <button
               type="button"
               onClick={handleDownloadScanner}
               className="hover:text-zinc-300 transition-colors"
             >
-              Read-Only Scanner (.ps1)
+              Scanner (.ps1)
             </button>
             <button
               type="button"
               onClick={() => setRemoteModalOpen(true)}
               className="hover:text-zinc-300 transition-colors"
             >
-              OS/Software Cleanup ($85)
+              Cleanup ($85)
             </button>
           </div>
         </footer>

@@ -48,6 +48,15 @@ const NAV_ITEMS: {
   { id: 'report', label: 'Health Report', icon: FileText },
 ];
 
+const MAIN_SITE_LINKS = [
+  { label: 'Home', href: 'https://mk6taylor.xyz/' },
+  { label: 'Gallery', href: 'https://mk6taylor.xyz/gallery.html' },
+  { label: 'Rig Advisor', href: 'https://mk6taylor.xyz/advisor.html' },
+  { label: 'Guides', href: 'https://mk6taylor.xyz/guides.html' },
+  { label: 'Shop', href: 'https://mk6taylor.xyz/shop.html' },
+  { label: 'Gear', href: 'https://mk6taylor.xyz/gear.html' },
+];
+
 export const Sidebar: React.FC<SidebarProps> = ({
   activeSection,
   onSelectSection,
@@ -57,7 +66,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const sidebarBody = (
-    <div className="flex h-full flex-col justify-between bg-[#0E0E11] border-r border-[#27272A] select-none">
+    <div className="flex h-full flex-col justify-between bg-[#0E0E11] border-r border-[#27272A] select-none overflow-y-auto">
       <div>
         {/* Brand Zone */}
         <div className="flex items-center justify-between px-4 h-16 border-b border-[#27272A]">
@@ -128,28 +137,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Bottom Traffic & Direct Remote Tune-Up Actions */}
       <div className="p-4 border-t border-[#27272A] space-y-4">
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium text-emerald-400">
-            Free Open Utility · No Paywalls
+        <div className="space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            mk6taylor.xyz
           </p>
-          <div className="flex flex-col gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5">
+            {MAIN_SITE_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="px-2 py-1 rounded text-xs text-zinc-300 bg-[#141418] hover:bg-[#1C1C24] hover:text-white border border-[#23232A] transition-colors truncate"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
             <a
-              href="https://mk6taylor.xyz/"
+              href="https://www.youtube.com/@Mk6Taylor"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors"
             >
-              <span>Custom PC Builds &amp; IT - mk6taylor.xyz</span>
-              <ExternalLink className="w-3 h-3 shrink-0 text-zinc-400" />
+              <span>YouTube</span>
+              <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+            </a>
+            <a
+              href="https://www.twitch.tv/mk6taylor"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors"
+            >
+              <span>Twitch</span>
+              <ExternalLink className="w-2.5 h-2.5 shrink-0" />
             </a>
             <a
               href="https://discord.gg/CbrUuvEuey"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-[#2E90FF] hover:text-[#60A5FA] transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-[#2E90FF] hover:text-[#60A5FA] transition-colors"
             >
-              <span>Join Mk6Taylor Discord Support</span>
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>Discord</span>
+              <ExternalLink className="w-2.5 h-2.5 shrink-0" />
             </a>
           </div>
         </div>

@@ -344,7 +344,7 @@ END:VCALENDAR`;
             </div>
             <div>
               <h2 id="remote-booking-title" className="text-lg font-bold text-white">
-                Remote OS/Software Cleanup &amp; Tune-Up - ${sessionPrice}
+                {`Remote OS/Software Cleanup & Tune-Up - $${sessionPrice}`}
               </h2>
               <p className="text-xs text-zinc-400">
                 After-Hours Mon–Fri (6–9 PM MT) &amp; Sat Mornings · AnyDesk / RustDesk

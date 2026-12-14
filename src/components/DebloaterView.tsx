@@ -453,7 +453,7 @@ export const DebloaterView: React.FC<DebloaterViewProps> = ({
                       : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
-                  {cat === 'all' ? 'All' : DEBLOAT_CATEGORY_META[cat].label.split(' ')[0]}
+                  {cat === 'all' ? 'All' : DEBLOAT_CATEGORY_META[cat].shortLabel}
                 </button>
               ))}
             </div>
