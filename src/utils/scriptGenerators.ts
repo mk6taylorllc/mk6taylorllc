@@ -338,28 +338,49 @@ export function parseImportedScanJson(rawJson: string): DiagnosticRig {
   const xmpLikelyOff = isDdr5Jumper || isDdr4Jedec;
   const ratedEstimate = isDdr5Jumper ? 6000 : isDdr4Jedec ? 3600 : ramCurrentMhz;
 
-  const importedStartups = Array.isArray(data.startupEntries)
-    ? data.startupEntries.slice(0, 12).map((item: { name?: string; location?: string; command?: string }, idx: number) => {
-        const name = item.name || `Startup Item ${idx + 1}`;
-        const lower = name.toLowerCase();
-        const isRgbOrOverlay =
-          /icue|armoury|razer|synapse|overwolf|cam|mystic|steelseries|rgb|discord|edge|epic|battle/.test(lower);
-        return {
-          id: `imp-st-${idx}`,
-          name,
-          publisher: 'Detected via WMI',
-          location: item.location || 'Windows Startup',
-          category: isRgbOrOverlay ? ('RGB & Peripherals' as const) : ('System' as const),
-          bootImpactMs: isRgbOrOverlay ? 2200 : 850,
-          idleRamMb: isRgbOrOverlay ? 480 : 160,
-          safeToDisable: isRgbOrOverlay,
-          recommendedDisable: isRgbOrOverlay,
-          reason: isRgbOrOverlay
-            ? 'Detected auto-starting companion or overlay utility.'
-            : 'Standard Windows login item; review before disabling.',
-        };
-      })
+  const rawStartups: { name?: string; location?: string; command?: string }[] = Array.isArray(
+    data.startupEntries
+  )
+    ? data.startupEntries
     : [];
+
+  // Deduplicate Windows service-account SID repeats (S-1-5-18/19/20) and shorten HKU user SIDs to HKCU
+  const startupMap = new Map<string, { name: string; location: string; isSystemSid: boolean }>();
+  for (const item of rawStartups) {
+    const name = (item.name || '').trim();
+    if (!name) continue;
+    const rawLoc = (item.location || 'Windows Startup').trim();
+    const isSystemSid = /^HKU\\S-1-5-(18|19|20)\\/i.test(rawLoc);
+    const cleanLoc = rawLoc.replace(/^HKU\\S-1-5-21-[\d-]+\\/i, 'HKCU\\');
+    const key = name.toLowerCase();
+    const existing = startupMap.get(key);
+    if (!existing || (existing.isSystemSid && !isSystemSid)) {
+      startupMap.set(key, { name, location: cleanLoc, isSystemSid });
+    }
+  }
+
+  const importedStartups = Array.from(startupMap.values())
+    .slice(0, 16)
+    .map((item, idx) => {
+      const name = item.name || `Startup Item ${idx + 1}`;
+      const lower = name.toLowerCase();
+      const isRgbOrOverlay =
+        /icue|armoury|razer|synapse|overwolf|cam|mystic|steelseries|rgb|discord|edge|epic|battle/.test(lower);
+      return {
+        id: `imp-st-${idx}`,
+        name,
+        publisher: 'Detected via WMI',
+        location: item.location || 'Windows Startup',
+        category: isRgbOrOverlay ? ('RGB & Peripherals' as const) : ('System' as const),
+        bootImpactMs: isRgbOrOverlay ? 2200 : 850,
+        idleRamMb: isRgbOrOverlay ? 480 : 160,
+        safeToDisable: isRgbOrOverlay,
+        recommendedDisable: isRgbOrOverlay,
+        reason: isRgbOrOverlay
+          ? 'Detected auto-starting companion or overlay utility.'
+          : 'Standard Windows login item; review before disabling.',
+      };
+    });
 
   const importedHogs = Array.isArray(data.topProcesses)
     ? data.topProcesses.slice(0, 8).map((p: { processName?: string; workingSetMb?: number }, idx: number) => {

@@ -170,9 +170,9 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                   <th className="py-3 pl-5 pr-2 font-medium w-10">Fix</th>
                   <th className="py-3 px-4 font-medium">Startup Application</th>
                   <th className="py-3 px-4 font-medium">Category & Registry Key</th>
-                  <th className="py-3 px-4 font-medium text-right">Boot Delay</th>
-                  <th className="py-3 px-4 font-medium text-right">Idle RAM</th>
-                  <th className="py-3 px-5 font-medium text-right">Status</th>
+                  <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Boot Delay</th>
+                  <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Idle RAM</th>
+                  <th className="py-3 pl-3 pr-5 font-medium text-right whitespace-nowrap">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#27272A] text-sm">
@@ -212,23 +212,26 @@ export const StartupRamView: React.FC<StartupRamViewProps> = ({
                           >
                             {item.name}
                           </p>
-                          <p className="text-xs text-zinc-400 mt-0.5 max-w-md">
+                          <p className="text-xs text-zinc-400 mt-0.5 max-w-xs">
                             {item.reason}
                           </p>
                         </td>
-                        <td className="py-3 px-4 text-xs text-zinc-400">
+                        <td className="py-3 px-4 text-xs text-zinc-400 max-w-[260px] xl:max-w-[340px]">
                           <p className="text-zinc-300">{item.category}</p>
-                          <p className="font-mono text-[11px] text-zinc-500 mt-0.5">
+                          <p
+                            title={item.location}
+                            className="font-mono text-[11px] text-zinc-500 mt-0.5 truncate"
+                          >
                             {item.location}
                           </p>
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-200 whitespace-nowrap">
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-zinc-200 whitespace-nowrap">
                           +{(item.bootImpactMs / 1000).toFixed(2)}s
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-300 whitespace-nowrap">
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-zinc-300 whitespace-nowrap">
                           {item.idleRamMb} MB
                         </td>
-                        <td className="py-3 px-5 text-right text-xs whitespace-nowrap">
+                        <td className="py-3 pl-3 pr-5 text-right text-xs whitespace-nowrap">
                           {isAlreadyDisabled ? (
                             <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
                               <Check className="w-3.5 h-3.5" />
