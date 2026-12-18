@@ -19,7 +19,9 @@ Write-Host "Running Mk6Taylor Read-Only PC Health Scan..." -ForegroundColor Cyan
 
 $os   = Get-CimInstance Win32_OperatingSystem
 $cpu  = Get-CimInstance Win32_Processor | Select-Object -First 1
-$gpu  = Get-CimInstance Win32_VideoController | Where-Object { $_.Name -notmatch 'Basic|Remote|Parsec' } | Select-Object -First 1
+$allGpus = @(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -notmatch 'Basic|Remote|Parsec|Virtual|Meta|Citrix|IddSample|Spacedesk' })
+$gpu  = $allGpus | Where-Object { $_.Name -match 'NVIDIA|GeForce|Quadro|Radeon RX|Radeon PRO|Intel.*Arc' } | Select-Object -First 1
+if (-not $gpu) { $gpu = $allGpus | Select-Object -First 1 }
 $mb   = Get-CimInstance Win32_BaseBoard | Select-Object -First 1
 $bios = Get-CimInstance Win32_BIOS | Select-Object -First 1
 $ram  = Get-CimInstance Win32_PhysicalMemory
@@ -381,6 +383,60 @@ export function parseImportedScanJson(rawJson: string): DiagnosticRig {
       ? Number(data.thermalReadingsC[0])
       : 54;
 
+  const gpuName = String(data.gpu || 'Primary GPU');
+  const rawDriverVer = String(data.gpuDriverVer || 'Detected');
+  const rawDriverDate = String(data.gpuDriverDate || 'Unknown');
+
+  const isNvidiaGpu = /nvidia|geforce|rtx|gtx|quadro/i.test(gpuName);
+  const isAmdGpu = /amd|radeon/i.test(gpuName);
+  const isIntelGpu = /intel|arc/i.test(gpuName);
+
+  // Format NVIDIA WDDM version (e.g. 32.0.16.2147 -> 621.47) to match NVIDIA App
+  let displayDriverVer = rawDriverVer;
+  if (isNvidiaGpu) {
+    const wddmMatch = rawDriverVer.match(/^\d+\.\d+\.(\d)(\d)\.(\d{4})$/);
+    if (wddmMatch) {
+      const nvVer = `${wddmMatch[2]}${wddmMatch[3].slice(0, 2)}.${wddmMatch[3].slice(2)}`;
+      displayDriverVer = `${nvVer} (WDDM ${rawDriverVer})`;
+    }
+  }
+
+  const vendorUrl = isAmdGpu
+    ? 'https://www.amd.com/en/support'
+    : isIntelGpu
+    ? 'https://www.intel.com/content/www/us/en/download-center/home.html'
+    : 'https://www.nvidia.com/Download/index.aspx';
+
+  // Evaluate real GPU driver age from WMI DriverDate
+  const parsedDateMs = Date.parse(rawDriverDate);
+  const refDateMs = Date.parse(String(data.scannedAt || '').replace(' ', 'T')) || Date.now();
+  const currentYm = new Date(refDateMs).toISOString().slice(0, 7);
+
+  let driverStatus: 'optimal' | 'warning' | 'critical' = 'warning';
+  let dduRecommended = false;
+  let latestVersionLabel = 'Verify Latest WHQL';
+  let driverImpactSummary = 'Could not read GPU driver release date from WMI. Verify manually on vendor site.';
+
+  if (!Number.isNaN(parsedDateMs)) {
+    const ageDays = Math.max(0, Math.floor((refDateMs - parsedDateMs) / (1000 * 60 * 60 * 24)));
+    if (ageDays <= 90) {
+      driverStatus = 'optimal';
+      dduRecommended = false;
+      latestVersionLabel = 'Current (<= 90d)';
+      driverImpactSummary = `GPU driver is current (${ageDays} day${ageDays === 1 ? '' : 's'} old) and within the active WHQL release window.`;
+    } else if (ageDays <= 180) {
+      driverStatus = 'warning';
+      dduRecommended = false;
+      latestVersionLabel = 'Newer WHQL Available';
+      driverImpactSummary = `GPU driver is ~${Math.round(ageDays / 30)} months old (${ageDays} days). Check vendor site for newer game-ready optimizations.`;
+    } else {
+      driverStatus = 'critical';
+      dduRecommended = true;
+      latestVersionLabel = 'Update Recommended';
+      driverImpactSummary = `GPU driver is over 6 months old (${ageDays} days). Clean DDU install recommended to clear stale shader caches.`;
+    }
+  }
+
   return {
     id: `imported-${Date.now()}`,
     label: `${data.machineName} (Imported Windows Scan)`,
@@ -471,15 +527,15 @@ export function parseImportedScanJson(rawJson: string): DiagnosticRig {
       {
         id: 'imp-drv-gpu',
         component: 'Display Adapter',
-        deviceName: String(data.gpu || 'Primary GPU'),
-        installedVersion: String(data.gpuDriverVer || 'Detected'),
-        installedDate: String(data.gpuDriverDate || 'Unknown'),
-        latestVersion: 'Verify Latest WHQL',
-        latestDate: '2026-11',
-        status: 'warning',
-        impactSummary: 'Verify GPU driver against NVIDIA/AMD WHQL release notes.',
-        dduRecommended: true,
-        vendorUrl: 'https://www.nvidia.com/Download/index.aspx',
+        deviceName: gpuName,
+        installedVersion: displayDriverVer,
+        installedDate: rawDriverDate,
+        latestVersion: latestVersionLabel,
+        latestDate: currentYm,
+        status: driverStatus,
+        impactSummary: driverImpactSummary,
+        dduRecommended,
+        vendorUrl,
       },
     ],
   };

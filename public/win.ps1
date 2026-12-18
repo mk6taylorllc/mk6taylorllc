@@ -82,7 +82,9 @@ function Remove-Mk6Reg {
 Write-Host "Loading Mk6Taylor LLC Desktop GUI..." -ForegroundColor Cyan
 $osObj   = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
 $cpuObj  = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1
-$gpuObj  = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'Basic|Remote|Parsec' } | Select-Object -First 1
+$allGpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'Basic|Remote|Parsec|Virtual|Meta|Citrix|IddSample|Spacedesk' })
+$gpuObj  = $allGpus | Where-Object { $_.Name -match 'NVIDIA|GeForce|Quadro|Radeon RX|Radeon PRO|Intel.*Arc' } | Select-Object -First 1
+if (-not $gpuObj) { $gpuObj = $allGpus | Select-Object -First 1 }
 $mbObj   = Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue | Select-Object -First 1
 $biosObj = Get-CimInstance Win32_BIOS -ErrorAction SilentlyContinue | Select-Object -First 1
 $ramObjs = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction SilentlyContinue)
